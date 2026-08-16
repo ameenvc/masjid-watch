@@ -1,0 +1,50 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { HeritageStoryBody } from "@/components/HeritageStoryBody";
+import { fetchHeritageStory } from "@/lib/api";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  try {
+    const story = await fetchHeritageStory(slug);
+    return {
+      title: story.title.en,
+      description: story.excerpt.en,
+    };
+  } catch {
+    return { title: "Heritage" };
+  }
+}
+
+export default async function HeritageStoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  let story;
+  try {
+    story = await fetchHeritageStory(slug);
+  } catch {
+    notFound();
+  }
+  if (!story) notFound();
+
+  return (
+    <article className="pb-16">
+      <div className="relative h-[42vh] min-h-[260px] bg-ink">
+        <Image src={story.image} alt="" fill sizes="100vw" className="img-crop-wm object-cover opacity-70" priority />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+      </div>
+      <HeritageStoryBody story={story} />
+      <div className="mx-auto max-w-3xl px-4">
+        <Link href="/heritage" className="text-[12px] uppercase tracking-[0.16em] text-gold-ink">
+          ← All essays
+        </Link>
+      </div>
+    </article>
+  );
+}

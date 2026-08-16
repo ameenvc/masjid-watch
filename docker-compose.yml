@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: masjid-india-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: masjid
+      POSTGRES_PASSWORD: masjid
+      POSTGRES_DB: masjid_india
+    ports:
+      - "5433:5432"
+    volumes:
+      - masjid_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U masjid -d masjid_india"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  masjid_pg_data:

@@ -1,0 +1,602 @@
+{
+  "jama-masjid-delhi": {
+    "image": "/images/masjids/jama-masjid-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Old%20Delhi/@28.6507,77.2334,17z",
+    "photoSource": "wikipedia:Jama Masjid, Delhi",
+    "fetched": true
+  },
+  "mecca-masjid-hyderabad": {
+    "image": "/images/masjids/mecca-masjid-hyderabad.jpg",
+    "maps": "https://www.google.com/maps/search/Mecca%20Masjid%20Hyderabad/@17.3605,78.4738,17z",
+    "photoSource": "wikipedia:Makkah Masjid, Hyderabad",
+    "fetched": true
+  },
+  "gyanvapi-mosque-varanasi": {
+    "image": "/images/masjids/gyanvapi-mosque-varanasi.jpg",
+    "maps": "https://www.google.com/maps/search/Gyanvapi%20Mosque%20Varanasi/@25.3109,83.0107,17z",
+    "photoSource": "wikipedia:Gyanvapi Mosque",
+    "fetched": true
+  },
+  "jama-masjid-ahmedabad": {
+    "image": "/images/masjids/jama-masjid-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Ahmedabad/@23.0236,72.5873,17z",
+    "photoSource": "wikipedia:Jama Mosque, Ahmedabad",
+    "fetched": true
+  },
+  "jama-masjid-agra": {
+    "image": "/images/masjids/jama-masjid-agra.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Agra/@27.182,78.016,17z",
+    "photoSource": "wikipedia:Jama Mosque, Agra",
+    "fetched": true
+  },
+  "cheraman-juma-masjid": {
+    "image": "/images/masjids/cheraman-juma-masjid.jpg",
+    "maps": "https://www.google.com/maps/search/Cheraman%20Juma%20Masjid%20Kodungallur/@10.223,76.194,17z",
+    "photoSource": "wikipedia:Cheraman Juma Mosque",
+    "fetched": true
+  },
+  "jama-masjid-srinagar": {
+    "image": "/images/masjids/jama-masjid-srinagar.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Srinagar/@34.098,74.808,17z",
+    "photoSource": "wikipedia:Jamia Masjid, Srinagar",
+    "fetched": true
+  },
+  "quwwat-ul-islam-mehrauli": {
+    "image": "/images/masjids/quwwat-ul-islam-mehrauli.jpg",
+    "maps": "https://www.google.com/maps/search/Quwwat-ul-Islam%20Mosque%20Mehrauli/@28.5245,77.1855,17z",
+    "photoSource": "wikipedia:Quwwat-ul-Islam Mosque",
+    "fetched": true
+  },
+  "adhai-din-ka-jhonpra": {
+    "image": "/images/masjids/adhai-din-ka-jhonpra.jpg",
+    "maps": "https://www.google.com/maps/search/Adhai%20Din%20Ka%20Jhonpra%20Ajmer/@26.456,74.636,17z",
+    "photoSource": "wikipedia:Adhai Din Ka Jhonpra",
+    "fetched": true
+  },
+  "shahi-idgah-mathura": {
+    "image": "/images/masjids/shahi-idgah-mathura.jpg",
+    "maps": "https://www.google.com/maps/search/Shahi%20Idgah%20Mathura/@27.5039,77.669,17z",
+    "photoSource": "commons:The Idgah, Mathura 1949",
+    "fetched": true
+  },
+  "jama-masjid-jaunpur": {
+    "image": "/images/masjids/jama-masjid-jaunpur.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Jaunpur/@25.749,82.698,17z",
+    "photoSource": "wikipedia:Jama Mosque, Jaunpur",
+    "fetched": true
+  },
+  "atala-masjid-jaunpur": {
+    "image": "/images/masjids/atala-masjid-jaunpur.jpg",
+    "maps": "https://www.google.com/maps/search/Atala%20Masjid%20Jaunpur/@25.752,82.685,17z",
+    "photoSource": "wikipedia:Atala Mosque, Jaunpur",
+    "fetched": true
+  },
+  "jama-masjid-budaun": {
+    "image": "/images/masjids/jama-masjid-budaun.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Shamsi%20Budaun/@28.038,79.126,17z",
+    "photoSource": "wikipedia:Jama Masjid, Shamsi",
+    "fetched": true
+  },
+  "jama-masjid-fatehpur-sikri": {
+    "image": "/images/masjids/jama-masjid-fatehpur-sikri.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Fatehpur%20Sikri/@27.094,77.663,17z",
+    "photoSource": "wikipedia:Jama Mosque, Fatehpur Sikri",
+    "fetched": true
+  },
+  "jama-masjid-champaner": {
+    "image": "/images/masjids/jama-masjid-champaner.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Champaner/@22.486,73.537,17z",
+    "photoSource": "wikipedia:Jama Mosque, Champaner",
+    "fetched": true
+  },
+  "sidi-saiyyed-mosque-ahmedabad": {
+    "image": "/images/masjids/sidi-saiyyed-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Sidi%20Saiyyed%20Mosque%20Ahmedabad/@23.027,72.581,17z",
+    "photoSource": "wikipedia:Sidi Saiyyed Mosque",
+    "fetched": true
+  },
+  "fatehpuri-masjid-delhi": {
+    "image": "/images/masjids/fatehpuri-masjid-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Fatehpuri%20Masjid%20Old%20Delhi/@28.6566,77.222,17z",
+    "photoSource": "wikipedia:Fatehpuri Mosque",
+    "fetched": true
+  },
+  "moti-masjid-agra": {
+    "image": "/images/masjids/moti-masjid-agra.jpg",
+    "maps": "https://www.google.com/maps/search/Moti%20Masjid%20Agra/@27.1795,78.0211,17z",
+    "photoSource": "wikipedia:Moti Masjid (Agra Fort)",
+    "fetched": true
+  },
+  "moti-masjid-red-fort-delhi": {
+    "image": "/images/masjids/moti-masjid-red-fort-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Moti%20Masjid%20Old%20Delhi/@28.6562,77.241,17z",
+    "photoSource": "wikipedia:Moti Masjid (Red Fort)",
+    "fetched": true
+  },
+  "lal-darwaza-masjid-jaunpur": {
+    "image": "/images/masjids/lal-darwaza-masjid-jaunpur.jpg",
+    "maps": "https://www.google.com/maps/search/Lal%20Darwaza%20Masjid%20Jaunpur/@25.746,82.69,17z",
+    "photoSource": "wikipedia:Lal Darwaza Mosque",
+    "fetched": true
+  },
+  "asfi-mosque-bara-imambara-lucknow": {
+    "image": "/images/masjids/asfi-mosque-bara-imambara-lucknow.jpg",
+    "maps": "https://www.google.com/maps/search/Asfi%20Mosque%2C%20Bara%20Imambara%20Lucknow/@26.869,80.9126,17z",
+    "photoSource": "commons-search",
+    "fetched": true
+  },
+  "jama-masjid-lucknow": {
+    "image": "/images/masjids/jama-masjid-lucknow.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Lucknow/@26.874,80.907,17z",
+    "photoSource": "wikipedia:Jama Mosque, Lucknow",
+    "fetched": true
+  },
+  "akbarabadi-mosque-delhi": {
+    "image": "/images/masjids/akbarabadi-mosque-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Akbarabadi%20Mosque%20Daryaganj/@28.6448,77.2403,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "masjid-akhonji-mehrauli": {
+    "image": "/images/ruins.jpg",
+    "maps": "https://www.google.com/maps/search/Masjid%20Akhonji%20Mehrauli/@28.52,77.185,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "babri-masjid-ayodhya": {
+    "image": "/images/masjids/babri-masjid-ayodhya.jpg",
+    "maps": "https://www.google.com/maps/search/Babri%20Masjid%20Ayodhya/@26.7956,82.2011,17z",
+    "photoSource": "wikipedia:Babri Masjid",
+    "fetched": true
+  },
+  "shahi-jama-masjid-sambhal": {
+    "image": "/images/masjids/shahi-jama-masjid-sambhal.jpg",
+    "maps": "https://www.google.com/maps/search/Shahi%20Jama%20Masjid%20Sambhal/@28.584,78.57,17z",
+    "photoSource": "commons-search",
+    "fetched": true
+  },
+  "kamal-maula-mosque-bhojshala-dhar": {
+    "image": "/images/masjids/kamal-maula-mosque-bhojshala-dhar.jpg",
+    "maps": "https://www.google.com/maps/search/Kamal%20Maula%20Mosque%20%2F%20Bhojshala%20Dhar/@22.597,75.302,17z",
+    "photoSource": "wikipedia:Bhojshala",
+    "fetched": true
+  },
+  "kalan-masjid-delhi": {
+    "image": "/images/masjids/kalan-masjid-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Kalan%20Masjid%20Old%20Delhi/@28.643,77.232,17z",
+    "photoSource": "wikipedia:Kalan Masjid",
+    "fetched": true
+  },
+  "begumpuri-masjid-delhi": {
+    "image": "/images/masjids/begumpuri-masjid-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Begumpuri%20Masjid%20Begumpur/@28.54,77.21,17z",
+    "photoSource": "wikipedia:Begumpur Mosque",
+    "fetched": true
+  },
+  "moth-ki-masjid-delhi": {
+    "image": "/images/masjids/moth-ki-masjid-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Moth%20Ki%20Masjid%20South%20Extension/@28.568,77.22,17z",
+    "photoSource": "wikipedia:Moth ki Masjid",
+    "fetched": true
+  },
+  "khirki-mosque-delhi": {
+    "image": "/images/masjids/khirki-mosque-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Khirki%20Mosque%20Khirki%20Village/@28.531,77.219,17z",
+    "photoSource": "wikipedia:Khirki Mosque",
+    "fetched": true
+  },
+  "kale-khan-ki-masjid-delhi": {
+    "image": "/images/masjids/kale-khan-ki-masjid-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Kale%20Khan%20ka%20Gumbad%20Kotla%20Mubarakpur/@28.57,77.22,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jamia-masjid-tughlaqabad": {
+    "image": "/images/masjids/jamia-masjid-tughlaqabad.jpg",
+    "maps": "https://www.google.com/maps/search/Jamia%20Masjid%2C%20Tughlaqabad%20Tughlaqabad/@28.511,77.26,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "sunehri-masjid-delhi": {
+    "image": "/images/masjids/sunehri-masjid-delhi.jpg",
+    "maps": "https://www.google.com/maps/search/Sunehri%20Masjid%20Old%20Delhi/@28.656,77.23,17z",
+    "photoSource": "wikipedia:Sunehri Masjid (Chandni Chowk)",
+    "fetched": true
+  },
+  "jamali-kamali-mosque-mehrauli": {
+    "image": "/images/masjids/jamali-kamali-mosque-mehrauli.jpg",
+    "maps": "https://www.google.com/maps/search/Jamali%20Kamali%20Mosque%20Mehrauli/@28.519,77.186,17z",
+    "photoSource": "wikipedia:Jamali Kamali Mosque and Tomb",
+    "fetched": true
+  },
+  "kabuli-bagh-mosque-panipat": {
+    "image": "/images/masjids/kabuli-bagh-mosque-panipat.jpg",
+    "maps": "https://www.google.com/maps/search/Kabuli%20Bagh%20Mosque%20Panipat/@29.391,76.97,17z",
+    "photoSource": "wikipedia:Kabuli Bagh Mosque",
+    "fetched": true
+  },
+  "rani-sipri-mosque-ahmedabad": {
+    "image": "/images/masjids/rani-sipri-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Rani%20Sipri's%20Mosque%20Ahmedabad/@23.022,72.589,17z",
+    "photoSource": "wikipedia:Rani Sipri's Mosque",
+    "fetched": true
+  },
+  "ahmad-shah-mosque-ahmedabad": {
+    "image": "/images/masjids/ahmad-shah-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Ahmad%20Shah's%20Mosque%20Ahmedabad/@23.0245,72.581,17z",
+    "photoSource": "wikipedia:Ahmed Shah's Mosque",
+    "fetched": true
+  },
+  "muhafiz-khan-mosque-ahmedabad": {
+    "image": "/images/masjids/muhafiz-khan-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Muhafiz%20Khan's%20Mosque%20Ahmedabad/@23.03,72.588,17z",
+    "photoSource": "wikipedia:Muhafiz Khan Mosque",
+    "fetched": true
+  },
+  "rani-rupamati-mosque-ahmedabad": {
+    "image": "/images/masjids/rani-rupamati-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Rani%20Rupamati%20Mosque%20Ahmedabad/@23.033,72.58,17z",
+    "photoSource": "wikipedia:Rani Rupamati's Mosque",
+    "fetched": true
+  },
+  "dastur-khan-mosque-ahmedabad": {
+    "image": "/images/masjids/dastur-khan-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Dastur%20Khan's%20Mosque%20Ahmedabad/@23.02,72.588,17z",
+    "photoSource": "wikipedia:Dastur Khan's Mosque",
+    "fetched": true
+  },
+  "sidi-bashir-mosque-ahmedabad": {
+    "image": "/images/masjids/sidi-bashir-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Sidi%20Bashir%20Mosque%20Ahmedabad/@23.0278,72.601,17z",
+    "photoSource": "wikipedia:Sidi Bashir Mosque",
+    "fetched": true
+  },
+  "bibi-achut-kuki-mosque-ahmedabad": {
+    "image": "/images/masjids/bibi-achut-kuki-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Bibi%20Achut%20Kuki%20Mosque%20Ahmedabad/@23.045,72.58,17z",
+    "photoSource": "wikipedia:Achut Bibi's Mosque",
+    "fetched": true
+  },
+  "sarkhej-roza-mosque-ahmedabad": {
+    "image": "/images/masjids/sarkhej-roza-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Sarkhej%20Roza%20Mosque%20Ahmedabad/@22.992,72.505,17z",
+    "photoSource": "wikipedia:Sarkhej Roza",
+    "fetched": true
+  },
+  "hilal-khan-ghazi-mosque-dholka": {
+    "image": "/images/masjids/hilal-khan-ghazi-mosque-dholka.jpg",
+    "maps": "https://www.google.com/maps/search/Hilal%20Khan%20Ghazi%20Mosque%20Dholka/@22.727,72.441,17z",
+    "photoSource": "wikipedia:Hilal Khan Ghazi Mosque",
+    "fetched": true
+  },
+  "jami-masjid-khambhat": {
+    "image": "/images/masjids/jami-masjid-khambhat.jpg",
+    "maps": "https://www.google.com/maps/search/Jami%20Masjid%20Khambhat/@22.313,72.619,17z",
+    "photoSource": "wikipedia:Jami Mosque, Khambhat",
+    "fetched": true
+  },
+  "jama-masjid-bharuch": {
+    "image": "/images/masjids/jama-masjid-bharuch.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Bharuch/@21.6919,72.9819,17z",
+    "photoSource": "wikipedia:Jami Masjid, Bharuch",
+    "fetched": true
+  },
+  "jama-masjid-modhera": {
+    "image": "/images/masjids/jama-masjid-modhera.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Modhera/@23.583,72.135,17z",
+    "photoSource": "wikipedia:Modhera Sun Temple",
+    "fetched": true
+  },
+  "jama-masjid-patan-gujarat": {
+    "image": "/images/masjids/jama-masjid-patan-gujarat.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Patan/@23.85,72.13,17z",
+    "photoSource": "wikipedia:Patan, Gujarat",
+    "fetched": true
+  },
+  "bhadra-mosque-ahmedabad": {
+    "image": "/images/masjids/bhadra-mosque-ahmedabad.jpg",
+    "maps": "https://www.google.com/maps/search/Bhadra%20Mosque%20Ahmedabad/@23.024,72.58,17z",
+    "photoSource": "wikipedia:Ahmed Shah's Mosque",
+    "fetched": true
+  },
+  "jama-masjid-pali": {
+    "image": "/images/masjids/jama-masjid-pali.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Pali/@25.772,73.323,17z",
+    "photoSource": "wikipedia:Pali, Rajasthan",
+    "fetched": true
+  },
+  "nabi-qadi-hamiduddin-masjid-pali": {
+    "image": "/images/masjids/nabi-qadi-hamiduddin-masjid-pali.jpg",
+    "maps": "https://www.google.com/maps/search/Nabi%20Qadi%20Hamiduddin%20Masjid%20Pali/@25.771,73.324,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-ajmer": {
+    "image": "/images/masjids/jama-masjid-ajmer.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Ajmer/@26.456,74.628,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "akbari-mosque-ajmer": {
+    "image": "/images/masjids/akbari-mosque-ajmer.jpg",
+    "maps": "https://www.google.com/maps/search/Akbari%20Mosque%20Ajmer/@26.4565,74.6285,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "shahi-masjid-shahabad-rajasthan": {
+    "image": "/images/courtyard.jpg",
+    "maps": "https://www.google.com/maps/search/Shahi%20Masjid%20Shahabad/@25.24,77.1,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "ukha-mosque-bayana": {
+    "image": "/images/masjids/ukha-mosque-bayana.jpg",
+    "maps": "https://www.google.com/maps/search/Ukha%20%2F%20Nohara%20Mosque%20Bayana/@26.907,77.29,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-bayana": {
+    "image": "/images/masjids/jama-masjid-bayana.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Bayana/@26.908,77.291,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-nagaur": {
+    "image": "/images/masjids/jama-masjid-nagaur.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Nagaur/@27.202,73.734,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-jodhpur": {
+    "image": "/images/hero.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Jodhpur/@26.296,73.024,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "jama-masjid-bikaner": {
+    "image": "/images/masjids/jama-masjid-bikaner.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Bikaner/@28.0229,73.3119,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-chittorgarh": {
+    "image": "/images/masjids/jama-masjid-chittorgarh.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Chittorgarh/@24.888,74.626,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-mandu": {
+    "image": "/images/masjids/jama-masjid-mandu.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Mandu/@22.347,75.42,17z",
+    "photoSource": "wikipedia:Jama Masjid, Mandu",
+    "fetched": true
+  },
+  "jama-masjid-bidar": {
+    "image": "/images/masjids/jama-masjid-bidar.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20%2F%20Solah%20Khamba%20Bidar/@17.912,77.53,17z",
+    "photoSource": "wikipedia:Solah Khamba Mosque",
+    "fetched": true
+  },
+  "jama-masjid-kalaburagi": {
+    "image": "/images/masjids/jama-masjid-kalaburagi.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Kalaburagi/@17.34,76.837,17z",
+    "photoSource": "wikipedia:Jama Mosque, Kalaburagi",
+    "fetched": true
+  },
+  "jama-masjid-vijayapura": {
+    "image": "/images/masjids/jama-masjid-vijayapura.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Vijayapura/@16.827,75.726,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "zeenath-baksh-mosque-mangaluru": {
+    "image": "/images/masjids/zeenath-baksh-mosque-mangaluru.jpg",
+    "maps": "https://www.google.com/maps/search/Zeenath%20Baksh%20Mosque%20Mangaluru/@12.87,74.842,17z",
+    "photoSource": "wikipedia:Masjid Zeenath Baksh",
+    "fetched": true
+  },
+  "palaiya-jumma-palli-kilakarai": {
+    "image": "/images/masjids/palaiya-jumma-palli-kilakarai.jpg",
+    "maps": "https://www.google.com/maps/search/Palaiya%20Jumma%20Palli%20Kilakarai/@9.234,78.785,17z",
+    "photoSource": "wikipedia:Palaiya Jumma Palli",
+    "fetched": true
+  },
+  "malik-dinar-juma-masjid-kasaragod": {
+    "image": "/images/masjids/malik-dinar-juma-masjid-kasaragod.jpg",
+    "maps": "https://www.google.com/maps/search/Malik%20Dinar%20Juma%20Masjid%20Kasaragod/@12.511,74.99,17z",
+    "photoSource": "wikipedia:Malik Dinar Mosque",
+    "fetched": true
+  },
+  "thazhathangadi-juma-masjid-kottayam": {
+    "image": "/images/masjids/thazhathangadi-juma-masjid-kottayam.jpg",
+    "maps": "https://www.google.com/maps/search/Thazhathangadi%20Juma%20Masjid%20Kottayam/@9.595,76.515,17z",
+    "photoSource": "wikipedia:Thazhathangady Juma Mosque",
+    "fetched": true
+  },
+  "panbari-mosque-dhubri": {
+    "image": "/images/masjids/panbari-mosque-dhubri.jpg",
+    "maps": "https://www.google.com/maps/search/Panbari%20Mosque%20Panbari/@26.15,90.04,17z",
+    "photoSource": "wikipedia:Panbari Mosque",
+    "fetched": true
+  },
+  "safa-masjid-ponda": {
+    "image": "/images/masjids/safa-masjid-ponda.jpg",
+    "maps": "https://www.google.com/maps/search/Safa%20Masjid%20Ponda/@15.4,74.02,17z",
+    "photoSource": "wikipedia:Safa Mosque, Goa",
+    "fetched": true
+  },
+  "jamia-masjid-srirangapatna": {
+    "image": "/images/masjids/jamia-masjid-srirangapatna.jpg",
+    "maps": "https://www.google.com/maps/search/Jamia%20Masjid%20Srirangapatna/@12.414,76.704,17z",
+    "photoSource": "wikipedia:Masjid-i-Ala",
+    "fetched": true
+  },
+  "asar-mahal-vijayapura": {
+    "image": "/images/masjids/asar-mahal-vijayapura.jpg",
+    "maps": "https://www.google.com/maps/search/Asar%20Mahal%20Mosque%20Vijayapura/@16.828,75.735,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-dharwad": {
+    "image": "/images/masjids/jama-masjid-dharwad.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Dharwad/@15.458,75.008,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "kazimar-big-mosque-madurai": {
+    "image": "/images/masjids/kazimar-big-mosque-madurai.jpg",
+    "maps": "https://www.google.com/maps/search/Kazimar%20Big%20Mosque%20Madurai/@9.919,78.119,17z",
+    "photoSource": "wikipedia:Kazimar Big Mosque",
+    "fetched": true
+  },
+  "kottai-mosque-madurai": {
+    "image": "/images/masjids/kottai-mosque-madurai.jpg",
+    "maps": "https://www.google.com/maps/search/Kottai%20Mosque%20Madurai/@9.925,78.12,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-arcot": {
+    "image": "/images/masjids/jama-masjid-arcot.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Arcot/@12.905,79.319,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-tiruchirappalli": {
+    "image": "/images/masjids/jama-masjid-tiruchirappalli.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Tiruchirappalli/@10.79,78.705,17z",
+    "photoSource": "wikipedia:Tiruchirappalli",
+    "fetched": true
+  },
+  "jama-masjid-vellore": {
+    "image": "/images/masjids/jama-masjid-vellore.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Vellore/@12.921,79.133,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "odathil-palli-thalassery": {
+    "image": "/images/masjids/odathil-palli-thalassery.jpg",
+    "maps": "https://www.google.com/maps/search/Odathil%20Palli%20Thalassery/@11.748,75.493,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "madayi-mosque": {
+    "image": "/images/kerala.jpg",
+    "maps": "https://www.google.com/maps/search/Madayi%20Mosque%20Madayi/@12.032,75.26,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "chempittapally-mattancherry": {
+    "image": "/images/kerala.jpg",
+    "maps": "https://www.google.com/maps/search/Chempittapally%20Mattancherry/@9.958,76.259,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "edappally-juma-masjid-kochi": {
+    "image": "/images/masjids/edappally-juma-masjid-kochi.jpg",
+    "maps": "https://www.google.com/maps/search/Edappally%20Juma%20Masjid%20Kochi/@10.026,76.308,17z",
+    "photoSource": "wikipedia:Edappally Juma Mosque",
+    "fetched": true
+  },
+  "mishkal-mosque-kozhikode": {
+    "image": "/images/masjids/mishkal-mosque-kozhikode.jpg",
+    "maps": "https://www.google.com/maps/search/Mishkal%20Mosque%20Kozhikode/@11.245,75.78,17z",
+    "photoSource": "wikipedia:Mishkal Mosque",
+    "fetched": true
+  },
+  "jama-masjid-meerut": {
+    "image": "/images/masjids/jama-masjid-meerut.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Meerut/@28.9845,77.7064,17z",
+    "photoSource": "commons:Kot Masjid of Abdullapur Meerut",
+    "fetched": true
+  },
+  "jama-masjid-hapur": {
+    "image": "/images/courtyard.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Hapur/@28.7306,77.7759,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "jama-masjid-etawah": {
+    "image": "/images/masjids/jama-masjid-etawah.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Etawah/@26.7855,79.0215,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-kannauj": {
+    "image": "/images/masjids/jama-masjid-kannauj.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Kannauj/@27.055,79.918,17z",
+    "photoSource": "wikipedia:Kannauj",
+    "fetched": true
+  },
+  "jama-masjid-kalpi": {
+    "image": "/images/masjids/jama-masjid-kalpi.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Kalpi/@26.1167,79.7333,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "jama-masjid-kara": {
+    "image": "/images/masjids/jama-masjid-kara.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Kara/@25.7,81.35,17z",
+    "photoSource": "wikipedia:Kara, Uttar Pradesh",
+    "fetched": true
+  },
+  "jama-masjid-firozabad": {
+    "image": "/images/masjids/jama-masjid-firozabad.jpg",
+    "maps": "https://www.google.com/maps/search/Jama%20Masjid%20Firozabad/@27.1591,78.3957,17z",
+    "photoSource": "commons-retry",
+    "fetched": true
+  },
+  "qadeem-mohalla-masjid-sitapur": {
+    "image": "/images/courtyard.jpg",
+    "maps": "https://www.google.com/maps/search/Qadeem%20Mohalla%20Masjid%20Sitapur/@27.57,80.68,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "ghanta-ghar-masjid-indore": {
+    "image": "/images/ruins.jpg",
+    "maps": "https://www.google.com/maps/search/Ghanta%20Ghar%20lane%20Masjid%20Indore/@22.7196,75.8577,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "kazi-para-masjid-ahmedabad": {
+    "image": "/images/ruins.jpg",
+    "maps": "https://www.google.com/maps/search/Kazi%20Para%20Masjid%20Ahmedabad/@23.0225,72.5714,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "qutb-lane-masjid-sambhajinagar": {
+    "image": "/images/deccan.jpg",
+    "maps": "https://www.google.com/maps/search/Qutb%20Lane%20Masjid%20Chhatrapati%20Sambhajinagar/@19.8762,75.3433,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "begumpura-masjid-hyderabad": {
+    "image": "/images/deccan.jpg",
+    "maps": "https://www.google.com/maps/search/Begumpura%20Masjid%20Hyderabad/@17.385,78.4867,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "port-lane-masjid-kochi": {
+    "image": "/images/kerala.jpg",
+    "maps": "https://www.google.com/maps/search/Port%20Lane%20Masjid%20Kochi/@9.9312,76.2673,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "patthar-lane-masjid-patna": {
+    "image": "/images/ruins.jpg",
+    "maps": "https://www.google.com/maps/search/Patthar%20Lane%20Masjid%20Patna/@25.5941,85.1376,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "chatta-masjid-delhi": {
+    "image": "/images/hero.jpg",
+    "maps": "https://www.google.com/maps/search/Chatta%20Masjid%20Old%20Delhi/@28.6507,77.2334,17z",
+    "photoSource": null,
+    "fetched": false
+  },
+  "ferry-ghat-masjid-guwahati": {
+    "image": "/images/kerala.jpg",
+    "maps": "https://www.google.com/maps/search/Ferry%20Ghat%20Masjid%20Guwahati/@26.1445,91.7362,17z",
+    "photoSource": null,
+    "fetched": false
+  }
+}
