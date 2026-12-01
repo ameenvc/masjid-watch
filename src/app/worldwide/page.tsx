@@ -51,10 +51,15 @@ function countLabel(count: number) {
 }
 
 function IncidentCard({ incident }: { incident: WorldwideIncident }) {
+  const formatter = incident.date.length === 7 ? monthFormatter : dateFormatter;
+  const dateLabel = incident.dateLabel ?? (
+    incident.date.length === 4 ? incident.date : formatter.format(new Date(incident.date))
+  );
+
   return (
     <article className="rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
-        <time dateTime={incident.date}>{(incident.date.length === 7 ? monthFormatter : dateFormatter).format(new Date(incident.date))}</time>
+        <time dateTime={incident.date}>{dateLabel}</time>
         <span>{incident.place}</span>
         <span className="rounded-sm border border-rule bg-paper-soft px-2 py-0.5 text-xs font-semibold text-ink">
           {incident.category}
@@ -132,7 +137,7 @@ export default function WorldwidePage() {
         <div className="px-5 pt-5 sm:px-7">
           <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
           <p className="mt-2 max-w-3xl text-sm text-ink-muted">
-            Shading shows documented destruction cases in this archive. Hover for country counts and available conversion records. Coverage is selective and counts
+            Shading shows documented destruction cases in this archive. Hover for country counts and available conversion records. The archive includes selected historical and recent cases. Counts
             do not measure national prevalence, severity, or current risk.
           </p>
         </div>

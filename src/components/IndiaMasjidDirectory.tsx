@@ -1,4 +1,4 @@
-import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
+import { MasjidPhotoFigure, MasjidPhotoThumbnail } from "@/components/MasjidPhotoFigure";
 import { getRegistryPhoto } from "@/data/masjid-archive-media";
 import { researchedMasjids } from "../../server/src/db/records.js";
 import { labelStatus } from "@/lib/status";
@@ -32,32 +32,38 @@ export function IndiaMasjidDirectory() {
               </span>
             </summary>
             <ul className="grid gap-2 border-t border-rule px-4 py-3 sm:px-5">
-              {records.map((record) => (
-                <li key={record.slug}>
-                  <details className="rounded-sm border border-rule">
-                    <summary className="cursor-pointer px-3 py-3 hover:bg-paper-soft">
-                      <span className="font-semibold">{record.nameEn}</span>
-                      <span className="ml-2 text-sm text-ink-muted">{record.cityEn}</span>
-                      <span className="ml-2 inline-block text-sm text-gold-ink">
-                        {labelStatus(record.status as RecordStatus, "en")}
-                      </span>
-                    </summary>
-                    <div className="grid max-w-3xl gap-3 px-4 pb-4 font-serif text-ink-muted">
-                      <MasjidPhotoFigure photo={getRegistryPhoto(record.slug, record.nameEn)} />
-                      <p>{record.summaryEn}</p>
-                      {record.yearBuilt !== "—" && <p>Built {record.yearBuilt}</p>}
-                      {record.historyEn && (
-                        <div>
-                          <h3 className="font-semibold text-ink">History</h3>
-                          <p>{record.historyEn}</p>
-                        </div>
-                      )}
-                      <p><strong className="text-ink">Registry notes</strong> {record.issuesEn}</p>
-                      <p className="text-sm"><strong className="text-ink">Sources</strong> {record.sourceNoteEn}</p>
-                    </div>
-                  </details>
-                </li>
-              ))}
+              {records.map((record) => {
+                const photo = getRegistryPhoto(record.slug, record.nameEn);
+                return (
+                  <li key={record.slug}>
+                    <details className="rounded-sm border border-rule">
+                      <summary className="cursor-pointer px-3 py-3 hover:bg-paper-soft">
+                        <span className="inline-flex max-w-[calc(100%-1.25rem)] items-center gap-3 align-middle">
+                          <MasjidPhotoThumbnail photo={photo} />
+                          <span className="min-w-0">
+                            <span className="block font-semibold">{record.nameEn}</span>
+                            <span className="block text-sm text-ink-muted">{record.cityEn}</span>
+                            <span className="block text-sm text-gold-ink">{labelStatus(record.status as RecordStatus, "en")}</span>
+                          </span>
+                        </span>
+                      </summary>
+                      <div className="grid max-w-3xl gap-3 px-4 pb-4 font-serif text-ink-muted">
+                        <MasjidPhotoFigure photo={photo} />
+                        <p>{record.summaryEn}</p>
+                        {record.yearBuilt !== "—" && <p>Built {record.yearBuilt}</p>}
+                        {record.historyEn && (
+                          <div>
+                            <h3 className="font-semibold text-ink">History</h3>
+                            <p>{record.historyEn}</p>
+                          </div>
+                        )}
+                        <p><strong className="text-ink">Registry notes</strong> {record.issuesEn}</p>
+                        <p className="text-sm"><strong className="text-ink">Sources</strong> {record.sourceNoteEn}</p>
+                      </div>
+                    </details>
+                  </li>
+                );
+              })}
             </ul>
           </details>
         ))}

@@ -4,7 +4,8 @@ export type DestructionActorKind =
   | "Military or wartime forces"
   | "Non-state armed group"
   | "Mobilized crowd"
-  | "Individual";
+  | "Individual"
+  | "Specific actor unidentified";
 
 export type Administration = "uttar-pradesh" | "uttarakhand" | "gujarat" | "delhi-development-authority" | "ningxia";
 
@@ -13,6 +14,7 @@ export type WorldwideIncident = {
   countryCode: string;
   country: string;
   date: string;
+  dateLabel?: string;
   place: string;
   title: string;
   category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson";
@@ -420,6 +422,30 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     },
   },
   {
+    id: "arnaudija-mosque-banja-luka",
+    attribution: {
+      kind: "Specific actor unidentified",
+      name: "Specific demolition unit unidentified",
+      note: "The ICTY judgment cites a Bosnian Serb military report documenting the destruction. Reporting places the demolition within the wartime campaign against Banja Luka’s non-Serb population.",
+      sources: [
+        { label: "ICTY · Mladić trial judgment", url: "https://www.icty.org/x/cases/mladic/tjug/en/171122-1of5_1.pdf#page=242" },
+        { label: "Radio Free Europe/Radio Liberty", url: "https://www.rferl.org/a/mosque-destroyed-bosnian-war-reopens-banja-luka/32936242.html" },
+      ],
+    },
+    countryCode: "BIH",
+    country: "Bosnia and Herzegovina",
+    date: "1993-05-07",
+    place: "Banja Luka",
+    title: "Arnaudija Mosque destroyed",
+    category: "Destruction in conflict",
+    summary: "The mosque was destroyed on the same night as Ferhadija Mosque. The rebuilt mosque reopened in May 2024.",
+    history: { text: "The mosque was built in the late 16th century during Ottoman rule." },
+    source: {
+      label: "Radio Free Europe/Radio Liberty",
+      url: "https://www.rferl.org/a/mosque-destroyed-bosnian-war-reopens-banja-luka/32936242.html",
+    },
+  },
+  {
     id: "babri-masjid",
     attribution: {
       kind: "Mobilized crowd",
@@ -444,6 +470,53 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     source: {
       label: "Supreme Court of India",
       url: "https://api.sci.gov.in/supremecourt/2010/36350/36350_2010_1_1502_18205_Judgement_09-Nov-2019.pdf#page=914",
+    },
+  },
+  {
+    id: "aladza-mosque-foca",
+    attribution: {
+      kind: "Military or wartime forces",
+      name: "Bosnian Serb forces",
+      note: "The ICTY documented the destruction during the period of Bosnian Serb control of Foča. Tribunal records give differing accounts of the timing.",
+    },
+    countryCode: "BIH",
+    country: "Bosnia and Herzegovina",
+    date: "1992",
+    place: "Foča",
+    title: "Aladža Mosque destroyed",
+    category: "Destruction in conflict",
+    summary: "The mosque was destroyed during the Bosnian War and the ruins were cleared.",
+    history: {
+      text: "The 16th-century mosque was a landmark of Ottoman architecture in Foča.",
+      source: { label: "ICTY · Karadžić trial judgment", url: "https://www.icty.org/x/cases/karadzic/tjug/en/160324_judgement.pdf#page=389" },
+    },
+    source: {
+      label: "ICTY · Krajišnik trial judgment",
+      url: "https://www.icty.org/x/cases/krajisnik/tjug/en/kra-jud060927e.pdf#page=231",
+    },
+  },
+  {
+    id: "akbarabadi-mosque",
+    attribution: {
+      kind: "Military or wartime forces",
+      name: "British colonial authorities",
+      note: "Historical accounts attribute the demolition to British authorities after their recapture of Delhi in 1857.",
+      sources: [
+        { label: "The Indian Express · Delhi after the 1857 revolt", url: "https://indianexpress.com/article/research/how-delhi-was-destroyed-and-rebuilt-after-the-revolt-of-1857-8143433/" },
+      ],
+    },
+    countryCode: "IND",
+    country: "India",
+    date: "1857",
+    dateLabel: "After the 1857 revolt",
+    place: "Old Delhi",
+    title: "Akbarabadi Mosque demolished",
+    category: "Demolition",
+    summary: "The British demolished the Mughal-era mosque after the 1857 revolt. Excavations in 2012 uncovered remains reported as possibly belonging to it.",
+    history: { text: "The 17th-century mosque was built by Akbarabadi Begum, a wife of Shah Jahan." },
+    source: {
+      label: "The Indian Express · Akbarabadi Mosque",
+      url: "https://indianexpress.com/article/cities/delhi/are-these-the-remains-of-the-lost-mosque-of-akbarabadi-2/",
     },
   },
 ];

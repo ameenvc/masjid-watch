@@ -1,4 +1,4 @@
-import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
+import { MasjidPhotoFigure, MasjidPhotoThumbnail } from "@/components/MasjidPhotoFigure";
 import { getRegistryPhoto } from "@/data/masjid-archive-media";
 import { indiaMasjidDisputes } from "@/data/india-masjid-disputes";
 
@@ -27,27 +27,35 @@ export function IndiaMasjidDisputes() {
       </aside>
 
       <div className="mt-5 grid gap-3">
-        {indiaMasjidDisputes.map((record) => (
-          <details key={record.id} id={`dispute-${record.id}`} className="rounded-sm border border-rule bg-paper">
-            <summary className="cursor-pointer px-4 py-3 hover:bg-paper-soft">
-              <span className="font-semibold">{record.name}</span>
-              <span className="ml-2 text-sm text-ink-muted">{record.place}</span>
-            </summary>
-            <div className="border-t border-rule px-4 py-4">
-              <dl className="grid max-w-3xl gap-3 text-sm text-ink-muted">
-                <div><dt className="font-semibold text-ink">Who raised the case</dt><dd>{record.raisedBy}</dd></div>
-                <div><dt className="font-semibold text-ink">Petitioners’ request or claim</dt><dd>{record.request}</dd></div>
-                <div><dt className="font-semibold text-ink">Documented development</dt><dd>{record.milestone}</dd></div>
-              </dl>
-              <MasjidPhotoFigure photo={record.registrySlug ? getRegistryPhoto(record.registrySlug, record.name) : undefined} />
-              <ul aria-label="Case sources" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {record.sources.map(({ label, url }) => (
-                  <li key={url}><a href={url} className="text-tile underline underline-offset-4">{label}</a></li>
-                ))}
-              </ul>
-            </div>
-          </details>
-        ))}
+        {indiaMasjidDisputes.map((record) => {
+          const photo = record.registrySlug ? getRegistryPhoto(record.registrySlug, record.name) : undefined;
+          return (
+            <details key={record.id} id={`dispute-${record.id}`} className="rounded-sm border border-rule bg-paper">
+              <summary className="cursor-pointer px-4 py-3 hover:bg-paper-soft">
+                <span className="inline-flex max-w-[calc(100%-1.25rem)] items-center gap-3 align-middle">
+                  <MasjidPhotoThumbnail photo={photo} />
+                  <span className="min-w-0">
+                    <span className="block font-semibold">{record.name}</span>
+                    <span className="block text-sm text-ink-muted">{record.place}</span>
+                  </span>
+                </span>
+              </summary>
+              <div className="border-t border-rule px-4 py-4">
+                <dl className="grid max-w-3xl gap-3 text-sm text-ink-muted">
+                  <div><dt className="font-semibold text-ink">Who raised the case</dt><dd>{record.raisedBy}</dd></div>
+                  <div><dt className="font-semibold text-ink">Petitioners’ request or claim</dt><dd>{record.request}</dd></div>
+                  <div><dt className="font-semibold text-ink">Documented development</dt><dd>{record.milestone}</dd></div>
+                </dl>
+                <MasjidPhotoFigure photo={photo} />
+                <ul aria-label="Case sources" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {record.sources.map(({ label, url }) => (
+                    <li key={url}><a href={url} className="text-tile underline underline-offset-4">{label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          );
+        })}
       </div>
     </section>
   );
