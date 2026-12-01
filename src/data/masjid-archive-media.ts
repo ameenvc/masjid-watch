@@ -1,0 +1,81 @@
+import photoMap from "../../server/src/db/photo-map.json";
+
+export type MasjidPhoto = {
+  src: string;
+  caption: string;
+  sourceUrl: string;
+  credit?: string;
+  license?: { label: string; url: string };
+};
+
+const historicalPhotos: Record<string, MasjidPhoto> = {
+  "babri-masjid": {
+    src: "/images/masjid-archive/babri-masjid.jpg",
+    caption: "Babri Masjid before its demolition",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Babri_Masjid.jpg",
+    credit: "Samuel Bourne · Resized",
+    license: { label: "Public domain", url: "https://creativecommons.org/publicdomain/mark/1.0/" },
+  },
+  "ferhadija-mosque": {
+    src: "/images/masjid-archive/ferhadija-mosque.jpg",
+    caption: "Ferhadija Mosque in Banja Luka, 1912",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Ferhadija,_Banja_Luka_1912.jpg",
+    credit: "Archives de la Planète · Resized",
+    license: { label: "Public domain", url: "https://creativecommons.org/publicdomain/mark/1.0/" },
+  },
+  "great-omari-mosque": {
+    src: "/images/masjid-archive/great-omari-mosque.jpg",
+    caption: "Great Omari Mosque in Gaza City, 2015",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:المسجد_العمري_الكبير_في_مدينة_غزة.jpg",
+    credit: "Alaa El halaby · Resized",
+    license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  },
+  "al-nouri-mosque": {
+    src: "/images/masjid-archive/al-nouri-mosque.jpg",
+    caption: "Al-Nouri Mosque and its leaning minaret, c. 1982",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Fonds_André_Raymond_(1925-2011)_-_Irak_-_Mossoul_-_Grande_Mosquée_(MédiHAL_4773130).jpg",
+    credit: "André Raymond / Phonothèque de la MMSH · Resized",
+    license: { label: "Licence Ouverte 2.0", url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence" },
+  },
+};
+
+const ambiguousPhotoSlugs = new Set([
+  "bhadra-mosque-ahmedabad",
+  "jama-masjid-kannauj",
+  "jama-masjid-kara",
+  "jama-masjid-meerut",
+  "jama-masjid-modhera",
+  "jama-masjid-pali",
+  "jama-masjid-patan-gujarat",
+  "jama-masjid-tiruchirappalli",
+  "shahi-idgah-mathura",
+]);
+
+const registryPhotos = new Map(Object.entries(photoMap));
+
+export function getRegistryPhoto(slug: string, name: string): MasjidPhoto | undefined {
+  if (slug === "babri-masjid-ayodhya") return historicalPhotos["babri-masjid"];
+
+  const photo = registryPhotos.get(slug);
+  if (!photo?.fetched || !photo.photoSource || ambiguousPhotoSlugs.has(slug)) return undefined;
+
+  const separator = photo.photoSource.indexOf(":");
+  if (separator < 0) return undefined;
+  const provider = photo.photoSource.slice(0, separator);
+  const title = photo.photoSource.slice(separator + 1);
+  if (!title || (provider !== "wikipedia" && provider !== "commons")) return undefined;
+
+  const origin = provider === "wikipedia"
+    ? "https://en.wikipedia.org/wiki/"
+    : "https://commons.wikimedia.org/wiki/File:";
+
+  return {
+    src: photo.image,
+    caption: name,
+    sourceUrl: origin + encodeURIComponent(title.replaceAll(" ", "_")),
+  };
+}
+
+export function getIncidentPhoto(id: string): MasjidPhoto | undefined {
+  return Object.hasOwn(historicalPhotos, id) ? historicalPhotos[id] : undefined;
+}

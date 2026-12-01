@@ -1,3 +1,5 @@
+import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
+import { getIncidentPhoto } from "@/data/masjid-archive-media";
 import type { Metadata } from "next";
 import { IndiaMasjidDirectory, indiaDirectoryCount } from "@/components/IndiaMasjidDirectory";
 import worldCountryPaths from "@/data/world-country-paths.json";
@@ -52,6 +54,18 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
       </div>
       <h4 className="mt-3 font-serif text-xl font-semibold">{incident.title}</h4>
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">{incident.summary}</p>
+      <MasjidPhotoFigure photo={getIncidentPhoto(incident.id)} />
+      {incident.history && (
+        <div className="mt-3 max-w-3xl font-serif text-ink-muted">
+          <h5 className="font-semibold text-ink">History</h5>
+          <p>{incident.history.text}</p>
+          {incident.history.source && (
+            <a href={incident.history.source.url} className="text-sm text-tile underline underline-offset-4">
+              Historical source · {incident.history.source.label}
+            </a>
+          )}
+        </div>
+      )}
       <a href={incident.source.url} className="mt-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
         {incident.source.label}
       </a>

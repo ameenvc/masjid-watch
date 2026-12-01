@@ -1,3 +1,5 @@
+import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
+import { getRegistryPhoto } from "@/data/masjid-archive-media";
 import { researchedMasjids } from "../../server/src/db/records.js";
 import { labelStatus } from "@/lib/status";
 import type { RecordStatus } from "@/lib/types";
@@ -41,9 +43,15 @@ export function IndiaMasjidDirectory() {
                       </span>
                     </summary>
                     <div className="grid max-w-3xl gap-3 px-4 pb-4 font-serif text-ink-muted">
+                      <MasjidPhotoFigure photo={getRegistryPhoto(record.slug, record.nameEn)} />
                       <p>{record.summaryEn}</p>
-                      {record.yearBuilt && <p>Built {record.yearBuilt}</p>}
-                      <p>{record.historyEn}</p>
+                      {record.yearBuilt !== "—" && <p>Built {record.yearBuilt}</p>}
+                      {record.historyEn && (
+                        <div>
+                          <h3 className="font-semibold text-ink">History</h3>
+                          <p>{record.historyEn}</p>
+                        </div>
+                      )}
                       <p><strong className="text-ink">Registry notes</strong> {record.issuesEn}</p>
                       <p className="text-sm"><strong className="text-ink">Sources</strong> {record.sourceNoteEn}</p>
                     </div>

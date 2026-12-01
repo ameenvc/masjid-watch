@@ -7,6 +7,7 @@ export type WorldwideIncident = {
   title: string;
   category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson";
   summary: string;
+  history?: { text: string; source?: { label: string; url: string } };
   source: { label: string; url: string };
 };
 
@@ -151,6 +152,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     title: "Akhoondji Masjid demolished",
     category: "Demolition",
     summary: "The Delhi Development Authority demolished the mosque. The Delhi High Court asked the authority to explain the basis for the demolition.",
+    history: {
+      text: "An Archaeological Survey of India publication from 1922 recorded the mosque and noted repairs in 1853–54. Its original construction date was unknown.",
+      source: { label: "The Indian Express", url: "https://indianexpress.com/article/cities/delhi/calling-it-illegal-dda-demolished-mosque-in-mehrauli-asi-records-listed-it-a-century-ago-9144295/" },
+    },
     source: {
       label: "The Indian Express",
       url: "https://indianexpress.com/article/cities/delhi/explain-600-year-old-mosque-razed-hc-dda-9139550/",
@@ -165,6 +170,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     title: "Great Omari Mosque heavily damaged",
     category: "Destruction in conflict",
     summary: "Images published in December 2023 showed extensive destruction at the historic mosque during the war in Gaza.",
+    history: {
+      text: "Gaza’s principal historic congregational mosque preserves traces of earlier religious buildings. Its surviving architectural history includes additions from the Mamluk period.",
+      source: { label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/tentativelists/6955/" },
+    },
     source: {
       label: "Al Jazeera",
       url: "https://www.aljazeera.com/amp/news/2023/12/8/hamas-says-gaza-mosque-destroyed-urges-unesco-to-save-heritage",
@@ -229,6 +238,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     title: "Al-Nouri Mosque and minaret destroyed",
     category: "Destruction in conflict",
     summary: "The mosque and its historic minaret were destroyed during the battle for Mosul. UNESCO later worked with Iraqi partners to rebuild them.",
+    history: {
+      text: "The mosque was founded in the late 12th century. Its leaning minaret, known as Al-Hadba, became a landmark of Mosul’s Old City.",
+    },
     source: {
       label: "UNESCO",
       url: "https://www.unesco.org/en/articles/historic-prayer-rooms-discovered-al-nouri-mosque-mosul",
@@ -257,6 +269,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     title: "Ferhadija Mosque destroyed",
     category: "Destruction in conflict",
     summary: "The historic mosque was destroyed during the Bosnian War. It was rebuilt and reopened in 2016.",
+    history: {
+      text: "The mosque was built in the 16th century during the Ottoman period and became a landmark in Banja Luka.",
+    },
     source: {
       label: "Radio Free Europe/Radio Liberty",
       url: "https://www.rferl.org/a/balkans-without-borders-banja-luka-mosque-reopened/27717823.html",
@@ -271,6 +286,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     title: "Babri Masjid demolished",
     category: "Demolition",
     summary: "A mob demolished the mosque. In its 2019 judgment on the Ayodhya dispute, the Supreme Court condemned the destruction as a serious violation of the rule of law.",
+    history: {
+      text: "The mosque dates to the early Mughal period and is traditionally associated with Mir Baqi, a commander under Babur.",
+    },
     source: {
       label: "Supreme Court of India",
       url: "https://api.sci.gov.in/supremecourt/2010/36350/36350_2010_1_1502_18205_Judgement_09-Nov-2019.pdf#page=914",
