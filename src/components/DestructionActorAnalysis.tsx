@@ -31,6 +31,7 @@ const governmentContext = {
 export function DestructionActorAnalysis({ incidents }: { incidents: readonly WorldwideIncident[] }) {
   const kinds = [...Map.groupBy(incidents, ({ attribution }) => attribution.kind)]
     .sort(([, a], [, b]) => b.length - a.length);
+  const babriMasjid = incidents.find(({ id }) => id === "babri-masjid");
   const administrations = [...Map.groupBy(incidents, ({ attribution }) => attribution.administration)]
     .sort(([, a], [, b]) => b.length - a.length);
 
@@ -40,7 +41,14 @@ export function DestructionActorAnalysis({ incidents }: { incidents: readonly Wo
       <div className="grid gap-4 border-t border-rule px-4 py-4 text-sm text-ink-muted">
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           {kinds.map(([kind, records]) => (
-            <li key={kind}>{kind} <strong className="text-ink">· {records.length} {records.length === 1 ? "case" : "cases"}</strong></li>
+            <li key={kind}>
+              {kind} <strong className="text-ink">· {records.length} {records.length === 1 ? "case" : "cases"}</strong>
+              {kind === "Mobilized crowd" && babriMasjid && (
+                <a href={`#incident-${babriMasjid.id}`} className="mt-1 block text-tile underline underline-offset-4">
+                  Babri Masjid · RSS and BJP attribution
+                </a>
+              )}
+            </li>
           ))}
         </ul>
         {administrations.map(([administration, records]) => {
