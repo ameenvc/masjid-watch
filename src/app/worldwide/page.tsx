@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IndiaMasjidDirectory, indiaDirectoryCount } from "@/components/IndiaMasjidDirectory";
 import worldCountryPaths from "@/data/world-country-paths.json";
 import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
 
@@ -69,7 +70,18 @@ export default function WorldwidePage() {
         {countLabel(worldwideIncidents.length)} across {countries.length} countries
       </p>
 
-      <figure className="mt-8 overflow-hidden rounded-sm border border-rule bg-paper">
+      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2">
+        <a href="#world-heatmap" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+          <span className="block font-semibold text-tile">World heatmap</span>
+          <span className="mt-1 block text-sm text-ink-muted">Browse documented destruction cases by country</span>
+        </a>
+        <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+          <span className="block font-semibold text-tile">India masjid directory</span>
+          <span className="mt-1 block text-sm text-ink-muted">{indiaDirectoryCount} researched records by state</span>
+        </a>
+      </nav>
+
+      <figure id="world-heatmap" className="mt-8 scroll-mt-4 overflow-hidden rounded-sm border border-rule bg-paper">
         <div className="px-5 pt-5 sm:px-7">
           <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
           <p className="mt-2 max-w-3xl text-sm text-ink-muted">
@@ -151,6 +163,11 @@ export default function WorldwidePage() {
                 {incidents[0].country}
                 <span className="font-sans text-xs font-semibold tracking-normal text-ink-muted">{countLabel(incidents.length)}</span>
               </h3>
+              {code === "IND" && (
+                <a href="#india-directory" className="mb-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
+                  Browse the India masjid directory
+                </a>
+              )}
               <ul className="grid gap-3">
                 {incidents.map((incident) => (
                   <li key={incident.id}><IncidentCard incident={incident} /></li>
@@ -160,6 +177,8 @@ export default function WorldwidePage() {
           ))}
         </div>
       </section>
+
+      <IndiaMasjidDirectory />
     </div>
   );
 }
