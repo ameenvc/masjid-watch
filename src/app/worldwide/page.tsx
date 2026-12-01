@@ -1,3 +1,4 @@
+import { MasjidConversions } from "@/components/MasjidConversions";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { getIncidentPhoto } from "@/data/masjid-archive-media";
 import type { Metadata } from "next";
@@ -6,8 +7,8 @@ import worldCountryPaths from "@/data/world-country-paths.json";
 import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
 
 export const metadata: Metadata = {
-  title: "Worldwide Masjid Destruction",
-  description: "A country-by-country list and heatmap of documented mosque demolitions and physical destruction.",
+  title: "Worldwide Masjid Archive",
+  description: "Explore documented mosque destruction, historic conversions, and the India masjid directory.",
 };
 
 const heatScale = [
@@ -76,18 +77,22 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
 export default function WorldwidePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid destruction</h1>
+      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid archive</h1>
       <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
-        Browse documented cases where masjids were demolished, destroyed, or sustained major structural damage.
+        Explore documented masjid destruction, historical changes of use, and researched mosque records from India.
       </p>
       <p className="mt-3 text-sm font-semibold text-gold-ink">
-        {countLabel(worldwideIncidents.length)} across {countries.length} countries
+        {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries
       </p>
 
-      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2">
+      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-3">
         <a href="#world-heatmap" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
           <span className="block font-semibold text-tile">World heatmap</span>
           <span className="mt-1 block text-sm text-ink-muted">Browse documented destruction cases by country</span>
+        </a>
+        <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+          <span className="block font-semibold text-tile">Mosque conversions</span>
+          <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
         </a>
         <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
           <span className="block font-semibold text-tile">India masjid directory</span>
@@ -192,6 +197,7 @@ export default function WorldwidePage() {
         </div>
       </section>
 
+      <MasjidConversions />
       <IndiaMasjidDirectory />
     </div>
   );
