@@ -1,4 +1,13 @@
 import type { ActionAttribution } from "@/components/MasjidActionAttribution";
+export type DestructionActorKind =
+  | "Civil government authorities"
+  | "Military or wartime forces"
+  | "Non-state armed group"
+  | "Mobilized crowd"
+  | "Individual";
+
+export type Administration = "uttar-pradesh" | "uttarakhand" | "gujarat" | "delhi-development-authority" | "ningxia";
+
 export type WorldwideIncident = {
   id: string;
   countryCode: string;
@@ -8,7 +17,12 @@ export type WorldwideIncident = {
   title: string;
   category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson";
   summary: string;
-  attribution: ActionAttribution;
+  attribution: ActionAttribution & {
+    kind: DestructionActorKind;
+    administration?: Administration;
+  };
+  officialClaim?: string;
+  response?: string;
   history?: { text: string; source?: { label: string; url: string } };
   source: { label: string; url: string };
 };
@@ -22,6 +36,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "karim-mosque",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
       name: "Sambhal district revenue authorities",
       note: "India Today reports that revenue officers carried out the demolition under the supervision of the sub-divisional magistrate and tehsildar, with police present.",
     },
@@ -31,7 +47,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Kutubpur Sakta, Sambhal, Uttar Pradesh",
     title: "Karim Mosque demolished",
     category: "Demolition",
-    summary: "Authorities demolished the mosque after officials said its committee could not produce the Waqf Board’s construction permission.",
+    summary: "Sambhal district revenue officers demolished the mosque.",
+    officialClaim: "Officials said the mosque committee did not produce Waqf Board construction permission.",
     source: {
       label: "India Today",
       url: "https://www.indiatoday.in/india/story/uttar-pradesh-sambhal-mosque-demolition-mosque-missing-waqf-board-permission-3037729-2026-11-12",
@@ -40,6 +57,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "saharanpur-collectorate-mosque",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
       name: "Saharanpur district administration",
       note: "The city magistrate confirmed the demolition to The Indian Express.",
     },
@@ -49,7 +68,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Saharanpur, Uttar Pradesh",
     title: "Saharanpur collectorate mosque demolished",
     category: "Demolition",
-    summary: "The district administration demolished the mosque after proceedings over alleged occupation of government land. The mosque’s caretaker disputed whether due process had been followed.",
+    summary: "The district administration demolished the mosque in the collectorate complex.",
+    officialClaim: "Officials alleged unauthorized occupation of government land.",
+    response: "The mosque’s caretaker disputed whether due process had been followed.",
     source: {
       label: "The Indian Express",
       url: "https://indianexpress.com/article/cities/lucknow/uttar-pradesh-saharanpur-mosque-demolished-bulldozer-action-collectorate-10864121/",
@@ -58,6 +79,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "mussoorie-funeral-prayer-site",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttarakhand",
       name: "Local administration in Mussoorie",
       note: "The Times of India reports that the demolition took place under the supervision of the local administration and police.",
     },
@@ -67,7 +90,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Mussoorie, Uttarakhand",
     title: "Mussoorie mosque demolished",
     category: "Demolition",
-    summary: "Authorities razed a building that residents described as a mosque long used for funeral prayers. Residents protested the demolition.",
+    summary: "The local administration razed a building that residents described as a mosque long used for funeral prayers.",
+    response: "Residents protested the demolition.",
     source: {
       label: "The Times of India",
       url: "https://timesofindia.indiatimes.com/city/dehradun/mosque-razed-as-protests-erupt-in-mussoorie/articleshow/132795440.cms",
@@ -76,6 +100,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "mohamadi-masjid",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "gujarat",
       name: "Kutch district authorities",
       note: "The Bhuj Rural mamlatdar issued the encroachment order, according to the court reporting. The mosque’s managing body challenged the demolition.",
     },
@@ -85,7 +111,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Kutch, Gujarat",
     title: "Mohamadi Masjid demolished",
     category: "Demolition",
-    summary: "Authorities demolished the mosque after an encroachment order. Its managing body challenged the action, and the Gujarat High Court sought a response from the district collector.",
+    summary: "Authorities demolished Mohamadi Masjid in Kutch.",
+    officialClaim: "The Bhuj Rural revenue office alleged encroachment on government land.",
+    response: "The mosque’s managing body challenged the demolition, saying it had too little time to contest the order. The Gujarat High Court sought a response from the district collector.",
     source: {
       label: "The Indian Express",
       url: "https://indianexpress.com/article/cities/ahmedabad/notice-reply-masjid-demolition-in-3-4-days-high-court-seeks-kutch-collectors-response-10920657/",
@@ -94,6 +122,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "raya-buzurg-mosque",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
       name: "Sambhal district administration",
     },
     countryCode: "IND",
@@ -102,7 +132,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Raya Buzurg, Sambhal, Uttar Pradesh",
     title: "Raya Buzurg mosque demolition completed",
     category: "Demolition",
-    summary: "The district administration completed the demolition in January after an initial phase in October 2025. Officials said the mosque stood on government land. Both phases are recorded as one case.",
+    summary: "The district administration completed the demolition in January after an initial phase in October 2025. Both phases are recorded as one case.",
+    officialClaim: "District officials said the mosque stood on government land.",
     source: {
       label: "NDTV",
       url: "https://www.ndtv.com/india-news/in-uttar-pradesh-sambhal-crackdown-illegal-religious-structures-razed-power-theft-plugged-10327027",
@@ -111,6 +142,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "raza-e-mustafa-masjid",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
       name: "Sambhal district authorities in Chandausi",
     },
     countryCode: "IND",
@@ -119,7 +152,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Chandausi, Sambhal, Uttar Pradesh",
     title: "Raza-e-Mustafa Masjid demolished",
     category: "Demolition",
-    summary: "Municipal authorities completed the demolition after an earlier attempt was paused at the mosque committee’s request. Officials said the building stood on municipal land.",
+    summary: "Municipal authorities completed the demolition after an earlier attempt was paused at the mosque committee’s request.",
+    officialClaim: "Officials said the mosque had been built without authorization on municipal land.",
     source: {
       label: "Hindustan Times",
       url: "https://www.hindustantimes.com/cities/lucknow-news/mosque-razed-in-sambhal-over-illegal-construction-101750775074733.html",
@@ -128,6 +162,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "madni-masjid",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
       name: "Kushinagar district authorities",
       note: "The Supreme Court issued notices to officials in the contempt proceedings, as reported by The Indian Express.",
     },
@@ -137,7 +173,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Hata, Kushinagar, Uttar Pradesh",
     title: "Madni Masjid partially demolished",
     category: "Partial demolition",
-    summary: "Local authorities demolished part of the mosque after allegations of encroachment. The Supreme Court later issued a notice to officials and paused further demolition at the site.",
+    summary: "Kushinagar district authorities demolished part of the mosque.",
+    response: "The mosque’s representatives said the structure was on private land with municipal approval and argued that officials had failed to serve notice. The Supreme Court asked officials to respond and paused further demolition.",
     source: {
       label: "The Indian Express",
       url: "https://indianexpress.com/article/india/sc-contempt-notice-to-up-govt-demolition-9840648/",
@@ -146,6 +183,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "prabhas-patan-mosques",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "gujarat",
       name: "Gir Somnath district administration",
     },
     countryCode: "IND",
@@ -154,7 +193,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Prabhas Patan, Gir Somnath, Gujarat",
     title: "Mosques razed in Prabhas Patan",
     category: "Demolition",
-    summary: "District authorities demolished nine Muslim religious structures, including mosques and dargahs, in a drive over alleged encroachment. This entry counts the operation once because the source reports a combined figure.",
+    summary: "District authorities demolished nine Muslim religious structures, including mosques and dargahs. This entry counts the operation once because the source reports a combined figure.",
+    officialClaim: "The district administration said it was clearing alleged land encroachments.",
     source: {
       label: "Hindustan Times",
       url: "https://www.hindustantimes.com/india-news/nine-shrines-demolished-during-anti-encroachment-drive-in-gujarat-101727549150666.html",
@@ -163,6 +203,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "mariyam-mosque",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttarakhand",
       name: "Haldwani Municipal Corporation",
     },
     countryCode: "IND",
@@ -171,7 +213,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Banbhoolpura, Haldwani, Uttarakhand",
     title: "Mariyam Mosque demolished",
     category: "Demolition",
-    summary: "Municipal authorities demolished the mosque and an adjoining madrasa in a drive targeting what authorities described as encroachment on government land.",
+    summary: "Municipal authorities demolished the mosque and an adjoining madrasa.",
+    officialClaim: "The municipal commissioner said the buildings stood on government land.",
     source: {
       label: "Scroll.in",
       url: "https://scroll.in/latest/1063603/scroll_in",
@@ -180,7 +223,12 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "akhoondji-masjid",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "delhi-development-authority",
       name: "Delhi Development Authority (DDA)",
+      sources: [
+        { label: "The Indian Express · DDA statement and imam’s account", url: "https://indianexpress.com/article/cities/delhi/mosque-razed-its-keepers-claim-got-no-notice-dda-says-illegal-structure-removed-9137828/" },
+      ],
     },
     countryCode: "IND",
     country: "India",
@@ -188,7 +236,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Mehrauli, Delhi",
     title: "Akhoondji Masjid demolished",
     category: "Demolition",
-    summary: "The Delhi Development Authority demolished the mosque. The Delhi High Court asked the authority to explain the basis for the demolition.",
+    summary: "The Delhi Development Authority demolished the mosque and an adjoining madrasa.",
+    officialClaim: "The authority described the structures as unauthorized.",
+    response: "The mosque’s imam said he was given only minutes to collect belongings. The Delhi High Court asked the authority to explain the basis for the demolition.",
     history: {
       text: "An Archaeological Survey of India publication from 1922 recorded the mosque and noted repairs in 1853–54. Its original construction date was unknown.",
       source: { label: "The Indian Express", url: "https://indianexpress.com/article/cities/delhi/calling-it-illegal-dda-demolished-mosque-in-mehrauli-asi-records-listed-it-a-century-ago-9144295/" },
@@ -201,6 +251,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "great-omari-mosque",
     attribution: {
+      kind: "Military or wartime forces",
       name: "Israeli security forces",
       note: "The UN Commission of Inquiry attributed the attack on the mosque to Israeli security forces.",
       sources: [
@@ -226,8 +277,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "shahi-masjid-saidabad",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
       name: "Uttar Pradesh Public Works Department",
-      note: "Local police told AFP the demolition was part of the department’s road-widening work.",
     },
     countryCode: "IND",
     country: "India",
@@ -235,7 +287,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Saidabad, Prayagraj, Uttar Pradesh",
     title: "Shahi Masjid partially demolished",
     category: "Partial demolition",
-    summary: "Parts of the mosque were taken down for a road-widening project, according to its imam and local police.",
+    summary: "Parts of Shahi Masjid were demolished in Saidabad.",
+    officialClaim: "Local police told AFP the demolition was part of a Public Works Department road-widening project.",
+    response: "The imam told AFP that the demolition was being challenged in court.",
     source: {
       label: "AFP Fact Check",
       url: "https://factcheck.afp.com/doc.afp.com.337E3A6",
@@ -244,6 +298,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "gareeb-nawaz-masjid",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
       name: "Barabanki district administration",
     },
     countryCode: "IND",
@@ -252,7 +308,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     place: "Ram Sanehi Ghat, Barabanki, Uttar Pradesh",
     title: "Gareeb Nawaz Masjid demolished",
     category: "Demolition",
-    summary: "The district administration demolished the mosque, describing it as an illegal structure. The Uttar Pradesh Sunni Central Waqf Board disputed the action and sought restoration.",
+    summary: "The district administration demolished Gareeb Nawaz Masjid.",
+    officialClaim: "Officials described the mosque as an illegal structure on government land.",
+    response: "The Uttar Pradesh Sunni Central Waqf Board disputed the demolition and sought restoration.",
     source: {
       label: "The Indian Express",
       url: "https://indianexpress.com/article/india/barabanki-mosque-demolition-sunni-waqf-board-to-move-hc-seek-mosque-restoration-7321011/",
@@ -261,6 +319,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "liaoqiao-east-mosque",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "ningxia",
       name: "Chinese authorities’ mosque consolidation policy",
       note: "Human Rights Watch documented the demolition in its investigation of the policy in Ningxia. Its case study did not identify the demolition crew.",
     },
@@ -276,6 +336,8 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "liaoqiao-central-mosque",
     attribution: {
+      kind: "Civil government authorities",
+      administration: "ningxia",
       name: "Chinese authorities’ mosque consolidation policy",
       note: "Human Rights Watch documented the demolition in its investigation of the policy in Ningxia. Its case study did not identify the demolition crew.",
     },
@@ -291,6 +353,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "al-nouri-mosque",
     attribution: {
+      kind: "Non-state armed group",
       name: "Islamic State (ISIS)",
       note: "The Iraqi government attributed the destruction to ISIS, according to the coalition’s June 2017 statement.",
       sources: [
@@ -315,6 +378,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "victoria-islamic-center",
     attribution: {
+      kind: "Individual",
       name: "Marq Perez",
       note: "A U.S. federal jury convicted Perez of a hate crime in the burning of the mosque.",
     },
@@ -333,6 +397,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "ferhadija-mosque",
     attribution: {
+      kind: "Military or wartime forces",
       name: "Bosnian Serb forces",
       note: "Reuters attributed the destruction to Bosnian Serb forces during the Bosnian War.",
       sources: [
@@ -357,6 +422,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "babri-masjid",
     attribution: {
+      kind: "Mobilized crowd",
       name: "Crowd mobilized by the Ram Janmabhoomi movement",
       note: "The Liberhan Commission named cadres of the RSS (Rashtriya Swayamsevak Sangh, a right-wing Hindu nationalist organization), VHP, Bajrang Dal, BJP, and Shiv Sena as present and supporting the demolition. Separately, a special CBI court acquitted all 32 surviving defendants in 2020, citing insufficient evidence.",
       sources: [

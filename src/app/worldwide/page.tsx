@@ -1,3 +1,4 @@
+import { DestructionActorAnalysis } from "@/components/DestructionActorAnalysis";
 import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
 import Script from "next/script";
 import { MasjidConversions } from "@/components/MasjidConversions";
@@ -61,6 +62,22 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
       <h4 className="mt-3 font-serif text-xl font-semibold">{incident.title}</h4>
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">{incident.summary}</p>
       <MasjidActionAttribution attribution={incident.attribution} source={incident.source} />
+      {(incident.officialClaim || incident.response) && (
+        <dl className="mt-3 grid max-w-3xl gap-3 rounded-sm bg-paper-soft p-3 text-sm text-ink-muted">
+          {incident.officialClaim && (
+            <div>
+              <dt className="font-semibold text-ink">Authorities’ stated claim</dt>
+              <dd className="mt-1">{incident.officialClaim}</dd>
+            </div>
+          )}
+          {incident.response && (
+            <div>
+              <dt className="font-semibold text-ink">Community or court response</dt>
+              <dd className="mt-1">{incident.response}</dd>
+            </div>
+          )}
+        </dl>
+      )}
       <MasjidPhotoFigure photo={getIncidentPhoto(incident.id)} />
       {incident.history && (
         <div className="mt-3 max-w-3xl font-serif text-ink-muted">
@@ -203,6 +220,7 @@ export default function WorldwidePage() {
                 {incidents[0].country}
                 <span className="font-sans text-xs font-semibold tracking-normal text-ink-muted">{countLabel(incidents.length)}</span>
               </h3>
+              <DestructionActorAnalysis incidents={incidents} />
               {code === "IND" && (
                 <a href="#india-directory" className="mb-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
                   Browse the India masjid directory
