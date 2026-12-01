@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { MasjidConversions } from "@/components/MasjidConversions";
+import { masjidConversions } from "@/data/masjid-conversions";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { getIncidentPhoto } from "@/data/masjid-archive-media";
 import type { Metadata } from "next";
@@ -33,8 +34,10 @@ const monthFormatter = new Intl.DateTimeFormat("en", {
 
 const incidentsByCountry = Map.groupBy(worldwideIncidents, (incident) => incident.countryCode);
 const countries = [...incidentsByCountry.entries()].sort(([, a], [, b]) =>
-  a[0].country.localeCompare(b[0].country),
+  b.length - a.length || a[0].country.localeCompare(b[0].country),
 );
+
+const conversionsByCountry = Map.groupBy(masjidConversions, (entry) => entry.country);
 
 function countryAnchor(code: string) {
   return `country-${code.toLowerCase()}`;
@@ -105,7 +108,7 @@ export default function WorldwidePage() {
         <div className="px-5 pt-5 sm:px-7">
           <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
           <p className="mt-2 max-w-3xl text-sm text-ink-muted">
-            Shading shows the number of documented cases in this archive. Coverage is selective and counts
+            Shading shows documented destruction cases in this archive. Hover for country counts and available conversion records. Coverage is selective and counts
             do not measure national prevalence, severity, or current risk.
           </p>
         </div>
@@ -119,7 +122,11 @@ export default function WorldwidePage() {
               const incidents = incidentsByCountry.get(code);
               const count = incidents?.length ?? 0;
               const countryName = incidents?.[0].country ?? name;
-              const label = `${countryName} · ${countLabel(count)} in the archive`;
+              const conversions = conversionsByCountry.get(countryName)?.length ?? 0;
+              const conversionLabel = conversions
+                ? ` · ${conversions} conversion ${conversions === 1 ? "record" : "records"}`
+                : "";
+              const label = `${countryName} · ${count} destruction ${count === 1 ? "case" : "cases"}${conversionLabel}`;
               const shape = (
                 <path
                   d={path}
@@ -198,6 +205,20 @@ export default function WorldwidePage() {
                 <a href="#india-directory" className="mb-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
                   Browse the India masjid directory
                 </a>
+              )}
+              {code === "PSX" && (
+                <aside aria-labelledby="gaza-mosque-damage" className="mb-3 rounded-sm border border-rule bg-paper-soft p-5">
+                  <h4 id="gaza-mosque-damage" className="font-serif text-xl font-semibold">Reported mosque destruction in Gaza</h4>
+                  <p className="mt-2 max-w-3xl font-serif text-ink-muted">
+                    Gaza’s Ministry of Awqaf reported that Israeli military operations had completely destroyed
+                    <strong className="text-ink"> 1,076 mosques</strong> and partially damaged
+                    <strong className="text-ink"> 166</strong>, out of 1,275 mosques in the Gaza Strip.
+                    These are ministry figures reported on November 25, 2026. The heatmap counts individually documented archive entries.
+                  </p>
+                  <a href="https://alquds.com/en/posts/278358-despite-the-destruction-of-mosques-and-the-targeting-of-scholars-how-has-gaza" className="mt-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
+                    Al-Quds reporting on the ministry figures
+                  </a>
+                </aside>
               )}
               <ul className="grid gap-3">
                 {incidents.map((incident) => (
