@@ -1,3 +1,4 @@
+import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { masjidConversions } from "@/data/masjid-conversions";
 
@@ -32,6 +33,7 @@ export function MasjidConversions() {
                 </div>
                 <h4 className="mt-1 font-serif text-xl font-semibold">{entry.name}</h4>
                 <p className="mt-1 text-sm font-semibold text-gold-ink">{entry.use}</p>
+                <MasjidActionAttribution attribution={entry.attribution} source={entry.source} />
                 <MasjidPhotoFigure photo={entry.photo} />
                 <div className="grid max-w-3xl gap-2 font-serif text-ink-muted">
                   <p>{entry.history}</p>

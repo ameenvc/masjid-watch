@@ -1,3 +1,4 @@
+import type { ActionAttribution } from "@/components/MasjidActionAttribution";
 export type WorldwideIncident = {
   id: string;
   countryCode: string;
@@ -7,6 +8,7 @@ export type WorldwideIncident = {
   title: string;
   category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson";
   summary: string;
+  attribution: ActionAttribution;
   history?: { text: string; source?: { label: string; url: string } };
   source: { label: string; url: string };
 };
@@ -19,6 +21,10 @@ const chinaSource = {
 export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
     id: "karim-mosque",
+    attribution: {
+      name: "Sambhal district revenue authorities",
+      note: "India Today reports that revenue officers carried out the demolition under the supervision of the sub-divisional magistrate and tehsildar, with police present.",
+    },
     countryCode: "IND",
     country: "India",
     date: "2026-11-12",
@@ -33,6 +39,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "saharanpur-collectorate-mosque",
+    attribution: {
+      name: "Saharanpur district administration",
+      note: "The city magistrate confirmed the demolition to The Indian Express.",
+    },
     countryCode: "IND",
     country: "India",
     date: "2026-09-05",
@@ -47,6 +57,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "mussoorie-funeral-prayer-site",
+    attribution: {
+      name: "Local administration in Mussoorie",
+      note: "The Times of India reports that the demolition took place under the supervision of the local administration and police.",
+    },
     countryCode: "IND",
     country: "India",
     date: "2026-08-01",
@@ -61,6 +75,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "mohamadi-masjid",
+    attribution: {
+      name: "Kutch district authorities",
+      note: "The Bhuj Rural mamlatdar issued the encroachment order, according to the court reporting. The mosque’s managing body challenged the demolition.",
+    },
     countryCode: "IND",
     country: "India",
     date: "2026-06-21",
@@ -75,6 +93,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "raya-buzurg-mosque",
+    attribution: {
+      name: "Sambhal district administration",
+    },
     countryCode: "IND",
     country: "India",
     date: "2026-01-04",
@@ -89,6 +110,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "raza-e-mustafa-masjid",
+    attribution: {
+      name: "Sambhal district authorities in Chandausi",
+    },
     countryCode: "IND",
     country: "India",
     date: "2025-06-24",
@@ -103,6 +127,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "madni-masjid",
+    attribution: {
+      name: "Kushinagar district authorities",
+      note: "The Supreme Court issued notices to officials in the contempt proceedings, as reported by The Indian Express.",
+    },
     countryCode: "IND",
     country: "India",
     date: "2025-02-09",
@@ -117,6 +145,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "prabhas-patan-mosques",
+    attribution: {
+      name: "Gir Somnath district administration",
+    },
     countryCode: "IND",
     country: "India",
     date: "2024-09-28",
@@ -131,6 +162,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "mariyam-mosque",
+    attribution: {
+      name: "Haldwani Municipal Corporation",
+    },
     countryCode: "IND",
     country: "India",
     date: "2024-02-08",
@@ -145,6 +179,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "akhoondji-masjid",
+    attribution: {
+      name: "Delhi Development Authority (DDA)",
+    },
     countryCode: "IND",
     country: "India",
     date: "2024-01-30",
@@ -163,6 +200,13 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "great-omari-mosque",
+    attribution: {
+      name: "Israeli security forces",
+      note: "The UN Commission of Inquiry attributed the attack on the mosque to Israeli security forces.",
+      sources: [
+        { label: "UN Commission of Inquiry · A/HRC/59/26", url: "https://digitallibrary.un.org/record/4086524/files/A_HRC_59_26-EN.pdf#page=9" },
+      ],
+    },
     countryCode: "PSX",
     country: "Palestine",
     date: "2023-12-08",
@@ -181,6 +225,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "shahi-masjid-saidabad",
+    attribution: {
+      name: "Uttar Pradesh Public Works Department",
+      note: "Local police told AFP the demolition was part of the department’s road-widening work.",
+    },
     countryCode: "IND",
     country: "India",
     date: "2023-01-09",
@@ -195,6 +243,9 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "gareeb-nawaz-masjid",
+    attribution: {
+      name: "Barabanki district administration",
+    },
     countryCode: "IND",
     country: "India",
     date: "2021-05-17",
@@ -209,6 +260,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "liaoqiao-east-mosque",
+    attribution: {
+      name: "Chinese authorities’ mosque consolidation policy",
+      note: "Human Rights Watch documented the demolition in its investigation of the policy in Ningxia. Its case study did not identify the demolition crew.",
+    },
     countryCode: "CHN",
     country: "China",
     date: "2021-01",
@@ -220,6 +275,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "liaoqiao-central-mosque",
+    attribution: {
+      name: "Chinese authorities’ mosque consolidation policy",
+      note: "Human Rights Watch documented the demolition in its investigation of the policy in Ningxia. Its case study did not identify the demolition crew.",
+    },
     countryCode: "CHN",
     country: "China",
     date: "2020-08",
@@ -231,6 +290,13 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "al-nouri-mosque",
+    attribution: {
+      name: "Islamic State (ISIS)",
+      note: "The Iraqi government attributed the destruction to ISIS, according to the coalition’s June 2017 statement.",
+      sources: [
+        { label: "U.S. Central Command · Iraqi government attribution", url: "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/1224946/historic-mosque-destroyed-by-isis/" },
+      ],
+    },
     countryCode: "IRQ",
     country: "Iraq",
     date: "2017-06-21",
@@ -248,6 +314,10 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "victoria-islamic-center",
+    attribution: {
+      name: "Marq Perez",
+      note: "A U.S. federal jury convicted Perez of a hate crime in the burning of the mosque.",
+    },
     countryCode: "USA",
     country: "United States",
     date: "2017-01-28",
@@ -262,6 +332,13 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "ferhadija-mosque",
+    attribution: {
+      name: "Bosnian Serb forces",
+      note: "Reuters attributed the destruction to Bosnian Serb forces during the Bosnian War.",
+      sources: [
+        { label: "Reuters via Ahram Online", url: "https://english.ahram.org.eg/NewsContentP/2/208287/World/Historic-Bosnian-mosque-reopens-after--years-in-mo.aspx" },
+      ],
+    },
     countryCode: "BIH",
     country: "Bosnia and Herzegovina",
     date: "1993-05-07",
@@ -279,6 +356,15 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
   },
   {
     id: "babri-masjid",
+    attribution: {
+      name: "Crowd mobilized by the Ram Janmabhoomi movement",
+      note: "The Liberhan Commission named cadres of the RSS (Rashtriya Swayamsevak Sangh, a right-wing Hindu nationalist organization), VHP, Bajrang Dal, BJP, and Shiv Sena as present and supporting the demolition. Separately, a special CBI court acquitted all 32 surviving defendants in 2020, citing insufficient evidence.",
+      sources: [
+        { label: "Liberhan Commission report", url: "https://www.mha.gov.in/sites/default/files/LAC-Chap-I_2.pdf#page=2" },
+        { label: "Library of Congress · RSS profile", url: "https://www.loc.gov/item/lcwaN0002938/" },
+        { label: "The Indian Express · 2020 acquittals", url: "https://indianexpress.com/article/india/babri-masjid-demolition-ayodhya-6656454/" },
+      ],
+    },
     countryCode: "IND",
     country: "India",
     date: "1992-12-06",

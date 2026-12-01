@@ -1,3 +1,4 @@
+import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
 import Script from "next/script";
 import { MasjidConversions } from "@/components/MasjidConversions";
 import { masjidConversions } from "@/data/masjid-conversions";
@@ -59,6 +60,7 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
       </div>
       <h4 className="mt-3 font-serif text-xl font-semibold">{incident.title}</h4>
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">{incident.summary}</p>
+      <MasjidActionAttribution attribution={incident.attribution} source={incident.source} />
       <MasjidPhotoFigure photo={getIncidentPhoto(incident.id)} />
       {incident.history && (
         <div className="mt-3 max-w-3xl font-serif text-ink-muted">

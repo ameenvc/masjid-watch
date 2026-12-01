@@ -1,3 +1,4 @@
+import type { ActionAttribution } from "@/components/MasjidActionAttribution";
 import type { MasjidPhoto } from "./masjid-archive-media";
 
 type MasjidConversion = {
@@ -8,6 +9,7 @@ type MasjidConversion = {
   use: string;
   context: "Conversion after conquest" | "Later conversion after conquest" | "Conversion under occupation";
   history: string;
+  attribution: ActionAttribution;
   remains: string;
   source: { label: string; url: string };
   photo?: MasjidPhoto;
@@ -28,6 +30,10 @@ function commonsPhoto(id: string, file: string, caption: string, author: string,
 export const masjidConversions: readonly MasjidConversion[] = [
   {
     id: "cordoba",
+    attribution: {
+      name: "Castilian Crown under Ferdinand III",
+      note: "UNESCO dates the installation of the cathedral to Ferdinand III’s conquest of Córdoba in 1236.",
+    },
     country: "Spain",
     place: "Córdoba, Andalusia",
     name: "Great Mosque of Córdoba",
@@ -40,6 +46,13 @@ export const masjidConversions: readonly MasjidConversion[] = [
   },
   {
     id: "seville",
+    attribution: {
+      name: "Castilian Crown under Ferdinand III",
+      note: "The mosque was adapted to Christian use following the 1248 conquest. The cathedral chapter later built the Gothic cathedral on the site.",
+      sources: [
+        { label: "Seville Cathedral · Historical account", url: "https://www.catedraldesevilla.es/en/the-cathedral-of-seville-the-great-construction-project-of-the-15th-century/" },
+      ],
+    },
     country: "Spain",
     place: "Seville, Andalusia",
     name: "Great Mosque of Seville",
@@ -52,6 +65,10 @@ export const masjidConversions: readonly MasjidConversion[] = [
   },
   {
     id: "toledo",
+    attribution: {
+      name: "Knights Hospitaller",
+      note: "The building was transferred to the order after the Castilian conquest and later consecrated as a chapel. Smarthistory distinguishes this transfer from the earlier capture of Toledo.",
+    },
     country: "Spain",
     place: "Toledo, Castilla-La Mancha",
     name: "Bab al-Mardum Mosque",
@@ -64,6 +81,10 @@ export const masjidConversions: readonly MasjidConversion[] = [
   },
   {
     id: "mertola",
+    attribution: {
+      name: "Order of Saint James",
+      note: "The University of Évora’s archaeological guide describes the consecration after the order captured Mértola in 1238.",
+    },
     country: "Portugal",
     place: "Mértola, Alentejo",
     name: "Mosque of Mārtulah",
@@ -76,6 +97,14 @@ export const masjidConversions: readonly MasjidConversion[] = [
   },
   {
     id: "pecs",
+    attribution: {
+      name: "Catholic authorities following Habsburg rule",
+      note: "UNESCO documents Catholic use from the 18th century after the Habsburg takeover. The Hungarian Catholic Lexicon identifies the Jesuits as receiving and converting the mosque.",
+      sources: [
+        { label: "Hungarian Catholic Lexicon · Pécs", url: "https://lexikon.katolikus.hu/P/P%C3%A9cs.html" },
+        { label: "UNESCO World Heritage documentation", url: "https://whc.unesco.org/document/160#page=220" },
+      ],
+    },
     country: "Hungary",
     place: "Pécs, Baranya",
     name: "Gázi Kászim Pasha Mosque",
@@ -88,6 +117,10 @@ export const masjidConversions: readonly MasjidConversion[] = [
   },
   {
     id: "pylos",
+    attribution: {
+      name: "Venetian authorities",
+      note: "The Greek Ministry of Culture dates its Catholic conversion to Venetian rule. The building was later adapted for Orthodox worship.",
+    },
     country: "Greece",
     place: "Pylos, Peloponnese",
     name: "Ottoman mosque at Niokastro",
