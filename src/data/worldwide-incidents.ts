@@ -641,11 +641,12 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     id: "babri-masjid",
     attribution: {
       kind: "Mobilized crowd",
-      name: "Crowd mobilized by the Ram Janmabhoomi movement",
-      note: "The Liberhan Commission named cadres of the RSS (Rashtriya Swayamsevak Sangh, a right-wing Hindu nationalist organization), VHP, Bajrang Dal, BJP, and Shiv Sena as present and supporting the demolition. Separately, a special CBI court acquitted all 32 surviving defendants in 2020, citing insufficient evidence.",
+      name: "Ram Janmabhoomi movement crowd, including RSS and BJP cadres",
+      note: "The Liberhan Commission recorded the presence of cadres and leaders from the Rashtriya Swayamsevak Sangh (RSS), Bharatiya Janata Party (BJP), Vishwa Hindu Parishad (VHP), Bajrang Dal, and Shiv Sena. Its findings implicated senior RSS and BJP leaders. In 2020, a special CBI court acquitted all 32 surviving defendants, citing insufficient evidence.",
       sources: [
         { label: "Liberhan Commission report", url: "https://www.mha.gov.in/sites/default/files/LAC-Chap-I_2.pdf#page=2" },
         { label: "Library of Congress · RSS profile", url: "https://www.loc.gov/item/lcwaN0002938/" },
+        { label: "The Indian Express · commission findings", url: "https://indianexpress.com/article/india/justice-liberhanbabri-masjid-demolition-6657370/" },
         { label: "The Indian Express · 2020 acquittals", url: "https://indianexpress.com/article/india/babri-masjid-demolition-ayodhya-6656454/" },
       ],
     },
