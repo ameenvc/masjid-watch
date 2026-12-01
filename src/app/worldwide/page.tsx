@@ -11,7 +11,8 @@ const heatScale = [
   { label: "No records in this archive", color: "#d2ded7" },
   { label: "1 case", color: "#e2b374" },
   { label: "2 cases", color: "#bd6d3b" },
-  { label: "3 or more cases", color: "#893c31" },
+  { label: "3–5 cases", color: "#a45039" },
+  { label: "6 or more cases", color: "#703028" },
 ];
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
@@ -87,7 +88,7 @@ export default function WorldwidePage() {
             const shape = (
               <path
                 d={path}
-                fill={heatScale[Math.min(count, heatScale.length - 1)].color}
+                fill={heatScale[count >= 6 ? 4 : Math.min(count, 3)].color}
                 fillRule="evenodd"
                 stroke="var(--paper)"
                 strokeWidth="0.32"

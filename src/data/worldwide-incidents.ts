@@ -17,6 +17,90 @@ const chinaSource = {
 
 export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
+    id: "karim-mosque",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-11-12",
+    place: "Kutubpur Sakta, Sambhal, Uttar Pradesh",
+    title: "Karim Mosque demolished",
+    category: "Demolition",
+    summary: "Authorities demolished the mosque after officials said its committee could not produce the Waqf Board’s construction permission.",
+    source: {
+      label: "India Today",
+      url: "https://www.indiatoday.in/india/story/uttar-pradesh-sambhal-mosque-demolition-mosque-missing-waqf-board-permission-3037729-2026-11-12",
+    },
+  },
+  {
+    id: "saharanpur-collectorate-mosque",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-09-05",
+    place: "Saharanpur, Uttar Pradesh",
+    title: "Saharanpur collectorate mosque demolished",
+    category: "Demolition",
+    summary: "The district administration demolished the mosque after proceedings over alleged occupation of government land. The mosque’s caretaker disputed whether due process had been followed.",
+    source: {
+      label: "The Indian Express",
+      url: "https://indianexpress.com/article/cities/lucknow/uttar-pradesh-saharanpur-mosque-demolished-bulldozer-action-collectorate-10864121/",
+    },
+  },
+  {
+    id: "mussoorie-funeral-prayer-site",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-08-01",
+    place: "Mussoorie, Uttarakhand",
+    title: "Mussoorie mosque demolished",
+    category: "Demolition",
+    summary: "Authorities razed a building that residents described as a mosque long used for funeral prayers. Residents protested the demolition.",
+    source: {
+      label: "The Times of India",
+      url: "https://timesofindia.indiatimes.com/city/dehradun/mosque-razed-as-protests-erupt-in-mussoorie/articleshow/132795440.cms",
+    },
+  },
+  {
+    id: "mohamadi-masjid",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-06-21",
+    place: "Kutch, Gujarat",
+    title: "Mohamadi Masjid demolished",
+    category: "Demolition",
+    summary: "Authorities demolished the mosque after an encroachment order. Its managing body challenged the action, and the Gujarat High Court sought a response from the district collector.",
+    source: {
+      label: "The Indian Express",
+      url: "https://indianexpress.com/article/cities/ahmedabad/notice-reply-masjid-demolition-in-3-4-days-high-court-seeks-kutch-collectors-response-10920657/",
+    },
+  },
+  {
+    id: "raya-buzurg-mosque",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-01-04",
+    place: "Raya Buzurg, Sambhal, Uttar Pradesh",
+    title: "Raya Buzurg mosque demolition completed",
+    category: "Demolition",
+    summary: "The district administration completed the demolition in January after an initial phase in October 2025. Officials said the mosque stood on government land. Both phases are recorded as one case.",
+    source: {
+      label: "NDTV",
+      url: "https://www.ndtv.com/india-news/in-uttar-pradesh-sambhal-crackdown-illegal-religious-structures-razed-power-theft-plugged-10327027",
+    },
+  },
+  {
+    id: "raza-e-mustafa-masjid",
+    countryCode: "IND",
+    country: "India",
+    date: "2025-06-24",
+    place: "Chandausi, Sambhal, Uttar Pradesh",
+    title: "Raza-e-Mustafa Masjid demolished",
+    category: "Demolition",
+    summary: "Municipal authorities completed the demolition after an earlier attempt was paused at the mosque committee’s request. Officials said the building stood on municipal land.",
+    source: {
+      label: "Hindustan Times",
+      url: "https://www.hindustantimes.com/cities/lucknow-news/mosque-razed-in-sambhal-over-illegal-construction-101750775074733.html",
+    },
+  },
+  {
     id: "madni-masjid",
     countryCode: "IND",
     country: "India",
@@ -28,6 +112,20 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     source: {
       label: "The Indian Express",
       url: "https://indianexpress.com/article/india/sc-contempt-notice-to-up-govt-demolition-9840648/",
+    },
+  },
+  {
+    id: "prabhas-patan-mosques",
+    countryCode: "IND",
+    country: "India",
+    date: "2024-09-28",
+    place: "Prabhas Patan, Gir Somnath, Gujarat",
+    title: "Mosques razed in Prabhas Patan",
+    category: "Demolition",
+    summary: "District authorities demolished nine Muslim religious structures, including mosques and dargahs, in a drive over alleged encroachment. This entry counts the operation once because the source reports a combined figure.",
+    source: {
+      label: "Hindustan Times",
+      url: "https://www.hindustantimes.com/india-news/nine-shrines-demolished-during-anti-encroachment-drive-in-gujarat-101727549150666.html",
     },
   },
   {
@@ -84,6 +182,20 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     source: {
       label: "AFP Fact Check",
       url: "https://factcheck.afp.com/doc.afp.com.337E3A6",
+    },
+  },
+  {
+    id: "gareeb-nawaz-masjid",
+    countryCode: "IND",
+    country: "India",
+    date: "2021-05-17",
+    place: "Ram Sanehi Ghat, Barabanki, Uttar Pradesh",
+    title: "Gareeb Nawaz Masjid demolished",
+    category: "Demolition",
+    summary: "The district administration demolished the mosque, describing it as an illegal structure. The Uttar Pradesh Sunni Central Waqf Board disputed the action and sought restoration.",
+    source: {
+      label: "The Indian Express",
+      url: "https://indianexpress.com/article/india/barabanki-mosque-demolition-sunni-waqf-board-to-move-hc-seek-mosque-restoration-7321011/",
     },
   },
   {
@@ -148,6 +260,20 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     source: {
       label: "Radio Free Europe/Radio Liberty",
       url: "https://www.rferl.org/a/balkans-without-borders-banja-luka-mosque-reopened/27717823.html",
+    },
+  },
+  {
+    id: "babri-masjid",
+    countryCode: "IND",
+    country: "India",
+    date: "1992-12-06",
+    place: "Ayodhya, Uttar Pradesh",
+    title: "Babri Masjid demolished",
+    category: "Demolition",
+    summary: "A mob demolished the mosque. In its 2019 judgment on the Ayodhya dispute, the Supreme Court condemned the destruction as a serious violation of the rule of law.",
+    source: {
+      label: "Supreme Court of India",
+      url: "https://api.sci.gov.in/supremecourt/2010/36350/36350_2010_1_1502_18205_Judgement_09-Nov-2019.pdf#page=914",
     },
   },
 ];
