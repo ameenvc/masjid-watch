@@ -3,19 +3,25 @@ import worldCountryPaths from "@/data/world-country-paths.json";
 import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
 
 export const metadata: Metadata = {
-  title: "Worldwide Masjid Incidents",
-  description: "A country-by-country list and heatmap of documented incidents affecting mosques worldwide.",
+  title: "Worldwide Masjid Destruction",
+  description: "A country-by-country list and heatmap of documented mosque demolitions and physical destruction.",
 };
 
 const heatScale = [
   { label: "No records in this archive", color: "#d2ded7" },
-  { label: "1 incident", color: "#e2b374" },
-  { label: "2 incidents", color: "#bd6d3b" },
-  { label: "3 or more incidents", color: "#893c31" },
+  { label: "1 case", color: "#e2b374" },
+  { label: "2 cases", color: "#bd6d3b" },
+  { label: "3 or more cases", color: "#893c31" },
 ];
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   dateStyle: "long",
+  timeZone: "UTC",
+});
+
+const monthFormatter = new Intl.DateTimeFormat("en", {
+  month: "long",
+  year: "numeric",
   timeZone: "UTC",
 });
 
@@ -29,14 +35,14 @@ function countryAnchor(code: string) {
 }
 
 function countLabel(count: number) {
-  return `${count} ${count === 1 ? "incident" : "incidents"}`;
+  return `${count} ${count === 1 ? "case" : "cases"}`;
 }
 
 function IncidentCard({ incident }: { incident: WorldwideIncident }) {
   return (
     <article className="rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
-        <time dateTime={incident.date}>{dateFormatter.format(new Date(incident.date))}</time>
+        <time dateTime={incident.date}>{(incident.date.length === 7 ? monthFormatter : dateFormatter).format(new Date(incident.date))}</time>
         <span>{incident.place}</span>
         <span className="rounded-sm border border-rule bg-paper-soft px-2 py-0.5 text-xs font-semibold text-ink">
           {incident.category}
@@ -54,9 +60,9 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
 export default function WorldwidePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid incidents</h1>
+      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid destruction</h1>
       <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
-        Browse sourced reports of attacks, arson, and demolitions affecting mosques and worshippers.
+        Browse documented cases where masjids were demolished, destroyed, or sustained major structural damage.
       </p>
       <p className="mt-3 text-sm font-semibold text-gold-ink">
         {countLabel(worldwideIncidents.length)} across {countries.length} countries
@@ -66,7 +72,7 @@ export default function WorldwidePage() {
         <div className="px-5 pt-5 sm:px-7">
           <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
           <p className="mt-2 max-w-3xl text-sm text-ink-muted">
-            Shading shows the number of reports in this archive. Coverage is selective and counts
+            Shading shows the number of documented cases in this archive. Coverage is selective and counts
             do not measure national prevalence, severity, or current risk.
           </p>
         </div>
@@ -121,7 +127,7 @@ export default function WorldwidePage() {
       </figure>
 
       <section aria-labelledby="country-heading" className="mt-10">
-        <h2 id="country-heading" className="font-display text-3xl">Incidents by country</h2>
+        <h2 id="country-heading" className="font-display text-3xl">Destruction cases by country</h2>
         <nav aria-label="Jump to a country" className="mt-4">
           <ul className="flex flex-wrap gap-2">
             {countries.map(([code, incidents]) => (
