@@ -42,7 +42,24 @@ export function DestructionActorAnalysis({ incidents }: { incidents: readonly Wo
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           {kinds.map(([kind, records]) => (
             <li key={kind}>
-              {kind} <strong className="text-ink">· {records.length} {records.length === 1 ? "case" : "cases"}</strong>
+              <details>
+                <summary className="cursor-pointer font-semibold text-tile">
+                  {kind} <strong className="text-ink">· {records.length} {records.length === 1 ? "case" : "cases"}</strong>
+                </summary>
+                <ul className="mt-2 grid gap-2">
+                  {records.map((incident) => (
+                    <li key={incident.id}>
+                      <a href={`#incident-${incident.id}`} className="text-tile underline underline-offset-4">
+                        {incident.title}
+                      </a>
+                      <p>{incident.attribution.name}</p>
+                      <a href={incident.source.url} className="text-tile underline underline-offset-4">
+                        {incident.source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
               {kind === "Mobilized crowd" && babriMasjid && (
                 <a href={`#incident-${babriMasjid.id}`} className="mt-1 block text-tile underline underline-offset-4">
                   Babri Masjid · RSS and BJP attribution

@@ -138,7 +138,7 @@ export default function WorldwidePage() {
         <div className="px-5 pt-5 sm:px-7">
           <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
           <p className="mt-2 max-w-3xl text-sm text-ink-muted">
-            Shading shows the number of documented cases in the archive. Hover for country counts and available conversion records. Coverage varies by country and period.
+            The heatmap counts destruction case records in this archive. Hover for country counts and available conversion records. Coverage varies by country and period.
           </p>
         </div>
         <div data-country-map className="relative mt-4">
@@ -155,7 +155,7 @@ export default function WorldwidePage() {
               const conversionLabel = conversions
                 ? ` · ${conversions} conversion ${conversions === 1 ? "record" : "records"}`
                 : "";
-              const label = `${countryName} · ${count} destruction ${count === 1 ? "case" : "cases"}${conversionLabel}`;
+              const label = `${countryName} · ${count} destruction ${count === 1 ? "case" : "cases"} in the archive${conversionLabel}`;
               const shape = (
                 <path
                   d={path}
@@ -257,7 +257,7 @@ export default function WorldwidePage() {
                     Gaza’s Ministry of Awqaf reported that Israeli military operations had completely destroyed
                     <strong className="text-ink"> 1,076 mosques</strong> and partially damaged
                     <strong className="text-ink"> 166</strong>, out of 1,275 mosques in the Gaza Strip.
-                    These are ministry figures reported on November 25, 2026. The heatmap counts individually documented archive entries.
+                    Reporting date: November 25, 2026. These figures cover the Gaza Strip. The heatmap total counts the individual cases listed below.
                   </p>
                   <a href="https://alquds.com/en/posts/278358-despite-the-destruction-of-mosques-and-the-targeting-of-scholars-how-has-gaza" className="mt-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
                     Al-Quds reporting on the ministry figures
