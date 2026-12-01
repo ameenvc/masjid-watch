@@ -1,0 +1,158 @@
+import type { Metadata } from "next";
+import worldCountryPaths from "@/data/world-country-paths.json";
+import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
+
+export const metadata: Metadata = {
+  title: "Worldwide Masjid Incidents",
+  description: "A country-by-country list and heatmap of documented incidents affecting mosques worldwide.",
+};
+
+const heatScale = [
+  { label: "No records in this archive", color: "#d2ded7" },
+  { label: "1 incident", color: "#e2b374" },
+  { label: "2 incidents", color: "#bd6d3b" },
+  { label: "3 or more incidents", color: "#893c31" },
+];
+
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+const incidentsByCountry = Map.groupBy(worldwideIncidents, (incident) => incident.countryCode);
+const countries = [...incidentsByCountry.entries()].sort(([, a], [, b]) =>
+  a[0].country.localeCompare(b[0].country),
+);
+
+function countryAnchor(code: string) {
+  return `country-${code.toLowerCase()}`;
+}
+
+function countLabel(count: number) {
+  return `${count} ${count === 1 ? "incident" : "incidents"}`;
+}
+
+function IncidentCard({ incident }: { incident: WorldwideIncident }) {
+  return (
+    <article className="rounded-sm border border-rule bg-paper p-5">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
+        <time dateTime={incident.date}>{dateFormatter.format(new Date(incident.date))}</time>
+        <span>{incident.place}</span>
+        <span className="rounded-sm border border-rule bg-paper-soft px-2 py-0.5 text-xs font-semibold text-ink">
+          {incident.category}
+        </span>
+      </div>
+      <h4 className="mt-3 font-serif text-xl font-semibold">{incident.title}</h4>
+      <p className="mt-2 max-w-3xl font-serif text-ink-muted">{incident.summary}</p>
+      <a href={incident.source.url} className="mt-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
+        {incident.source.label}
+      </a>
+    </article>
+  );
+}
+
+export default function WorldwidePage() {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid incidents</h1>
+      <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
+        Browse sourced reports of attacks, arson, and demolitions affecting mosques and worshippers.
+      </p>
+      <p className="mt-3 text-sm font-semibold text-gold-ink">
+        {countLabel(worldwideIncidents.length)} across {countries.length} countries
+      </p>
+
+      <figure className="mt-8 overflow-hidden rounded-sm border border-rule bg-paper">
+        <div className="px-5 pt-5 sm:px-7">
+          <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
+          <p className="mt-2 max-w-3xl text-sm text-ink-muted">
+            Shading shows the number of reports in this archive. Coverage is selective and counts
+            do not measure national prevalence, severity, or current risk.
+          </p>
+        </div>
+        <svg
+          viewBox="0 0 360 142"
+          aria-labelledby="map-heading"
+          className="mt-4 block h-auto w-full bg-paper-soft"
+        >
+          {worldCountryPaths.map(({ code, path }) => {
+            const incidents = incidentsByCountry.get(code);
+            const count = incidents?.length ?? 0;
+            const shape = (
+              <path
+                d={path}
+                fill={heatScale[Math.min(count, heatScale.length - 1)].color}
+                fillRule="evenodd"
+                stroke="var(--paper)"
+                strokeWidth="0.32"
+                className={incidents ? "group-hover:stroke-ink group-focus-visible:stroke-ink" : undefined}
+                aria-hidden="true"
+              />
+            );
+
+            return incidents ? (
+              <a
+                key={code}
+                href={`#${countryAnchor(code)}`}
+                aria-label={`${incidents[0].country}, ${countLabel(count)}`}
+                className="group"
+              >
+                <title>{incidents[0].country} · {countLabel(count)}</title>
+                {shape}
+              </a>
+            ) : (
+              <g key={code}>{shape}</g>
+            );
+          })}
+        </svg>
+        <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-ink-muted sm:px-7">
+          <ul aria-label="Heatmap legend" className="flex flex-wrap gap-x-4 gap-y-2">
+            {heatScale.map(({ label, color }) => (
+              <li key={label} className="inline-flex items-center gap-2">
+                <span aria-hidden="true" className="h-3 w-3 rounded-sm border border-rule" style={{ backgroundColor: color }} />
+                {label}
+              </li>
+            ))}
+          </ul>
+          <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" className="underline underline-offset-2">
+            Map boundaries by Natural Earth
+          </a>
+        </figcaption>
+      </figure>
+
+      <section aria-labelledby="country-heading" className="mt-10">
+        <h2 id="country-heading" className="font-display text-3xl">Incidents by country</h2>
+        <nav aria-label="Jump to a country" className="mt-4">
+          <ul className="flex flex-wrap gap-2">
+            {countries.map(([code, incidents]) => (
+              <li key={code}>
+                <a
+                  href={`#${countryAnchor(code)}`}
+                  className="inline-flex items-center gap-2 rounded-sm border border-rule bg-paper px-3 py-2 text-sm hover:border-tile"
+                >
+                  {incidents[0].country}
+                  <span className="font-semibold text-tile">({incidents.length})</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-7 grid gap-7">
+          {countries.map(([code, incidents]) => (
+            <section key={code} id={countryAnchor(code)} tabIndex={-1} aria-labelledby={`heading-${code}`} className="scroll-mt-4">
+              <h3 id={`heading-${code}`} className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-rule pb-2 font-display text-2xl">
+                {incidents[0].country}
+                <span className="font-sans text-xs font-semibold tracking-normal text-ink-muted">{countLabel(incidents.length)}</span>
+              </h3>
+              <ul className="grid gap-3">
+                {incidents.map((incident) => (
+                  <li key={incident.id}><IncidentCard incident={incident} /></li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
