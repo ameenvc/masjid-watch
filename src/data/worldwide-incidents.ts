@@ -100,6 +100,57 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     },
   },
   {
+    id: "bint-jbeil-grand-mosque",
+    countryCode: "LBN",
+    country: "Lebanon",
+    date: "2026-08",
+    dateLabel: "Destroyed by August 2026",
+    place: "Bint Jbeil, southern Lebanon",
+    title: "Bint Jbeil Grand Mosque destroyed",
+    category: "Destruction in conflict",
+    summary: "A UN human rights assessment documented the destruction of the Grand Mosque and damage across the town centre.",
+    attribution: {
+      kind: "Military or wartime forces",
+      name: "Israeli military",
+      note: "The UN assessment documented the mosque’s destruction as part of the Israeli military’s destruction of buildings in Bint Jbeil.",
+      sources: [
+        { label: "Reuters · coverage of the UN findings", url: "https://www.reuters.com/world/middle-east/israel-committed-war-crimes-murder-forcible-transfer-lebanon-un-investigation-2026-12-01/" },
+      ],
+    },
+    history: { text: "The mosque was more than 400 years old when it was destroyed." },
+    source: {
+      label: "UN human rights assessment, hosted by RTÉ",
+      url: "https://www.rte.ie/documents/news/2026/12/ohchr-lebanon-assessment-mission-report-2026.pdf#page=28",
+    },
+  },
+  {
+    id: "mustafa-qadri-mosque",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-06-24",
+    dateLabel: "June 6–25, 2026",
+    place: "Kaserwa, Sambhal, Uttar Pradesh",
+    title: "Mustafa Qadri Mosque demolished",
+    category: "Demolition",
+    summary: "Authorities began demolishing the mosque on June 6. The remaining portions were removed overnight on June 24–25.",
+    attribution: {
+      kind: "Civil government authorities",
+      administration: "uttar-pradesh",
+      name: "Sambhal district administration",
+      note: "Reporting identifies the district administration and a revenue court eviction order.",
+      sources: [
+        { label: "The Indian Express · district administration response", url: "https://indianexpress.com/article/cities/lucknow/sambhal-admin-refutes-samajwadi-party-leaders-charge-on-mosque-demolition-10728891/" },
+        { label: "India Today · mosque committee challenge", url: "https://www.indiatoday.in/india/story/uttar-pradesh-sambhal-mosque-demolition-mustafa-qadri-mosque-government-land-claim-2922876-2026-06-06" },
+      ],
+    },
+    officialClaim: "Officials said the mosque stood on government graveyard land.",
+    response: "The mosque committee challenged the demolition through legal channels, according to India Today.",
+    source: {
+      label: "ABP Live · removal of the remaining structure",
+      url: "https://www.abplive.com/states/up-uk/sambhal-bulldozer-ran-again-at-mustafa-qadri-mosque-remaining-part-demolished-ann-3150335",
+    },
+  },
+  {
     id: "mohamadi-masjid",
     attribution: {
       kind: "Civil government authorities",
@@ -122,6 +173,22 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     },
   },
   {
+    id: "zawtar-al-sharqiyah-mosque",
+    countryCode: "LBN",
+    country: "Lebanon",
+    date: "2026-04-26",
+    place: "Zawtar al-Sharqiyah, southern Lebanon",
+    title: "Mosque destroyed in Zawtar al-Sharqiyah",
+    category: "Destruction in conflict",
+    summary: "AFP reported that an airstrike destroyed a mosque and another religious building in the village.",
+    attribution: {
+      kind: "Military or wartime forces",
+      name: "Israeli military",
+      note: "AFP attributed the airstrike to Israeli forces.",
+    },
+    source: { label: "AFP reporting, published by Dawn", url: "https://www.dawn.com/news/1995313" },
+  },
+  {
     id: "raya-buzurg-mosque",
     attribution: {
       kind: "Civil government authorities",
@@ -139,6 +206,26 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     source: {
       label: "NDTV",
       url: "https://www.ndtv.com/india-news/in-uttar-pradesh-sambhal-crackdown-illegal-religious-structures-razed-power-theft-plugged-10327027",
+    },
+  },
+  {
+    id: "al-safiya-mosque",
+    countryCode: "SDN",
+    country: "Sudan",
+    date: "2025-09-19",
+    place: "El Fasher, North Darfur",
+    title: "Al-Safiya Mosque struck during dawn prayers",
+    category: "Destruction in conflict",
+    summary: "Satellite analysis confirmed the destruction of the main section of the roof after a strike on the mosque during dawn prayers.",
+    attribution: {
+      kind: "Non-state armed group",
+      name: "Rapid Support Forces (reported)",
+      note: "Sudan Tribune attributed the strike to the Rapid Support Forces, citing witnesses and medical responders. Yale’s satellite analysis documented physical damage.",
+      sources: [{ label: "Sudan Tribune · witness reporting", url: "https://sudantribune.com/article/305202" }],
+    },
+    source: {
+      label: "Yale Humanitarian Research Lab · satellite assessment",
+      url: "https://static1.squarespace.com/static/5644a0e7e4b042aca2c36b4a/t/68d1a4f17bee1d7653d23589/1758569713641/2025.09.22%2BHRL%2BAlSafiya%2BMosque.pdf#page=3",
     },
   },
   {

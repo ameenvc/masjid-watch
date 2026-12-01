@@ -35,7 +35,8 @@ const monthFormatter = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
-const incidentsByCountry = Map.groupBy(worldwideIncidents, (incident) => incident.countryCode);
+const incidentsByDate = [...worldwideIncidents].sort((a, b) => b.date.localeCompare(a.date));
+const incidentsByCountry = Map.groupBy(incidentsByDate, (incident) => incident.countryCode);
 const countries = [...incidentsByCountry.entries()].sort(([, a], [, b]) =>
   b.length - a.length || a[0].country.localeCompare(b[0].country),
 );
@@ -57,7 +58,7 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
   );
 
   return (
-    <article className="rounded-sm border border-rule bg-paper p-5">
+    <article id={`incident-${incident.id}`} tabIndex={-1} className="scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
         <time dateTime={incident.date}>{dateLabel}</time>
         <span>{incident.place}</span>
@@ -108,7 +109,7 @@ export default function WorldwidePage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid archive</h1>
       <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
-        Explore documented masjid destruction, historical changes of use, and researched mosque records from India.
+        Explore mosque destruction and partial demolition from historical periods through recent conflicts and civil demolitions, alongside conversion records and the India masjid directory.
       </p>
       <p className="mt-3 text-sm font-semibold text-gold-ink">
         {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries
@@ -137,8 +138,7 @@ export default function WorldwidePage() {
         <div className="px-5 pt-5 sm:px-7">
           <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
           <p className="mt-2 max-w-3xl text-sm text-ink-muted">
-            Shading shows documented destruction cases in this archive. Hover for country counts and available conversion records. The archive includes selected historical and recent cases. Counts
-            do not measure national prevalence, severity, or current risk.
+            Shading shows the number of documented cases in the archive. Hover for country counts and available conversion records. Coverage varies by country and period.
           </p>
         </div>
         <div data-country-map className="relative mt-4">
@@ -205,6 +205,20 @@ export default function WorldwidePage() {
           </a>
         </figcaption>
       </figure>
+
+      <section aria-labelledby="recent-destruction" className="mt-10">
+        <h2 id="recent-destruction" className="font-display text-3xl">Latest destruction cases by incident date</h2>
+        <ul className="mt-4 grid gap-2">
+          {incidentsByDate.slice(0, 6).map((incident) => (
+            <li key={incident.id}>
+              <a href={`#incident-${incident.id}`} className="font-semibold text-tile underline underline-offset-4">
+                {incident.title}
+              </a>
+              <span className="ml-2 text-sm text-ink-muted">· {incident.country}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="country-heading" className="mt-10">
         <h2 id="country-heading" className="font-display text-3xl">Destruction cases by country</h2>
