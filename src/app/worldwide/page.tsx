@@ -1,3 +1,4 @@
+import { IndiaMasjidDisputes, indiaDisputeCount } from "@/components/IndiaMasjidDisputes";
 import { DestructionActorAnalysis } from "@/components/DestructionActorAnalysis";
 import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
 import Script from "next/script";
@@ -108,7 +109,7 @@ export default function WorldwidePage() {
         {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries
       </p>
 
-      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-3">
+      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <a href="#world-heatmap" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
           <span className="block font-semibold text-tile">World heatmap</span>
           <span className="mt-1 block text-sm text-ink-muted">Browse documented destruction cases by country</span>
@@ -116,6 +117,10 @@ export default function WorldwidePage() {
         <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
           <span className="block font-semibold text-tile">Mosque conversions</span>
           <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
+        </a>
+        <a href="#india-disputes" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+          <span className="block font-semibold text-tile">India mosque disputes</span>
+          <span className="mt-1 block text-sm text-ink-muted">{indiaDisputeCount} named cases with documented proceedings</span>
         </a>
         <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
           <span className="block font-semibold text-tile">India masjid directory</span>
@@ -251,6 +256,7 @@ export default function WorldwidePage() {
       </section>
 
       <MasjidConversions />
+      <IndiaMasjidDisputes />
       <IndiaMasjidDirectory />
     </div>
   );
