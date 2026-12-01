@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { MasjidConversions } from "@/components/MasjidConversions";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { getIncidentPhoto } from "@/data/masjid-archive-media";
@@ -108,41 +109,52 @@ export default function WorldwidePage() {
             do not measure national prevalence, severity, or current risk.
           </p>
         </div>
-        <svg
-          viewBox="0 0 360 142"
-          aria-labelledby="map-heading"
-          className="mt-4 block h-auto w-full bg-paper-soft"
-        >
-          {worldCountryPaths.map(({ code, path }) => {
-            const incidents = incidentsByCountry.get(code);
-            const count = incidents?.length ?? 0;
-            const shape = (
-              <path
-                d={path}
-                fill={heatScale[count >= 6 ? 4 : Math.min(count, 3)].color}
-                fillRule="evenodd"
-                stroke="var(--paper)"
-                strokeWidth="0.32"
-                className={incidents ? "group-hover:stroke-ink group-focus-visible:stroke-ink" : undefined}
-                aria-hidden="true"
-              />
-            );
+        <div data-country-map className="relative mt-4">
+          <svg
+            viewBox="0 0 360 142"
+            aria-labelledby="map-heading"
+            className="block h-auto w-full bg-paper-soft"
+          >
+            {worldCountryPaths.map(({ code, name, path }) => {
+              const incidents = incidentsByCountry.get(code);
+              const count = incidents?.length ?? 0;
+              const countryName = incidents?.[0].country ?? name;
+              const label = `${countryName} · ${countLabel(count)} in the archive`;
+              const shape = (
+                <path
+                  d={path}
+                  fill={heatScale[count >= 6 ? 4 : Math.min(count, 3)].color}
+                  fillRule="evenodd"
+                  stroke="var(--paper)"
+                  strokeWidth="0.32"
+                  className={incidents ? "group-hover:stroke-ink group-focus-visible:stroke-ink" : undefined}
+                  data-country-label={label}
+                  aria-hidden="true"
+                />
+              );
 
-            return incidents ? (
-              <a
-                key={code}
-                href={`#${countryAnchor(code)}`}
-                aria-label={`${incidents[0].country}, ${countLabel(count)}`}
-                className="group"
-              >
-                <title>{incidents[0].country} · {countLabel(count)}</title>
-                {shape}
-              </a>
-            ) : (
-              <g key={code}>{shape}</g>
-            );
-          })}
-        </svg>
+              return incidents ? (
+                <a
+                  key={code}
+                  href={`#${countryAnchor(code)}`}
+                  aria-label={`${incidents[0].country}, ${countLabel(count)}`}
+                  className="group"
+                >
+                  {shape}
+                </a>
+              ) : (
+                <g key={code}>{shape}</g>
+              );
+            })}
+          </svg>
+          <div
+            data-country-tooltip
+            aria-hidden="true"
+            hidden
+            className="pointer-events-none absolute z-10 max-w-[calc(100%-1rem)] rounded-sm bg-ink px-3 py-2 text-sm font-semibold text-paper shadow-md"
+          />
+        </div>
+        <Script src="/country-map-tooltip.js" strategy="afterInteractive" />
         <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-ink-muted sm:px-7">
           <ul aria-label="Heatmap legend" className="flex flex-wrap gap-x-4 gap-y-2">
             {heatScale.map(({ label, color }) => (
