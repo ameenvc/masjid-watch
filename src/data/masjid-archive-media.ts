@@ -9,6 +9,24 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "saharanpur-collectorate-mosque": {
+    src: "/images/masjid-archive/saharanpur-collectorate-mosque.jpg",
+    caption: "Excavators at the Saharanpur collectorate mosque demolition on September 5, 2026",
+    sourceUrl: "https://maktoobmedia.com/post?id=116364&slug=outrage-after-150-year-old-saharanpur-mosque-demolished-at-5-am-opposition-calls-it-attack-on-constitution-religious-freedom",
+    credit: "Published by Maktoob Media",
+  },
+  "shahi-masjid-ujjain": {
+    src: "/images/masjid-archive/shahi-masjid-ujjain.jpg",
+    caption: "Shahi Masjid at Chhatri Chowk in Ujjain",
+    sourceUrl: "https://foej.in/mp-mosque-demolitions-notices-2026/",
+    credit: "Published by FoEJ Media",
+  },
+  "madina-masjid-shalimar-bagh": {
+    src: "/images/masjid-archive/madina-masjid-shalimar-bagh.jpg",
+    caption: "Damage after the demolition drive at Madina Masjid and adjoining buildings in Shalimar Bagh, Delhi",
+    sourceUrl: "https://maktoobmedia.com/post?id=116517&slug=parts-of-mosque-adjoining-homes-demolished-overnight-in-delhis-shalimar-bagh-amid-heavy-police-deployment",
+    credit: "Published by Maktoob Media",
+  },
   "masjid-qalandari-ujjain": {
     src: "/images/masjid-archive/masjid-qalandari-ujjain.webp",
     caption: "Demolition work near Madhav Nagar station, Ujjain, during the operation that razed Masjid Qalandari",
