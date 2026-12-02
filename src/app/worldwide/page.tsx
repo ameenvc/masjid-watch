@@ -2,7 +2,7 @@ import { IndiaMasjidDisputes, indiaDisputeCount } from "@/components/IndiaMasjid
 import { DestructionActorAnalysis } from "@/components/DestructionActorAnalysis";
 import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
 import Script from "next/script";
-import { MasjidConversions } from "@/components/MasjidConversions";
+import { MasjidConversions, conversionCountryAnchor } from "@/components/MasjidConversions";
 import { masjidConversions } from "@/data/masjid-conversions";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { getIncidentPhoto } from "@/data/masjid-archive-media";
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   title: "Worldwide Masjid Archive",
   description: "Explore documented mosque destruction, historic conversions, and the India masjid directory.",
 };
+
+const conversionOnlyColor = { label: "Conversion records only", color: "#547c9a" };
 
 const heatScale = [
   { label: "No records in this archive", color: "#d2ded7" },
@@ -204,7 +206,7 @@ export default function WorldwidePage() {
         <div className="px-5 pt-5 sm:px-7">
           <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
           <p className="mt-2 max-w-3xl text-sm text-ink-muted">
-            The heatmap counts destruction case records in this archive. Hover for country counts and available conversion records. Coverage varies by country and period.
+            Hover or focus to see the archive’s destruction and conversion counts. Select a highlighted country to browse its records. Coverage varies by country and period.
           </p>
         </div>
         <div data-country-map className="relative mt-4">
@@ -222,24 +224,30 @@ export default function WorldwidePage() {
                 ? ` · ${conversions} conversion ${conversions === 1 ? "record" : "records"}`
                 : "";
               const label = `${countryName} · ${count} destruction ${count === 1 ? "case" : "cases"} in the archive${conversionLabel}`;
+              const destination = incidents
+                ? countryAnchor(code)
+                : conversions ? conversionCountryAnchor(countryName) : undefined;
+              const fill = count === 0 && conversions > 0
+                ? conversionOnlyColor.color
+                : heatScale[count >= 6 ? 2 : Math.min(count, 1)].color;
               const shape = (
                 <path
                   d={path}
-                  fill={heatScale[count >= 6 ? 2 : Math.min(count, 1)].color}
+                  fill={fill}
                   fillRule="evenodd"
                   stroke="var(--paper)"
                   strokeWidth="0.32"
-                  className={incidents ? "group-hover:stroke-ink group-focus-visible:stroke-ink" : undefined}
+                  className={destination ? "group-hover:stroke-ink group-focus-visible:stroke-ink" : undefined}
                   data-country-label={label}
                   aria-hidden="true"
                 />
               );
 
-              return incidents ? (
+              return destination ? (
                 <a
                   key={code}
-                  href={`#${countryAnchor(code)}`}
-                  aria-label={`${incidents[0].country}, ${countLabel(count)}`}
+                  href={`#${destination}`}
+                  aria-label={label}
                   className="group"
                 >
                   {shape}
@@ -259,7 +267,7 @@ export default function WorldwidePage() {
         <Script src="/country-map-tooltip.js" strategy="afterInteractive" />
         <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-ink-muted sm:px-7">
           <ul aria-label="Heatmap legend" className="flex flex-wrap gap-x-4 gap-y-2">
-            {heatScale.map(({ label, color }) => (
+            {[...heatScale, conversionOnlyColor].map(({ label, color }) => (
               <li key={label} className="inline-flex items-center gap-2">
                 <span aria-hidden="true" className="h-3 w-3 rounded-sm border border-rule" style={{ backgroundColor: color }} />
                 {label}
