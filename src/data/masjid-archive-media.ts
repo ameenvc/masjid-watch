@@ -9,6 +9,24 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "noori-jama-masjid-lalauli": {
+    src: "/images/masjid-archive/noori-jama-masjid-lalauli.jpg",
+    caption: "Noori Jama Masjid in Lalauli, Fatehpur, during the partial demolition operation",
+    sourceUrl: "https://maktoobmedia.com/post?id=95900&slug=up-authorities-demolish-significant-part-of-180-year-old-noori-masjid",
+    credit: "Published by Maktoob Media",
+  },
+  "noorani-masjid-jaipur": {
+    src: "/images/masjid-archive/noorani-masjid-jaipur.jpg",
+    caption: "Noorani Masjid in Jaipur before demolition",
+    sourceUrl: "https://maktoobmedia.com/post?id=115664&slug=heavy-police-presence-internet-curbs-as-45-year-old-mosque-demolished-in-jaipur",
+    credit: "Published by Maktoob Media",
+  },
+  "alamganj-rangamati-mosque": {
+    src: "/images/masjid-archive/alamganj-rangamati-mosque.jpg",
+    caption: "Rangamati Moti Masjid after demolition in Alomganj, Dhubri",
+    sourceUrl: "https://foej.in/photo-story-plight-of-hundreds-of-bengali-speaking-muslim-families-following-the-eviction-drives-in-assam/",
+    credit: "Published by FoEJ Media",
+  },
   "mussoorie-funeral-prayer-site": {
     src: "/images/masjid-archive/mussoorie-funeral-prayer-site.webp",
     caption: "The Mussoorie funeral prayer site and the rubble after demolition",
