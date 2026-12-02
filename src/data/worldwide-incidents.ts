@@ -17,7 +17,7 @@ export type WorldwideIncident = {
   dateLabel?: string;
   place: string;
   title: string;
-  category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson";
+  category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson" | "Fire destruction" | "Severe fire damage";
   summary: string;
   attribution: ActionAttribution & {
     kind: DestructionActorKind;
@@ -34,7 +34,51 @@ const chinaSource = {
   url: "https://www.hrw.org/news/2023/11/22/china-mosques-shuttered-razed-altered-muslim-areas",
 };
 
+const texasFireInvestigation = {
+  label: "KRGV · local investigation reporting",
+  url: "https://www.krgv.com/news/fires-at-edinburg-mosque-and-weslaco-islamic-center-under-investigation/",
+};
+
+const texasFireSource = {
+  label: "Reuters",
+  url: "https://www.reuters.com/world/us/fires-damage-two-mosques-texas-sparking-calls-investigation-2026-12-02/",
+};
+
 export const worldwideIncidents: readonly WorldwideIncident[] = [
+  {
+    id: "al-khair-islamic-society-edinburg",
+    countryCode: "USA",
+    country: "United States",
+    date: "2026-12-01",
+    place: "Edinburg, Texas",
+    title: "Al Khair Islamic Society destroyed by fire",
+    category: "Fire destruction",
+    summary: "A fire destroyed the Al Khair Islamic Society of the Rio Grande Valley, also known as Masjid Arridwan.",
+    attribution: {
+      kind: "Specific actor unidentified",
+      name: "Cause under investigation",
+      note: "Arson was suspected. As of December 2, authorities had not publicly confirmed the cause or motive.",
+      sources: [texasFireInvestigation],
+    },
+    source: texasFireSource,
+  },
+  {
+    id: "rio-grande-valley-islamic-center-weslaco",
+    countryCode: "USA",
+    country: "United States",
+    date: "2026-12-01",
+    place: "Weslaco, Texas",
+    title: "Rio Grande Valley Islamic Center severely damaged by fire",
+    category: "Severe fire damage",
+    summary: "A fire severely damaged the Rio Grande Valley Islamic Center, also known as Masjid Abu Bakr.",
+    attribution: {
+      kind: "Specific actor unidentified",
+      name: "Cause under investigation",
+      note: "Arson was suspected. As of December 2, authorities had not publicly confirmed the cause or motive, or whether the two fires were connected.",
+      sources: [texasFireInvestigation],
+    },
+    source: texasFireSource,
+  },
   {
     id: "masjid-qalandari-ujjain",
     countryCode: "IND",
