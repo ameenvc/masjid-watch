@@ -6,7 +6,7 @@ import { useState } from "react";
 import { nav } from "@/data/copy";
 import { useLang } from "@/context/LanguageContext";
 import { HiOutlineHome } from "react-icons/hi2";
-import { LuBookOpen, LuClipboardPen, LuLandmark, LuMenu, LuMic, LuScale, LuX } from "react-icons/lu";
+import { LuBookOpen, LuClipboardPen, LuGlobe, LuLandmark, LuMenu, LuMic, LuScale, LuX } from "react-icons/lu";
 
 export function MobileNav() {
   const { lang } = useLang();
@@ -34,6 +34,10 @@ export function MobileNav() {
             </button>
           </div>
           <div className="mt-3 grid gap-2">
+            <Link href="/worldwide" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2">
+              <LuGlobe className="h-4 w-4 text-gold-ink" aria-hidden />
+              {labels.worldwide}
+            </Link>
             <Link href="/voice" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2">
               <LuMic className="h-4 w-4 text-gold-ink" aria-hidden />
               {labels.voice}
