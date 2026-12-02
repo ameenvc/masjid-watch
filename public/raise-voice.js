@@ -16,7 +16,7 @@ document.addEventListener("click", (event) => {
   }
 
   if (control.matches("[data-voice-email]")) {
-    control.href = "mailto:?subject=Protect%20places%20of%20worship&body=" + encodeURIComponent(message.toWellFormed());
+    control.href = "mailto:?subject=Protect%20mosques%20in%20India&body=" + encodeURIComponent(message.toWellFormed());
     return;
   }
 

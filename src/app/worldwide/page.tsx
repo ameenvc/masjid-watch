@@ -105,6 +105,8 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
 }
 
 export default function WorldwidePage() {
+  const indiaDestructionCount = incidentsByCountry.get("IND")?.length ?? 0;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid archive</h1>
@@ -118,7 +120,7 @@ export default function WorldwidePage() {
       <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <a href="#raise-your-voice" className="rounded-sm border border-rule bg-paper-soft p-4 hover:border-tile">
           <span className="block font-semibold text-tile">Raise your voice</span>
-          <span className="mt-1 block text-sm text-ink-muted">Write and share a statement</span>
+          <span className="mt-1 block text-sm text-ink-muted">Speak out against mosque destruction in India</span>
         </a>
         <a href="#world-heatmap" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
           <span className="block font-semibold text-tile">World heatmap</span>
@@ -139,9 +141,12 @@ export default function WorldwidePage() {
       </nav>
 
       <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm border border-rule bg-paper p-5 sm:p-7">
-        <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice</h2>
+        <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice against mosque destruction in India</h2>
+        <a href="#country-ind" className="mt-3 inline-block font-semibold text-tile underline underline-offset-4">
+          {countLabel(indiaDestructionCount)} of mosque destruction or partial demolition documented in India
+        </a>
         <p className="mt-2 max-w-3xl text-ink-muted">
-          Speak out against the destruction of mosques. Edit this statement and share it with your community or send it to a representative.
+          Edit this statement and share it with your community or send it to a representative.
         </p>
         <label htmlFor="voice-statement" className="mt-4 block font-semibold text-ink">Your statement</label>
         <textarea
@@ -149,12 +154,12 @@ export default function WorldwidePage() {
           rows={4}
           maxLength={2000}
           className="mt-2 block w-full max-w-3xl rounded-sm border border-rule bg-paper-soft p-3 text-ink"
-          defaultValue="I oppose the destruction of mosques. I call for the protection of places of worship, transparent investigations into their destruction, and meaningful consultation with affected communities."
+          defaultValue="I oppose the demolition and destruction of mosques in India. I urge Indian authorities to protect places of worship, investigate reported demolitions transparently, and ensure due process and meaningful consultation with affected communities."
         />
         <div className="mt-3 flex flex-wrap gap-3">
           <button type="button" data-voice-copy hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Copy statement</button>
           <button type="button" data-voice-share hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share statement</button>
-          <a href="mailto:?subject=Protect%20places%20of%20worship" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Open email draft</a>
+          <a href="mailto:?subject=Protect%20mosques%20in%20India" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Open email draft</a>
         </div>
         <p className="mt-3 text-sm text-ink-muted">Your statement stays in this browser until you choose to share it.</p>
         <p data-voice-status role="status" className="text-sm text-ink-muted" />
