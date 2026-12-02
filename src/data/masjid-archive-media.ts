@@ -9,6 +9,12 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "masjid-qalandari-ujjain": {
+    src: "/images/masjid-archive/masjid-qalandari-ujjain.webp",
+    caption: "Demolition work near Madhav Nagar station, Ujjain, during the operation that razed Masjid Qalandari",
+    sourceUrl: "https://foej.in/ujjain-mosque-demolition-simhastha-2028/",
+    credit: "Published by FoEJ Media",
+  },
   "karim-mosque": {
     src: "/images/masjid-archive/karim-mosque.jpg",
     caption: "Demolition work at Karim Mosque in Sambhal on November 12, 2026",
