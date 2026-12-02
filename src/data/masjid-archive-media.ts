@@ -8,7 +8,13 @@ export type MasjidPhoto = {
   license?: { label: string; url: string };
 };
 
-const historicalPhotos: Record<string, MasjidPhoto> = {
+const incidentPhotos: Record<string, MasjidPhoto> = {
+  "karim-mosque": {
+    src: "/images/masjid-archive/karim-mosque.jpg",
+    caption: "Demolition work at Karim Mosque in Sambhal on November 12, 2026",
+    sourceUrl: "https://www.indiatoday.in/india/story/uttar-pradesh-sambhal-mosque-demolition-mosque-missing-waqf-board-permission-3037729-2026-11-12",
+    credit: "India Today",
+  },
   "babri-masjid": {
     src: "/images/masjid-archive/babri-masjid.jpg",
     caption: "Babri Masjid before its demolition",
@@ -54,7 +60,7 @@ const ambiguousPhotoSlugs = new Set([
 const registryPhotos = new Map(Object.entries(photoMap));
 
 export function getRegistryPhoto(slug: string, name: string): MasjidPhoto | undefined {
-  if (slug === "babri-masjid-ayodhya") return historicalPhotos["babri-masjid"];
+  if (slug === "babri-masjid-ayodhya") return incidentPhotos["babri-masjid"];
 
   const photo = registryPhotos.get(slug);
   if (!photo?.fetched || !photo.photoSource || ambiguousPhotoSlugs.has(slug)) return undefined;
@@ -77,5 +83,5 @@ export function getRegistryPhoto(slug: string, name: string): MasjidPhoto | unde
 }
 
 export function getIncidentPhoto(id: string): MasjidPhoto | undefined {
-  return Object.hasOwn(historicalPhotos, id) ? historicalPhotos[id] : undefined;
+  return Object.hasOwn(incidentPhotos, id) ? incidentPhotos[id] : undefined;
 }
