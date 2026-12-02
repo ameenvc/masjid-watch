@@ -9,6 +9,12 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "mussoorie-funeral-prayer-site": {
+    src: "/images/masjid-archive/mussoorie-funeral-prayer-site.webp",
+    caption: "The Mussoorie funeral prayer site and the rubble after demolition",
+    sourceUrl: "https://uttarakhandnews.com/uttarakhand-news/illegal-mosque-built-near-uttarakhand-cemetery-administration-demolished-waqf-property-after-notice-not-even-waqf-property/2026/08/01/",
+    credit: "Published by Uttarakhand News",
+  },
   "saharanpur-collectorate-mosque": {
     src: "/images/masjid-archive/saharanpur-collectorate-mosque.jpg",
     caption: "Excavators at the Saharanpur collectorate mosque demolition on September 5, 2026",
