@@ -142,9 +142,37 @@ export default function WorldwidePage() {
 
       <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm border border-rule bg-paper p-5 sm:p-7">
         <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice against mosque destruction in India</h2>
-        <a href="#country-ind" className="mt-3 inline-block font-semibold text-tile underline underline-offset-4">
-          {countLabel(indiaDestructionCount)} of mosque destruction or partial demolition documented in India
-        </a>
+        <dl className="mt-4 grid grid-cols-2 gap-3">
+          <div className="rounded-sm border border-rule bg-paper-soft p-4">
+            <dt className="font-semibold text-ink-muted">Petition signatures</dt>
+            <dd data-petition-count aria-live="polite" className="mt-1 font-display text-3xl text-tile">—</dd>
+          </div>
+          <div className="rounded-sm border border-rule bg-paper-soft p-4">
+            <dt className="font-semibold text-ink-muted"><a href="#country-ind" className="underline underline-offset-4">Documented cases in India</a></dt>
+            <dd className="mt-1 font-display text-3xl text-tile">{indiaDestructionCount}</dd>
+          </div>
+        </dl>
+        <p className="mt-4 max-w-3xl text-ink-muted">
+          Sign to call on Indian authorities to protect mosques, investigate their destruction, and ensure due process for affected communities.
+        </p>
+        <div className="mt-3">
+          <form data-petition-form hidden className="max-w-3xl rounded-sm border border-rule bg-paper-soft p-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block font-semibold text-ink">
+                Full name
+                <input name="name" autoComplete="name" required maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
+              </label>
+              <label className="block font-semibold text-ink">
+                City (optional)
+                <input name="city" autoComplete="address-level2" maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
+              </label>
+            </div>
+            <p className="mt-3 text-sm text-ink-muted">Only the signature total is displayed. Your name and city stay private.</p>
+            <button type="submit" data-petition-sign className="mt-3 rounded-sm bg-tile px-4 py-2 font-semibold text-paper">Sign petition</button>
+          </form>
+          <a data-petition-fallback href="/voice" className="font-semibold text-tile underline underline-offset-4">Register your voice</a>
+          <p data-petition-status role="status" className="mt-2 text-sm text-ink-muted" />
+        </div>
         <p className="mt-2 max-w-3xl text-ink-muted">
           Edit this statement and share it with your community or send it to a representative.
         </p>
