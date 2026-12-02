@@ -115,7 +115,11 @@ export default function WorldwidePage() {
         {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries
       </p>
 
-      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <a href="#raise-your-voice" className="rounded-sm border border-rule bg-paper-soft p-4 hover:border-tile">
+          <span className="block font-semibold text-tile">Raise your voice</span>
+          <span className="mt-1 block text-sm text-ink-muted">Write and share a statement</span>
+        </a>
         <a href="#world-heatmap" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
           <span className="block font-semibold text-tile">World heatmap</span>
           <span className="mt-1 block text-sm text-ink-muted">Browse documented destruction cases by country</span>
@@ -133,6 +137,29 @@ export default function WorldwidePage() {
           <span className="mt-1 block text-sm text-ink-muted">{indiaDirectoryCount} researched records by state</span>
         </a>
       </nav>
+
+      <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm border border-rule bg-paper p-5 sm:p-7">
+        <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice</h2>
+        <p className="mt-2 max-w-3xl text-ink-muted">
+          Speak out against the destruction of mosques. Edit this statement and share it with your community or send it to a representative.
+        </p>
+        <label htmlFor="voice-statement" className="mt-4 block font-semibold text-ink">Your statement</label>
+        <textarea
+          id="voice-statement"
+          rows={4}
+          maxLength={2000}
+          className="mt-2 block w-full max-w-3xl rounded-sm border border-rule bg-paper-soft p-3 text-ink"
+          defaultValue="I oppose the destruction of mosques. I call for the protection of places of worship, transparent investigations into their destruction, and meaningful consultation with affected communities."
+        />
+        <div className="mt-3 flex flex-wrap gap-3">
+          <button type="button" data-voice-copy hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Copy statement</button>
+          <button type="button" data-voice-share hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share statement</button>
+          <a href="mailto:?subject=Protect%20places%20of%20worship" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Open email draft</a>
+        </div>
+        <p className="mt-3 text-sm text-ink-muted">Your statement stays in this browser until you choose to share it.</p>
+        <p data-voice-status role="status" className="text-sm text-ink-muted" />
+      </section>
+      <Script src="/raise-voice.js" strategy="afterInteractive" />
 
       <figure id="world-heatmap" className="mt-8 scroll-mt-4 overflow-hidden rounded-sm border border-rule bg-paper">
         <div className="px-5 pt-5 sm:px-7">
