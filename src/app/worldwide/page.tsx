@@ -56,7 +56,7 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
   );
 
   return (
-    <article id={`incident-${incident.id}`} tabIndex={-1} className="scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
+    <article id={`incident-${incident.id}`} tabIndex={-1} className="h-full scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
         <time dateTime={incident.date}>{dateLabel}</time>
         <span>{incident.place}</span>
@@ -65,6 +65,7 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
         </span>
       </div>
       <h4 className="mt-3 font-serif text-xl font-semibold">{incident.title}</h4>
+      <MasjidPhotoFigure photo={getIncidentPhoto(incident.id)} />
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">{incident.summary}</p>
       <MasjidActionAttribution attribution={incident.attribution} source={incident.source} />
       {(incident.officialClaim || incident.response) && (
@@ -83,7 +84,6 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
           )}
         </dl>
       )}
-      <MasjidPhotoFigure photo={getIncidentPhoto(incident.id)} />
       {incident.history && (
         <div className="mt-3 max-w-3xl font-serif text-ink-muted">
           <h5 className="font-semibold text-ink">History</h5>
@@ -330,7 +330,7 @@ export default function WorldwidePage() {
                   </a>
                 </aside>
               )}
-              <ul className="grid gap-3">
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {incidents.map((incident) => (
                   <li key={incident.id}><IncidentCard incident={incident} /></li>
                 ))}
