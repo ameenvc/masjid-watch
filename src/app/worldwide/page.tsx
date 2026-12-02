@@ -167,11 +167,15 @@ export default function WorldwidePage() {
                 <input name="email" type="email" autoComplete="email" maxLength={254} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
               </label>
               <label className="block font-semibold text-ink">
+                Country (required)
+                <input name="country" autoComplete="country-name" required maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
+              </label>
+              <label className="block font-semibold text-ink">
                 City (optional)
                 <input name="city" autoComplete="address-level2" maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
               </label>
             </div>
-            <p className="mt-3 text-sm text-ink-muted">Only the signature total is displayed. Your name, email, and city stay private.</p>
+            <p className="mt-3 text-sm text-ink-muted">Only the signature total is displayed. Your name, email, country, and city stay private.</p>
             <button type="submit" data-petition-sign className="mt-3 rounded-sm bg-tile px-4 py-2 font-semibold text-paper">Sign petition</button>
           </form>
           <a data-petition-fallback href="/voice" className="font-semibold text-tile underline underline-offset-4">Register your voice</a>
