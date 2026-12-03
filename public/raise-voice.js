@@ -73,14 +73,14 @@ async function updatePetition(panel, data) {
     panel.querySelector("[data-petition-fallback]").hidden = true;
     form.hidden = result.signed;
     button.disabled = result.signed;
-    button.textContent = result.signed ? "Signed" : "Sign petition";
-    status.textContent = result.signed ? "Your signature is recorded." : "One signature per signed-in account.";
+    button.textContent = result.signed ? "Name added" : "Add my name";
+    status.textContent = result.signed ? "Your support has been recorded." : "One entry per signed-in account.";
   } catch {
     if (data) {
       button.disabled = false;
-      status.textContent = "Your signature could not be confirmed. Try again.";
+      status.textContent = "Your support could not be confirmed. Try again.";
     } else if (panel.querySelector("[data-petition-fallback]").hidden) {
-      status.textContent = "Signature count is temporarily unavailable.";
+      status.textContent = "Supporter count is temporarily unavailable.";
     }
   }
 }

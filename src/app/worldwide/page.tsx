@@ -144,7 +144,7 @@ export default function WorldwidePage() {
         <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice against mosque destruction in India</h2>
         <dl className="mt-4 grid grid-cols-2 gap-3">
           <div className="rounded-sm border border-rule bg-paper-soft p-4">
-            <dt className="font-semibold text-ink-muted">Petition signatures</dt>
+            <dt className="font-semibold text-ink-muted">Supporters</dt>
             <dd data-petition-count aria-live="polite" className="mt-1 font-display text-3xl text-tile">—</dd>
           </div>
           <div className="rounded-sm border border-rule bg-paper-soft p-4">
@@ -153,7 +153,7 @@ export default function WorldwidePage() {
           </div>
         </dl>
         <p className="mt-4 max-w-3xl text-ink-muted">
-          Sign to call on Indian authorities to protect mosques, investigate their destruction, and ensure due process for affected communities.
+          Add your name to the statement of support calling on Indian authorities to protect mosques, investigate their destruction, and ensure due process for affected communities.
         </p>
         <div className="mt-3">
           <form data-petition-form hidden className="max-w-3xl rounded-sm border border-rule bg-paper-soft p-4">
@@ -175,8 +175,8 @@ export default function WorldwidePage() {
                 <input name="city" autoComplete="address-level2" maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
               </label>
             </div>
-            <p className="mt-3 text-sm text-ink-muted">Only the signature total is displayed. Your name, email, country, and city stay private.</p>
-            <button type="submit" data-petition-sign className="mt-3 rounded-sm bg-tile px-4 py-2 font-semibold text-paper">Sign petition</button>
+            <p className="mt-3 text-sm text-ink-muted">Only the supporter count is displayed. Your name, email, country, and city stay private.</p>
+            <button type="submit" data-petition-sign className="mt-3 rounded-sm bg-tile px-4 py-2 font-semibold text-paper">Add my name</button>
           </form>
           <a data-petition-fallback href="/voice" className="font-semibold text-tile underline underline-offset-4">Register your voice</a>
           <p data-petition-status role="status" className="mt-2 text-sm text-ink-muted" />
