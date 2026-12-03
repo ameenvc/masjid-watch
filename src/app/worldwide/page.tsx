@@ -12,7 +12,7 @@ import worldCountryPaths from "@/data/world-country-paths.json";
 import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
 
 export const metadata: Metadata = {
-  title: "Worldwide Masjid Archive",
+  title: "Worldwide Masjid Watch",
   description: "Explore documented mosque destruction, historic conversions, and the India masjid directory.",
 };
 
@@ -109,7 +109,7 @@ export default function WorldwidePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid archive</h1>
+      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide Masjid Watch</h1>
       <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
         Explore mosque destruction and partial demolition from historical periods through recent conflicts and civil demolitions, alongside conversion records and the India masjid directory.
       </p>
