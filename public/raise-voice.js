@@ -86,7 +86,17 @@ async function updatePetition(panel, data) {
     const result = await response.json();
     if (!Number.isSafeInteger(result.count) || typeof result.signed !== "boolean") throw new Error("Invalid petition response");
     count.textContent = result.count.toLocaleString();
-    panel.querySelector("[data-petition-fallback]").hidden = true;
+    const fallback = panel.querySelector("[data-petition-fallback]");
+    if (result.canSign === false) {
+      fallback.href = "/signin-with-chatgpt?return_to=" + encodeURIComponent(window.location.pathname + "#raise-your-voice");
+      fallback.target = "_top";
+      fallback.textContent = "Sign in to add your name";
+      fallback.hidden = false;
+      form.hidden = true;
+      status.textContent = "";
+      return;
+    }
+    fallback.hidden = true;
     form.hidden = result.signed;
     button.disabled = result.signed;
     button.textContent = result.signed ? "Name added" : "Add my name";
