@@ -16,12 +16,10 @@ export const metadata: Metadata = {
   description: "Explore documented mosque destruction, historic conversions, and the India masjid directory.",
 };
 
-const conversionOnlyColor = { label: "Conversion records only", color: "#547c9a" };
-
 const heatScale = [
   { label: "No records in this archive", color: "#d2ded7" },
-  { label: "1–5 cases", color: "#e9be45" },
-  { label: "6 or more cases", color: "#703028" },
+  { label: "1–5 destruction cases or conversion records only", color: "#e9be45" },
+  { label: "6 or more destruction cases", color: "#703028" },
 ];
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
@@ -227,9 +225,7 @@ export default function WorldwidePage() {
               const destination = incidents
                 ? countryAnchor(code)
                 : conversions ? conversionCountryAnchor(countryName) : undefined;
-              const fill = count === 0 && conversions > 0
-                ? conversionOnlyColor.color
-                : heatScale[count >= 6 ? 2 : Math.min(count, 1)].color;
+              const fill = heatScale[count >= 6 ? 2 : Math.min(count + conversions, 1)].color;
               const shape = (
                 <path
                   d={path}
@@ -267,7 +263,7 @@ export default function WorldwidePage() {
         <Script src="/country-map-tooltip.js" strategy="afterInteractive" />
         <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-ink-muted sm:px-7">
           <ul aria-label="Heatmap legend" className="flex flex-wrap gap-x-4 gap-y-2">
-            {[...heatScale, conversionOnlyColor].map(({ label, color }) => (
+            {heatScale.map(({ label, color }) => (
               <li key={label} className="inline-flex items-center gap-2">
                 <span aria-hidden="true" className="h-3 w-3 rounded-sm border border-rule" style={{ backgroundColor: color }} />
                 {label}
