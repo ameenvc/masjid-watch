@@ -114,7 +114,8 @@ export default function WorldwidePage() {
         Documenting mosque demolitions, damage, and historical conversions around the world. Explore the evidence and speak up for the protection of mosques in India.
       </p>
       <p className="mt-3 text-sm font-semibold text-gold-ink">
-        {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries · {indiaDestructionCount} in India
+        {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries ·{" "}
+        <a href="#country-ind" className="underline underline-offset-4">{indiaDestructionCount} in India</a>
       </p>
 
       <nav aria-label="Explore Worldwide Masjid Watch" className="mt-6">
@@ -126,7 +127,11 @@ export default function WorldwidePage() {
             Raise your voice
           </a>
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#country-ind" className="rounded-sm border border-tile bg-paper-soft p-4 hover:underline">
+            <span className="block font-semibold text-tile">Mosque destruction in India</span>
+            <span className="mt-1 block text-sm text-ink-muted">View all {indiaDestructionCount} documented cases</span>
+          </a>
           <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
             <span className="block font-semibold text-tile">Mosque conversions</span>
             <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
