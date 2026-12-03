@@ -9,6 +9,60 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "akbarabadi-mosque": {
+    src: "/images/masjid-archive/akbarabadi-mosque.jpg",
+    caption: "Akbarabadi Mosque is marked in blue in this annotated 1858 view from Jama Masjid, Delhi",
+    sourceUrl: "https://www.heritagetimes.in/indian-mutiny-and-akbarabadi-mosque",
+    credit: "Historical photograph attributed to Felice Beato, annotated image published by Heritage Times",
+  },
+  "gareeb-nawaz-masjid": {
+    src: "/images/masjid-archive/gareeb-nawaz-masjid.jpg",
+    caption: "The Gareeb Nawaz Masjid site in Barabanki before and after demolition",
+    sourceUrl: "https://www.theguardian.com/world/2021/jun/01/india-mosque-demolition-officials-accused-of-filing-false-report-on-muslim-leaders",
+    credit: "Published by The Guardian",
+  },
+  "mariyam-mosque": {
+    src: "/images/masjid-archive/mariyam-mosque.jpg",
+    caption: "Damage at the mosque and madrasa demolition site in Banbhoolpura, Haldwani",
+    sourceUrl: "https://www.livelaw.in/high-court/uttarakhand-high-court/uttarakhand-high-court-banbhoolpura-haldwani-violence-demolition-madrasa-mosque-may-8-notice-govt-249582",
+    credit: "Published by LiveLaw",
+  },
+  "prabhas-patan-mosques": {
+    src: "/images/masjid-archive/prabhas-patan-mosques.jpg",
+    caption: "Excavators and rubble during the wider Prabhas Patan demolition operation in Gujarat",
+    sourceUrl: "https://www.hindustantimes.com/india-news/nine-shrines-demolished-during-anti-encroachment-drive-in-gujarat-101727549150666.html",
+    credit: "Published by Hindustan Times",
+  },
+  "takiya-masjid-ujjain": {
+    src: "/images/masjid-archive/takiya-masjid-ujjain.jpg",
+    caption: "Takiya Masjid during demolition in Ujjain on January 11, 2025",
+    sourceUrl: "https://www.amarujala.com/photo-gallery/madhya-pradesh/ujjain/ujjain-mahakal-lok-expansion-jcb-bulldozer-action-on-nizamuddin-colony-257-houses-takiya-masjid-2025-01-11",
+    credit: "Amar Ujala",
+  },
+  "raza-e-mustafa-masjid": {
+    src: "/images/masjid-archive/raza-e-mustafa-masjid.jpg",
+    caption: "Demolition work at Raza-e-Mustafa Masjid in Chandausi, Sambhal",
+    sourceUrl: "https://www.hindustantimes.com/cities/lucknow-news/mosque-razed-in-sambhal-over-illegal-construction-101750775074733.html",
+    credit: "Published by Hindustan Times",
+  },
+  "mubarakpur-mosque-sambhal": {
+    src: "/images/masjid-archive/mubarakpur-mosque-sambhal.jpg",
+    caption: "A crane at the mosque minaret during the Mubarakpur demolition operation in Sambhal",
+    sourceUrl: "https://maktoobmedia.com/post?id=115282&slug=bulldozer-drive-in-sambhal-demolishes-mosque-eidgah-imambara",
+    credit: "Published by Maktoob Media",
+  },
+  "juna-kandla-mosque": {
+    src: "/images/masjid-archive/juna-kandla-mosque.jpg",
+    caption: "Nighttime demolition work at Juna Kandla Mosque in Kutch",
+    sourceUrl: "https://maktoobmedia.com/post?id=115837&slug=30-structures-including-mosques-houses-demolished-in-gujarats-kutch-residents-allege-no-notice",
+    credit: "Published by Maktoob Media",
+  },
+  "azgaib-shaheed-mosque-varanasi": {
+    src: "/images/masjid-archive/azgaib-shaheed-mosque-varanasi.jpg",
+    caption: "Overnight demolition at the Azgaib Shaheed shrine and mosque site near Kashi railway station",
+    sourceUrl: "https://sanmarg.in/up-news-hindi/bulldozers-demolished-200-year-old-shrine-and-mosque-in-kashi",
+    credit: "Published by Sanmarg",
+  },
   "raya-buzurg-mosque": {
     src: "/images/masjid-archive/raya-buzurg-mosque.jpg",
     caption: "Demolition debris in NDTV’s coverage of the Raya Buzurg operation in Sambhal",
