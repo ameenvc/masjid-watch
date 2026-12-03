@@ -9,6 +9,12 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "shahi-masjid-saidabad": {
+    src: "/images/masjid-archive/shahi-masjid-saidabad.webp",
+    caption: "Video stills showing the January 2023 partial demolition of Shahi Masjid in Saidabad, Prayagraj",
+    sourceUrl: "https://www.thequint.com/news/webqoof/mosque-demolished-saidabad-prayagraj-pakistan-flag-fact-check",
+    credit: "Published by The Quint’s WebQoof",
+  },
   "akbarabadi-mosque": {
     src: "/images/masjid-archive/akbarabadi-mosque.jpg",
     caption: "Akbarabadi Mosque is marked in blue in this annotated 1858 view from Jama Masjid, Delhi",
