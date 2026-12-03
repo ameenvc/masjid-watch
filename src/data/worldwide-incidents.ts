@@ -46,6 +46,52 @@ const texasFireSource = {
 
 export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
+    id: "takiya-masjid-ujjain",
+    countryCode: "IND",
+    country: "India",
+    date: "2025-01-11",
+    place: "Ujjain, Madhya Pradesh",
+    title: "Takiya Masjid demolished",
+    category: "Demolition",
+    summary: "The mosque was demolished in January 2025 after the Madhya Pradesh High Court dismissed petitions concerning land acquisition for expansion of the Mahakal Lok complex.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Madhya Pradesh government",
+      note: "Petitioners attributed the demolition to state authorities. A subsequent High Court judgment records the January 11 demolition.",
+      sources: [
+        { label: "Madhya Pradesh High Court judgment", url: "https://www.verdictum.in/pdf_upload/mohammed-taiyab-v-state-of-mp-625383watermark-1749036.pdf#page=2" },
+        { label: "Bar & Bench · Supreme Court review decision", url: "https://www.barandbench.com/news/litigation/supreme-court-dismisses-review-petition-in-ujjain-takiya-masjid-demolition-case" },
+      ],
+    },
+    response: "Worshippers challenged the demolition. The Supreme Court dismissed their review petition on November 17, 2026.",
+    source: {
+      label: "Maktoob Media · original report on the challenge",
+      url: "https://maktoobmedia.com/public/index.php/post?id=108971&slug=plea-in-supreme-court-challenges-demolition-of-200-year-old-takiya-masjid-in-ujjain",
+    },
+  },
+  {
+    id: "juna-kandla-mosque",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-06",
+    dateLabel: "Late June 2026",
+    place: "Juna Kandla, Gandhidham taluka, Kutch, Gujarat",
+    title: "Juna Kandla Mosque demolished",
+    category: "Demolition",
+    summary: "The mosque was demolished during a district-wide clearance drive. Maktoob reviewed documents showing it had been registered with the Gujarat State Waqf Board since 1965.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Kutch district authorities",
+      administration: "gujarat",
+    },
+    officialClaim: "The wider operation was described as an anti-encroachment drive. The mosque-specific rationale was unclear in the reporting.",
+    response: "The mosque committee president said that the committee received no prior notice.",
+    source: {
+      label: "Maktoob Media",
+      url: "https://maktoobmedia.com/post?id=115837&slug=30-structures-including-mosques-houses-demolished-in-gujarats-kutch-residents-allege-no-notice",
+    },
+  },
+  {
     id: "al-khair-islamic-society-edinburg",
     countryCode: "USA",
     country: "United States",
@@ -180,13 +226,16 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     country: "India",
     date: "2026-11",
     place: "Alamganj–Rangamati, Dhubri, Assam",
-    title: "Alamganj–Rangamati mosque demolished",
+    title: "Rangamati Moti Masjid demolished",
     category: "Demolition",
     summary: "Worshippers prayed amid the rubble after the mosque was demolished during an eviction drive.",
     dateLabel: "Destruction reported November 10, 2026",
     attribution: {
       kind: "Civil government authorities",
       name: "Dhubri district authorities",
+      sources: [
+        { label: "FoEJ Media · site identification and photographs", url: "https://foej.in/photo-story-plight-of-hundreds-of-bengali-speaking-muslim-families-following-the-eviction-drives-in-assam/" },
+      ],
     },
     officialClaim: "Authorities described the drive as clearing alleged encroachments.",
     source: {
