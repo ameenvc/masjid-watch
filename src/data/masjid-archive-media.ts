@@ -9,6 +9,24 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "raya-buzurg-mosque": {
+    src: "/images/masjid-archive/raya-buzurg-mosque.jpg",
+    caption: "Demolition debris in NDTV’s coverage of the Raya Buzurg operation in Sambhal",
+    sourceUrl: "https://www.ndtv.com/india-news/in-uttar-pradesh-sambhal-crackdown-illegal-religious-structures-razed-power-theft-plugged-10327027",
+    credit: "Published by NDTV",
+  },
+  "akhoondji-masjid": {
+    src: "/images/masjid-archive/akhoondji-masjid.jpg",
+    caption: "Barricades and rubble at the Akhoondji Masjid demolition site in Mehrauli, Delhi",
+    sourceUrl: "https://indianexpress.com/article/cities/delhi/explain-600-year-old-mosque-razed-hc-dda-9139550/",
+    credit: "Published by The Indian Express",
+  },
+  "madni-masjid": {
+    src: "/images/masjid-archive/madni-masjid.jpg",
+    caption: "Demolition work at Madni Masjid in Kushinagar",
+    sourceUrl: "https://indianexpress.com/article/india/sc-contempt-notice-to-up-govt-demolition-9840648/",
+    credit: "ANI, published by The Indian Express",
+  },
   "bogeenadi-muslim-camp-mosque": {
     src: "/images/masjid-archive/bogeenadi-muslim-camp-mosque.jpg",
     caption: "Demolition work during the Bogeenadi Muslim Camp eviction drive in Lakhimpur, Assam",

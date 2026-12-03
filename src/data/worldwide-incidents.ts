@@ -168,7 +168,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     country: "India",
     date: "2026-10-01",
     place: "Ujjain, Madhya Pradesh",
-    title: "Shahi Masjid partially demolished",
+    title: "Shahi Masjid in Ujjain partially demolished",
     category: "Partial demolition",
     summary: "Part of the mosque’s dome and first floor were damaged during removal of its minaret. Earlier removal of part of a projecting slab is recorded under the same case.",
     attribution: {
@@ -668,7 +668,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     country: "India",
     date: "2023-01-09",
     place: "Saidabad, Prayagraj, Uttar Pradesh",
-    title: "Shahi Masjid partially demolished",
+    title: "Shahi Masjid in Saidabad partially demolished",
     category: "Partial demolition",
     summary: "Parts of Shahi Masjid were demolished in Saidabad.",
     officialClaim: "Local police told AFP the demolition was part of a Public Works Department road-widening project.",
