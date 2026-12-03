@@ -9,6 +9,18 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "mohamadi-masjid": {
+    src: "/images/masjid-archive/mohamadi-masjid.jpg",
+    caption: "Mohamadi Masjid demolition in Kutch, Gujarat",
+    sourceUrl: "https://indianexpress.com/article/cities/ahmedabad/notice-reply-masjid-demolition-in-3-4-days-high-court-seeks-kutch-collectors-response-10920657/",
+    credit: "Published by The Indian Express",
+  },
+  "al-khair-islamic-society-edinburg": {
+    src: "/images/masjid-archive/al-khair-islamic-society-edinburg.jpg",
+    caption: "Al Khair Islamic Society during the December 1, 2026 fire in Edinburg, Texas",
+    sourceUrl: "https://texasmuslim.org/research/rio-grande-valley-mosque-fires-edinburg-weslaco",
+    credit: "KVEO viewer footage, published by Texas Muslim",
+  },
   "noori-jama-masjid-lalauli": {
     src: "/images/masjid-archive/noori-jama-masjid-lalauli.jpg",
     caption: "Noori Jama Masjid in Lalauli, Fatehpur, during the partial demolition operation",
