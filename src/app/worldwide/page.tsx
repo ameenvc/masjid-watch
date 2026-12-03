@@ -195,9 +195,12 @@ export default function WorldwidePage() {
         <div className="mt-3 flex flex-wrap gap-3">
           <button type="button" data-voice-copy hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Copy statement</button>
           <button type="button" data-voice-share hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share statement</button>
+          <a href="https://wa.me/" data-voice-social="whatsapp" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share on WhatsApp</a>
+          <a href="https://x.com/intent/tweet" data-voice-social="x" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share on X</a>
           <a href="mailto:?subject=Protect%20mosques%20in%20India" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Open email draft</a>
         </div>
-        <p className="mt-3 text-sm text-ink-muted">Your statement stays in this browser until you choose to share it.</p>
+        <p className="mt-3 text-sm text-ink-muted">Sharing or copying includes a link back to this page.</p>
+        <textarea data-voice-copy-fallback aria-label="Statement and link to copy" readOnly hidden rows={4} className="mt-2 w-full max-w-3xl rounded-sm border border-rule bg-paper-soft p-3 text-ink" />
         <p data-voice-status role="status" className="text-sm text-ink-muted" />
       </section>
       <Script src="/raise-voice.js" strategy="afterInteractive" />

@@ -1,5 +1,5 @@
 document.addEventListener("click", (event) => {
-  const control = event.target.closest("[data-voice-copy], [data-voice-share], [data-voice-email]");
+  const control = event.target.closest("[data-voice-copy], [data-voice-share], [data-voice-social], [data-voice-email]");
   const panel = control?.closest("[data-raise-voice]");
   if (!panel) return;
 
@@ -15,35 +15,51 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  const url = new URL(window.location.pathname, window.location.origin);
+  url.hash = "raise-your-voice";
+  const shareText = `${message}\n\n${url.href}`;
+  const platform = control.dataset.voiceSocial;
+
+  if (platform === "whatsapp") {
+    control.href = "https://wa.me/?" + new URLSearchParams({ text: shareText });
+    return;
+  }
+  if (platform === "x") {
+    control.href = "https://x.com/intent/tweet?" + new URLSearchParams({ text: message, url: url.href });
+    return;
+  }
   if (control.matches("[data-voice-email]")) {
-    control.href = "mailto:?subject=Protect%20mosques%20in%20India&body=" + encodeURIComponent(message.toWellFormed());
+    control.href = "mailto:?subject=Protect%20mosques%20in%20India&body=" + encodeURIComponent(shareText.toWellFormed());
     return;
   }
 
   if (control.matches("[data-voice-share]")) {
-    navigator.share({ text: message }).catch((error) => {
+    navigator.share({ text: shareText }).catch((error) => {
       if (error.name !== "AbortError") status.textContent = "Sharing failed. You can copy the statement instead.";
     });
     return;
   }
 
   const selectStatement = () => {
-    statement.focus();
-    statement.select();
-    status.textContent = "Statement selected. Use your device’s copy command.";
+    const fallback = panel.querySelector("[data-voice-copy-fallback]");
+    fallback.value = shareText;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+    status.textContent = "Statement and link selected. Use your device’s copy command.";
   };
 
   if (!navigator.clipboard?.writeText) {
     selectStatement();
     return;
   }
-  navigator.clipboard.writeText(message).then(() => {
-    status.textContent = "Statement copied.";
+  navigator.clipboard.writeText(shareText).then(() => {
+    status.textContent = "Statement and link copied.";
   }).catch(selectStatement);
 });
 
 function showVoiceControls() {
-  for (const button of document.querySelectorAll("[data-voice-copy]")) button.hidden = false;
+  for (const button of document.querySelectorAll("[data-voice-copy], [data-voice-social]")) button.hidden = false;
   if (typeof navigator.share === "function") {
     for (const button of document.querySelectorAll("[data-voice-share]")) button.hidden = false;
   }
