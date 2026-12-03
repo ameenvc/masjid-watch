@@ -109,11 +109,11 @@ export default function WorldwidePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide Masjid Watch</h1>
-      <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
+      <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl">Worldwide Masjid Watch</h1>
+      <p className="mt-4 max-w-3xl font-sans text-lg leading-relaxed text-ink-muted">
         Documenting mosque demolitions, damage, and historical conversions around the world. Explore the evidence and speak up for the protection of mosques in India.
       </p>
-      <p className="mt-3 text-sm font-semibold text-gold-ink">
+      <p className="mt-3 font-sans text-sm font-semibold text-gold-ink">
         {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries ·{" "}
         <a href="#country-ind" className="underline underline-offset-4">{indiaDestructionCount} in India</a>
       </p>
