@@ -9,6 +9,24 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "bogeenadi-muslim-camp-mosque": {
+    src: "/images/masjid-archive/bogeenadi-muslim-camp-mosque.jpg",
+    caption: "Demolition work during the Bogeenadi Muslim Camp eviction drive in Lakhimpur, Assam",
+    sourceUrl: "https://maktoobmedia.com/post?id=116969&slug=ghost-of-83-haunts-victims-of-latest-demolitions-in-assams-lakhimpur",
+    credit: "Published by Maktoob Media",
+  },
+  "pipariya-mosque": {
+    src: "/images/masjid-archive/pipariya-mosque.jpg",
+    caption: "A man holds up a document in Maktoob’s report on the Pipariya mosque demolition",
+    sourceUrl: "https://www.maktoobmedia.com/post?id=112798&slug=mosque-demolished-in-ups-bareilly-village-despite-pending-hc-hearing",
+    credit: "Published by Maktoob Media",
+  },
+  "mustafa-qadri-mosque": {
+    src: "/images/masjid-archive/mustafa-qadri-mosque.jpg",
+    caption: "Overnight demolition work at Mustafa Qadri Mosque in Kaserwa, Sambhal",
+    sourceUrl: "https://www.abplive.com/states/up-uk/sambhal-bulldozer-ran-again-at-mustafa-qadri-mosque-remaining-part-demolished-ann-3150335",
+    credit: "Published by ABP Live",
+  },
   "mohamadi-masjid": {
     src: "/images/masjid-archive/mohamadi-masjid.jpg",
     caption: "Mohamadi Masjid demolition in Kutch, Gujarat",
