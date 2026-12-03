@@ -49,16 +49,18 @@ function countLabel(count: number) {
   return `${count} ${count === 1 ? "case" : "cases"}`;
 }
 
-function IncidentCard({ incident }: { incident: WorldwideIncident }) {
+function incidentDateLabel(incident: WorldwideIncident) {
   const formatter = incident.date.length === 7 ? monthFormatter : dateFormatter;
-  const dateLabel = incident.dateLabel ?? (
+  return incident.dateLabel ?? (
     incident.date.length === 4 ? incident.date : formatter.format(new Date(incident.date))
   );
+}
 
+function IncidentCard({ incident }: { incident: WorldwideIncident }) {
   return (
     <article id={`incident-${incident.id}`} tabIndex={-1} className="h-full scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
-        <time dateTime={incident.date}>{dateLabel}</time>
+        <time dateTime={incident.date}>{incidentDateLabel(incident)}</time>
         <span>{incident.place}</span>
         <span className="rounded-sm border border-rule bg-paper-soft px-2 py-0.5 text-xs font-semibold text-ink">
           {incident.category}
@@ -284,7 +286,9 @@ export default function WorldwidePage() {
               <a href={`#incident-${incident.id}`} className="font-semibold text-tile underline underline-offset-4">
                 {incident.title}
               </a>
-              <span className="ml-2 text-sm text-ink-muted">· {incident.country}</span>
+              <span className="ml-2 text-sm text-ink-muted">
+                · {incident.country} · <time dateTime={incident.date}>{incidentDateLabel(incident)}</time>
+              </span>
             </li>
           ))}
         </ul>
