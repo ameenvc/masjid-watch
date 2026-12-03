@@ -129,7 +129,7 @@ export default function WorldwidePage() {
           <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
         </a>
         <a href="#india-disputes" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">India mosque disputes</span>
+          <span className="block font-semibold text-tile">Threats to mosques in India</span>
           <span className="mt-1 block text-sm text-ink-muted">{indiaDisputeCount} named cases with documented proceedings</span>
         </a>
         <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
