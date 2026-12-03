@@ -111,33 +111,35 @@ export default function WorldwidePage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide Masjid Watch</h1>
       <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
-        Explore mosque destruction and partial demolition from historical periods through recent conflicts and civil demolitions, alongside conversion records and the India masjid directory.
+        Documenting mosque demolitions, damage, and historical conversions around the world. Explore the evidence and speak up for the protection of mosques in India.
       </p>
       <p className="mt-3 text-sm font-semibold text-gold-ink">
-        {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries
+        {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries · {indiaDestructionCount} in India
       </p>
 
-      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <a href="#raise-your-voice" className="rounded-sm border border-rule bg-paper-soft p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">Raise your voice</span>
-          <span className="mt-1 block text-sm text-ink-muted">Speak out against mosque destruction in India</span>
-        </a>
-        <a href="#world-heatmap" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">World heatmap</span>
-          <span className="mt-1 block text-sm text-ink-muted">Browse documented destruction cases by country</span>
-        </a>
-        <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">Mosque conversions</span>
-          <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
-        </a>
-        <a href="#india-disputes" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">Threats to mosques in India</span>
-          <span className="mt-1 block text-sm text-ink-muted">{indiaDisputeCount} named cases with documented proceedings</span>
-        </a>
-        <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">India masjid directory</span>
-          <span className="mt-1 block text-sm text-ink-muted">{indiaDirectoryCount} researched records by state</span>
-        </a>
+      <nav aria-label="Explore Worldwide Masjid Watch" className="mt-6">
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <a href="#world-heatmap" className="rounded-sm bg-tile px-5 py-3 text-center font-semibold text-white hover:opacity-90">
+            Explore the world map
+          </a>
+          <a href="#raise-your-voice" className="rounded-sm border border-tile bg-paper-soft px-5 py-3 text-center font-semibold text-tile hover:underline">
+            Raise your voice
+          </a>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+            <span className="block font-semibold text-tile">Mosque conversions</span>
+            <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
+          </a>
+          <a href="#india-disputes" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+            <span className="block font-semibold text-tile">Threats to mosques in India</span>
+            <span className="mt-1 block text-sm text-ink-muted">{indiaDisputeCount} named cases with documented proceedings</span>
+          </a>
+          <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+            <span className="block font-semibold text-tile">India masjid directory</span>
+            <span className="mt-1 block text-sm text-ink-muted">{indiaDirectoryCount} researched records by state</span>
+          </a>
+        </div>
       </nav>
 
       <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm border border-rule bg-paper p-5 sm:p-7">
