@@ -8,13 +8,17 @@
     "dev:all": "npm run db:up && npm --prefix server run db:reset && npm --prefix server run dev",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
-    "db:reset": "npm --prefix server run db:reset",
+    "db:migrate": "node server/src/db/migrate.js",
+    "db:seed": "node server/src/db/seed.js",
+    "db:reset": "node server/src/db/migrate.js && node server/src/db/seed.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "next": "16.3.1",
+    "pg": "^8.23.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-icons": "^5.7.0"
@@ -22,6 +26,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

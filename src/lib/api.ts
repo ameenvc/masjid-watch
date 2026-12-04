@@ -7,7 +7,7 @@ import type {
   VoiceRoll,
 } from "@/lib/types";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+const API = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
 
 async function getJson<T>(path: string): Promise<T> {
   const res = await fetch(`${API}${path}`, { cache: "no-store" });

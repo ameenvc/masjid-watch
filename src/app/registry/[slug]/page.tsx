@@ -1,12 +1,13 @@
 import { RecordDetail } from "@/components/RecordDetail";
-import { fetchMasjid } from "@/lib/api";
+import { getMasjidBySlug } from "@/lib/db-queries";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   try {
-    const record = await fetchMasjid(slug);
+    const record = await getMasjidBySlug(slug);
+    if (!record) return { title: "Record" };
     return {
       title: record.name.en,
       description: record.summary.en,
