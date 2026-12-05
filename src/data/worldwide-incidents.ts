@@ -46,6 +46,48 @@ const texasFireSource = {
 
 export const worldwideIncidents: readonly WorldwideIncident[] = [
   {
+    id: "bhojpur-mosque-saharanpur",
+    countryCode: "IND",
+    country: "India",
+    date: "2025-05-29",
+    place: "Bhojpur village, Nakur block, Saharanpur district, Uttar Pradesh",
+    title: "Under-construction Bhojpur mosque demolished",
+    category: "Demolition",
+    summary: "The Zila Panchayat demolished an under-construction mosque where locals had previously prayed under a temporary shelter.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Saharanpur Zila Panchayat",
+      administration: "uttar-pradesh",
+    },
+    officialClaim: "The sub-divisional magistrate said the mosque lacked construction permission and that officials had issued a stop-work notice.",
+    response: "Residents and the local MP said no demolition notice was served. A former village head said residents had sought approval from district officials.",
+    source: {
+      label: "Maktoob Media",
+      url: "https://maktoobmedia.com/post?id=103088&slug=no-notice-just-bulldozers-in-uttar-pradeshs-saharanpur-mosque-demolished-amid-community-outrage",
+    },
+  },
+  {
+    id: "shernagar-mosque-muzaffarnagar",
+    countryCode: "IND",
+    country: "India",
+    date: "2022-11-16",
+    place: "Shernagar, Muzaffarnagar district, Uttar Pradesh",
+    title: "Shernagar mosque demolished",
+    category: "Demolition",
+    summary: "The district administration demolished the historic village mosque during work on the Panipat–Khatima highway.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Muzaffarnagar district administration",
+      administration: "uttar-pradesh",
+      sources: [{ label: "Maktoob Media · retrospective", url: "https://maktoobmedia.com/post?id=83308&slug=with-mosque-they-demolished-my-mothers-grave-as-well-centuries-old-mosque-in-delhi-razed-without-notice" }],
+    },
+    officialClaim: "The administration cited widening National Highway 709AD.",
+    source: {
+      label: "UP Tak · contemporaneous reporting",
+      url: "https://www.uptak.in/neighbouring-news/muzaffarnagar/story/muzaffarnagar-news-district-administration-bulldozer-action-on-300-year-old-mosque-766987-2022-11-16",
+    },
+  },
+  {
     id: "assam-october-2026-eviction-drive",
     countryCode: "IND",
     country: "India",
