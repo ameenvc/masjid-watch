@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Legal & method",
-  description: "Disclaimer, dummy data policy, and how to treat records on Masjid India.",
+  description: "Disclaimer, dummy data policy, and how to treat records on Masjid Watch.",
 };
 
 export default function LegalPage() {
@@ -10,7 +10,7 @@ export default function LegalPage() {
       <h1 className="mt-2 font-display text-5xl leading-none">Legal & method.</h1>
       <div className="mt-8 space-y-6 font-serif text-lg leading-8 text-ink-soft">
         <p>
-          Masjid India is an independent documentation website. It is not affiliated with the
+          Masjid Watch is an independent documentation website. It is not affiliated with the
           Government of India, any state government, any waqf board, or any political party. Nothing
           on this site is legal advice.
         </p>

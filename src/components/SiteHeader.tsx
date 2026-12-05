@@ -28,7 +28,7 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/emblem.jpg"
-            alt="Masjid India emblem"
+            alt="Masjid Watch emblem"
             width={56}
             height={56}
             className="h-12 w-12 rounded-full border border-tile/50 object-cover sm:h-14 sm:w-14"
@@ -39,10 +39,10 @@ export function SiteHeader() {
               MASJID
             </span>
             <span className="block font-display text-[20px] tracking-[0.18em] text-tile sm:text-[24px]">
-              INDIA
+              WATCH
             </span>
             <span className="mt-1 block font-deva text-[11px] tracking-wide text-ink-muted">
-              मस्जिद इंडिया · Est. 2026
+              मस्जिद वॉच · Est. 2026
             </span>
           </span>
         </Link>

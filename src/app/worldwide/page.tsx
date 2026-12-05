@@ -12,7 +12,7 @@ import worldCountryPaths from "@/data/world-country-paths.json";
 import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
 
 export const metadata: Metadata = {
-  title: "Worldwide Masjid Watch",
+  title: { absolute: "Masjid Watch" },
   description: "Explore documented mosque destruction, historic conversions, and the India masjid directory.",
 };
 
@@ -111,7 +111,7 @@ export default function WorldwidePage() {
     <>
       <header className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-          <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl lg:text-7xl">Worldwide Masjid Watch</h1>
+          <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl lg:text-7xl">Masjid Watch</h1>
           <p className="mt-4 max-w-3xl font-sans text-lg leading-relaxed text-paper-edge">
             Documenting mosque demolitions, damage, and historical conversions around the world. Explore the evidence and speak up for the protection of mosques in India.
           </p>
@@ -120,7 +120,7 @@ export default function WorldwidePage() {
             <a href="#country-ind" className="underline underline-offset-4">{indiaDestructionCount} in India</a>
           </p>
 
-          <nav aria-label="Explore Worldwide Masjid Watch" className="mt-6">
+          <nav aria-label="Explore Masjid Watch" className="mt-6">
             <div className="flex flex-col gap-3 sm:flex-row">
               <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft">
                 Explore the world map

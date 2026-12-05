@@ -1,6 +1,6 @@
 export const faqs = [
   {
-    q: { en: "What is Masjid India?", hi: "मस्जिद इंडिया क्या है?" },
+    q: { en: "What is Masjid Watch?", hi: "मस्जिद वॉच क्या है?" },
     a: {
       en: "A civic archive that keeps a public record of masjids in India — demolished, under notice, at risk, under court stay, and still standing as heritage. It is an independent documentation project, not a government portal and not a political party.",
       hi: "भारत की मस्जिदों का नागरिक अभिलेख — गिरी हुई, नोटिस के अधीन, खतरे में, न्यायालय स्थगन में, और विरासत के रूप में खड़ी। यह स्वतंत्र दस्तावेज़ीकरण है, सरकारी पोर्टल या राजनीतिक दल नहीं।",
@@ -30,8 +30,8 @@ export const faqs = [
   {
     q: { en: "Is this affiliated with a political party or a waqf board?", hi: "क्या यह किसी दल या वक्फ़ बोर्ड से जुड़ा है?" },
     a: {
-      en: "No. Masjid India is a community documentation website. It does not speak for a waqf board, a ministry, or a party. Corrections are welcome.",
-      hi: "नहीं। मस्जिद इंडिया सामुदायिक दस्तावेज़ीकरण है। यह किसी वक्फ़ बोर्ड, मंत्रालय या दल की ओर से नहीं बोलता। संशोधन स्वागत योग्य हैं।",
+      en: "No. Masjid Watch is a community documentation website. It does not speak for a waqf board, a ministry, or a party. Corrections are welcome.",
+      hi: "नहीं। मस्जिद वॉच सामुदायिक दस्तावेज़ीकरण है। यह किसी वक्फ़ बोर्ड, मंत्रालय या दल की ओर से नहीं बोलता। संशोधन स्वागत योग्य हैं।",
     },
   },
   {

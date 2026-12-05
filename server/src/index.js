@@ -29,5 +29,5 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(port, () => {
-  console.log(`Masjid India API on http://localhost:${port}`);
+  console.log(`Masjid Watch API on http://localhost:${port}`);
 });

@@ -1,4 +1,4 @@
-# Masjid India
+# Masjid Watch
 
 A Next.js civic archive for masjids in India, backed by a Node.js API and PostgreSQL.
 
