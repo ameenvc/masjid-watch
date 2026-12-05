@@ -10,7 +10,7 @@ import { LuLanguages } from "react-icons/lu";
 const links = [
   { href: "/", key: "home" as const },
   { href: "/registry", key: "registry" as const },
-  { href: "/worldwide", key: "worldwide" as const },
+  { href: "/india", key: "india" as const },
   { href: "/heritage", key: "heritage" as const },
   { href: "/submit", key: "submit" as const },
   { href: "/voice", key: "voice" as const },

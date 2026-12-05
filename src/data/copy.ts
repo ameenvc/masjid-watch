@@ -58,7 +58,7 @@ export const nav = {
   en: {
     home: "Home",
     registry: "Registry",
-    worldwide: "Worldwide",
+    india: "India",
     heritage: "Heritage",
     submit: "Submit",
     voice: "Voice",
@@ -69,7 +69,7 @@ export const nav = {
   hi: {
     home: "मुखपृष्ठ",
     registry: "पंजी",
-    worldwide: "विश्वभर",
+    india: "भारत",
     heritage: "विरासत",
     submit: "जमा करें",
     voice: "आवाज़",
