@@ -1,3 +1,5 @@
+import { Faq } from "@/components/Faq";
+import { WhatWeDocument } from "@/components/WhatWeDocument";
 import { IndiaMasjidDisputes, indiaDisputeCount } from "@/components/IndiaMasjidDisputes";
 import { DestructionActorAnalysis } from "@/components/DestructionActorAnalysis";
 import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
@@ -381,6 +383,8 @@ export default function WorldwidePage() {
         <IndiaMasjidDisputes />
         <IndiaMasjidDirectory />
       </div>
+      <WhatWeDocument />
+      <Faq />
     </>
   );
 }
