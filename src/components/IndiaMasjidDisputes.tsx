@@ -1,3 +1,4 @@
+import { ConditionPanel } from "@/components/ConditionMeter";
 import { MasjidPhotoFigure, MasjidPhotoThumbnail } from "@/components/MasjidPhotoFigure";
 import { getRegistryPhoto } from "@/data/masjid-archive-media";
 import { indiaMasjidDisputes } from "@/data/india-masjid-disputes";
@@ -45,8 +46,8 @@ export function IndiaMasjidDisputes() {
                 <dl className="grid max-w-3xl gap-3 text-sm text-ink-muted">
                   <div><dt className="font-semibold text-ink">Who raised the case</dt><dd>{record.raisedBy}</dd></div>
                   <div><dt className="font-semibold text-ink">Petitioners’ request or claim</dt><dd>{record.request}</dd></div>
-                  <div><dt className="font-semibold text-ink">Documented development</dt><dd>{record.milestone}</dd></div>
                 </dl>
+                <ConditionPanel present={record.milestone} outlook="Current outlook unverified" />
                 <MasjidPhotoFigure photo={photo} />
                 <ul aria-label="Case sources" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {record.sources.map(({ label, url }) => (
