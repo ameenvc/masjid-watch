@@ -176,7 +176,7 @@ const archiveShortcuts = [
   { href: "#mosque-conversions", label: "Mosque conversions" },
   { href: "#india-disputes", label: "India threats and disputes" },
   { href: "#ancient-masjids", label: "Heritage" },
-  { href: "#report-a-case", label: "Report a mosque case" },
+  { href: "/submit", label: "Report a mosque case" },
 ];
 
 function ArchiveTicker() {
@@ -288,7 +288,7 @@ export default function WorldwidePage() {
               <nav aria-label="Masjid Watch actions" className="mt-6 flex flex-wrap gap-3">
                 <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft" data-watch-copy>Explore the world map</a>
                 <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Raise your voice</a>
-                <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Report a mosque case</a>
+                <a href="/submit" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Report a mosque case</a>
               </nav>
             </div>
             <HeroSlideshow />
