@@ -213,11 +213,15 @@ const heroSlides = [
       caption: "Babri Masjid before demolition",
     },
   },
-  ...incidentsByDate.filter(({ id }) => id !== "babri-masjid").map((incident) => ({
-    id: incident.id,
-    title: incident.title,
-    photo: getIncidentPhoto(incident.id),
-  })),
+  ...[
+    { id: "karim-mosque", title: "Karim Mosque, Sambhal" },
+    { id: "saharanpur-collectorate-mosque", title: "Collectorate mosque, Saharanpur" },
+    { id: "madina-masjid-shalimar-bagh", title: "Madina Masjid, Delhi" },
+    { id: "alamganj-rangamati-mosque", title: "Rangamati Moti Masjid, Dhubri" },
+  ].flatMap((entry) => {
+    const photo = getIncidentPhoto(entry.id);
+    return photo ? [{ ...entry, photo }] : [];
+  }),
 ];
 
 const heroButtonClass = "pointer-events-auto absolute grid h-11 w-11 place-items-center rounded-full bg-ink/90 text-paper hover:bg-ink";
@@ -227,19 +231,15 @@ function HeroSlideshow() {
     <div data-hero-slideshow aria-label="Documented mosque cases" className="relative overflow-hidden rounded-sm border border-rule-on-ink bg-ink-soft">
       {heroSlides.map((slide, index) => (
         <figure key={slide.id} data-hero-slide hidden={index !== 0}>
-          {slide.photo ? (
-            <Image
-              src={slide.photo.src}
-              alt={slide.photo.caption}
-              width={1200}
-              height={800}
-              sizes="(min-width: 1024px) 42vw, 100vw"
-              preload={index === 0}
-              className="aspect-[3/2] w-full object-cover"
-            />
-          ) : (
-            <div className="grid aspect-[3/2] place-items-center bg-ink px-12 text-center text-sm text-paper-edge">Image not available</div>
-          )}
+          <Image
+            src={slide.photo.src}
+            alt={slide.photo.caption}
+            width={1200}
+            height={800}
+            sizes="(min-width: 1024px) 42vw, 100vw"
+            preload={index === 0}
+            className="aspect-[3/2] w-full object-cover"
+          />
           <figcaption className="px-3 py-2 text-sm text-paper-edge">
             <a href={`#incident-${slide.id}`} className="underline underline-offset-4">{slide.title}</a>
           </figcaption>
