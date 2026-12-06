@@ -34,9 +34,9 @@ export function MobileNav() {
             </button>
           </div>
           <div className="mt-3 grid gap-2">
-            <Link href="/worldwide" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2">
+            <Link href="/india" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2">
               <LuGlobe className="h-4 w-4 text-gold-ink" aria-hidden />
-              {labels.worldwide}
+              {labels.india}
             </Link>
             <Link href="/voice" onClick={() => setOpen(false)} className="flex items-center gap-2 py-2">
               <LuMic className="h-4 w-4 text-gold-ink" aria-hidden />

@@ -5,7 +5,7 @@ import { LuGavel, LuLandmark, LuShield, LuSiren, LuSwords } from "react-icons/lu
 
 const styles: Record<RecordStatus, string> = {
   demolished: "bg-danger text-paper",
-  "demolition-underway": "bg-warn text-paper",
+  "demolition-underway": "bg-gold text-ink",
   "notice-issued": "bg-gold text-ink",
   "at-risk": "bg-ink text-paper",
   "court-stay": "bg-ok text-paper",

@@ -1,3 +1,4 @@
+import { ConditionPanel } from "@/components/ConditionMeter";
 import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { masjidConversions } from "@/data/masjid-conversions";
@@ -5,17 +6,21 @@ import { masjidConversions } from "@/data/masjid-conversions";
 const countries = [...Map.groupBy(masjidConversions, (entry) => entry.country)]
   .sort(([a, entriesA], [b, entriesB]) => entriesB.length - entriesA.length || a.localeCompare(b));
 
+export function conversionCountryAnchor(country: string) {
+  return `conversions-${country.toLowerCase().replaceAll(" ", "-")}`;
+}
+
 export function MasjidConversions() {
   return (
     <section id="mosque-conversions" aria-labelledby="mosque-conversions-heading" className="mt-14 scroll-mt-4 border-t border-rule pt-8">
       <h2 id="mosque-conversions-heading" className="font-display text-3xl">Mosque conversions and reuse</h2>
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">
         Selected historical examples of mosques converted after conquest or during military occupation.
-        The records describe changes of use at the building level. The heatmap tracks physical destruction.
+        The records describe changes of use at the building level. The map marks countries with conversion records and shows destruction counts separately.
       </p>
 
       {countries.map(([country, entries]) => (
-        <section key={country} className="mt-7">
+        <section key={country} id={conversionCountryAnchor(country)} tabIndex={-1} className="mt-7 scroll-mt-4">
           <h3 className="mb-3 border-b border-rule pb-2 font-display text-2xl">
             {country}
             <span className="ml-3 font-sans text-xs font-semibold tracking-normal text-ink-muted">
@@ -32,7 +37,7 @@ export function MasjidConversions() {
                   </span>
                 </div>
                 <h4 className="mt-1 font-serif text-xl font-semibold">{entry.name}</h4>
-                <p className="mt-1 text-sm font-semibold text-gold-ink">{entry.use}</p>
+                <ConditionPanel present={entry.use} outlook="Current outlook unverified" />
                 <MasjidActionAttribution attribution={entry.attribution} source={entry.source} />
                 <MasjidPhotoFigure photo={entry.photo} />
                 <div className="grid max-w-3xl gap-2 font-serif text-ink-muted">

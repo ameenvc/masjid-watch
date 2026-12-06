@@ -1,23 +1,23 @@
 export const faqs = [
   {
-    q: { en: "What is Masjid India?", hi: "मस्जिद इंडिया क्या है?" },
+    q: { en: "What is Masjid Watch?", hi: "मस्जिद वॉच क्या है?" },
     a: {
-      en: "A civic archive that keeps a public record of masjids in India — demolished, under notice, at risk, under court stay, and still standing as heritage. It is an independent documentation project, not a government portal and not a political party.",
-      hi: "भारत की मस्जिदों का नागरिक अभिलेख — गिरी हुई, नोटिस के अधीन, खतरे में, न्यायालय स्थगन में, और विरासत के रूप में खड़ी। यह स्वतंत्र दस्तावेज़ीकरण है, सरकारी पोर्टल या राजनीतिक दल नहीं।",
+      en: "An independent civic archive documenting mosque demolitions, damage, and historical conversions worldwide. The India registry also covers threats, court proceedings, and heritage.",
+      hi: "मस्जिदों के विध्वंस, क्षति और ऐतिहासिक रूपांतरण का स्वतंत्र वैश्विक अभिलेख। भारत की पंजी में खतरे, अदालती कार्यवाही और विरासत भी दर्ज हैं।",
     },
   },
   {
     q: { en: "Is the data on this site verified?", hi: "क्या इस साइट का डेटा सत्यापित है?" },
     a: {
-      en: "Some historical entries (for example Babri Masjid, 1992) are public record. Heritage essays draw on widely published history. Many registry rows in this prototype are illustrative dummy files, clearly marked, so the site can be designed and tested. A live deployment should require two independent sources plus a document scan.",
-      hi: "कुछ ऐतिहासिक प्रविष्टियाँ सार्वजनिक अभिलेख हैं। विरासत निबंध प्रकाशित इतिहास पर आधारित हैं। इस प्रोटोटाइप की कई पंक्तियाँ चिह्नित काल्पनिक फ़ाइलें हैं। जीवित तैनाती में दो स्वतंत्र स्रोत और दस्तावेज़ स्कैन चाहिए।",
+      en: "Worldwide case pages link to their sources. Read the reporting or court documents for each case. The India prototype registry also includes clearly marked example entries.",
+      hi: "दुनियाभर के मामलों के पृष्ठों पर स्रोतों के लिंक हैं। हर मामले की रिपोर्ट या अदालती दस्तावेज़ पढ़ें। भारत की प्रोटोटाइप पंजी में स्पष्ट रूप से चिह्नित उदाहरण भी हैं।",
     },
   },
   {
     q: { en: "Can I submit a masjid that is under threat?", hi: "क्या मैं खतरे में मस्जिद की सूचना दे सकता हूँ?" },
     a: {
-      en: "Yes. Use the Submit page. Give the name, place, status, a short account, and a source — a notice photograph, a news link, or a court order. In this prototype your submission is stored in this browser and appears in the registry as a community file.",
-      hi: "हाँ। जमा करें पृष्ठ पर नाम, स्थान, स्थिति, संक्षिप्त विवरण और स्रोत दें — नोटिस का चित्र, समाचार लिंक, या न्यायालय आदेश। इस प्रोटोटाइप में प्रविष्टि इसी ब्राउज़र में संग्रहीत होकर पंजी में दिखती है।",
+      en: "The reporting checklist explains what to collect. Where the submission form is available, include the mosque name, location, date, and a source such as a notice, news report, or court order.",
+      hi: "रिपोर्टिंग सूची बताती है कि कौन सी जानकारी जुटानी है। जहाँ फ़ॉर्म उपलब्ध है, मस्जिद का नाम, स्थान, तारीख और नोटिस, समाचार या अदालती आदेश जैसा स्रोत दें।",
     },
   },
   {
@@ -30,8 +30,8 @@ export const faqs = [
   {
     q: { en: "Is this affiliated with a political party or a waqf board?", hi: "क्या यह किसी दल या वक्फ़ बोर्ड से जुड़ा है?" },
     a: {
-      en: "No. Masjid India is a community documentation website. It does not speak for a waqf board, a ministry, or a party. Corrections are welcome.",
-      hi: "नहीं। मस्जिद इंडिया सामुदायिक दस्तावेज़ीकरण है। यह किसी वक्फ़ बोर्ड, मंत्रालय या दल की ओर से नहीं बोलता। संशोधन स्वागत योग्य हैं।",
+      en: "No. Masjid Watch is a community documentation website. It does not speak for a waqf board, a ministry, or a party. Corrections are welcome.",
+      hi: "नहीं। मस्जिद वॉच सामुदायिक दस्तावेज़ीकरण है। यह किसी वक्फ़ बोर्ड, मंत्रालय या दल की ओर से नहीं बोलता। संशोधन स्वागत योग्य हैं।",
     },
   },
   {
@@ -44,8 +44,8 @@ export const faqs = [
   {
     q: { en: "Can I get my data removed?", hi: "क्या मेरा डेटा हटाया जा सकता है?" },
     a: {
-      en: "Community submissions in this prototype live in your browser's local storage. Clearing site data removes them. On a future hosted version, write to the address on the About page.",
-      hi: "इस प्रोटोटाइप की सामुदायिक प्रविष्टियाँ आपके ब्राउज़र में हैं। साइट डेटा साफ़ करने से हट जाती हैं। भविष्य के होस्ट पर परिचय पृष्ठ के पते पर लिखें।",
+      en: "For a removal request, use the contact address on the About page.",
+      hi: "जानकारी हटाने के अनुरोध के लिए परिचय पृष्ठ पर दिए पते पर लिखें।",
     },
   },
 ];

@@ -23,7 +23,7 @@ export function SiteFooter() {
             />
             <span className="font-display text-2xl tracking-[0.16em] leading-none">
               MASJID
-              <span className="block text-gold">INDIA</span>
+              <span className="block text-gold">WATCH</span>
             </span>
           </Link>
           <p className="mt-4 max-w-sm font-serif text-sm leading-6 text-paper/70">
@@ -72,7 +72,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-rule-on-ink">
         <p className="mx-auto max-w-6xl px-4 py-4 text-[11px] uppercase tracking-[0.16em] text-paper/45">
-          © 2026 Masjid India · {lang === "en" ? "Independent civic archive" : "स्वतंत्र नागरिक अभिलेख"}
+          © 2026 Masjid Watch · {lang === "en" ? "Independent civic archive" : "स्वतंत्र नागरिक अभिलेख"}
         </p>
       </div>
     </footer>

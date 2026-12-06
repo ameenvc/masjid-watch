@@ -9,6 +9,114 @@ export type MasjidPhoto = {
 };
 
 const incidentPhotos: Record<string, MasjidPhoto> = {
+  "shahi-masjid-saidabad": {
+    src: "/images/masjid-archive/shahi-masjid-saidabad.webp",
+    caption: "Video stills showing the January 2023 partial demolition of Shahi Masjid in Saidabad, Prayagraj",
+    sourceUrl: "https://www.thequint.com/news/webqoof/mosque-demolished-saidabad-prayagraj-pakistan-flag-fact-check",
+    credit: "Published by The Quint’s WebQoof",
+  },
+  "akbarabadi-mosque": {
+    src: "/images/masjid-archive/akbarabadi-mosque.jpg",
+    caption: "Akbarabadi Mosque is marked in blue in this annotated 1858 view from Jama Masjid, Delhi",
+    sourceUrl: "https://www.heritagetimes.in/indian-mutiny-and-akbarabadi-mosque",
+    credit: "Historical photograph attributed to Felice Beato, annotated image published by Heritage Times",
+  },
+  "gareeb-nawaz-masjid": {
+    src: "/images/masjid-archive/gareeb-nawaz-masjid.jpg",
+    caption: "The Gareeb Nawaz Masjid site in Barabanki before and after demolition",
+    sourceUrl: "https://www.theguardian.com/world/2021/jun/01/india-mosque-demolition-officials-accused-of-filing-false-report-on-muslim-leaders",
+    credit: "Published by The Guardian",
+  },
+  "mariyam-mosque": {
+    src: "/images/masjid-archive/mariyam-mosque.jpg",
+    caption: "Damage at the mosque and madrasa demolition site in Banbhoolpura, Haldwani",
+    sourceUrl: "https://www.livelaw.in/high-court/uttarakhand-high-court/uttarakhand-high-court-banbhoolpura-haldwani-violence-demolition-madrasa-mosque-may-8-notice-govt-249582",
+    credit: "Published by LiveLaw",
+  },
+  "prabhas-patan-mosques": {
+    src: "/images/masjid-archive/prabhas-patan-mosques.jpg",
+    caption: "Excavators and rubble during the wider Prabhas Patan demolition operation in Gujarat",
+    sourceUrl: "https://www.hindustantimes.com/india-news/nine-shrines-demolished-during-anti-encroachment-drive-in-gujarat-101727549150666.html",
+    credit: "Published by Hindustan Times",
+  },
+  "takiya-masjid-ujjain": {
+    src: "/images/masjid-archive/takiya-masjid-ujjain.jpg",
+    caption: "Takiya Masjid during demolition in Ujjain on January 11, 2025",
+    sourceUrl: "https://www.amarujala.com/photo-gallery/madhya-pradesh/ujjain/ujjain-mahakal-lok-expansion-jcb-bulldozer-action-on-nizamuddin-colony-257-houses-takiya-masjid-2025-01-11",
+    credit: "Amar Ujala",
+  },
+  "raza-e-mustafa-masjid": {
+    src: "/images/masjid-archive/raza-e-mustafa-masjid.jpg",
+    caption: "Demolition work at Raza-e-Mustafa Masjid in Chandausi, Sambhal",
+    sourceUrl: "https://www.hindustantimes.com/cities/lucknow-news/mosque-razed-in-sambhal-over-illegal-construction-101750775074733.html",
+    credit: "Published by Hindustan Times",
+  },
+  "mubarakpur-mosque-sambhal": {
+    src: "/images/masjid-archive/mubarakpur-mosque-sambhal.jpg",
+    caption: "A crane at the mosque minaret during the Mubarakpur demolition operation in Sambhal",
+    sourceUrl: "https://maktoobmedia.com/post?id=115282&slug=bulldozer-drive-in-sambhal-demolishes-mosque-eidgah-imambara",
+    credit: "Published by Maktoob Media",
+  },
+  "juna-kandla-mosque": {
+    src: "/images/masjid-archive/juna-kandla-mosque.jpg",
+    caption: "Nighttime demolition work at Juna Kandla Mosque in Kutch",
+    sourceUrl: "https://maktoobmedia.com/post?id=115837&slug=30-structures-including-mosques-houses-demolished-in-gujarats-kutch-residents-allege-no-notice",
+    credit: "Published by Maktoob Media",
+  },
+  "azgaib-shaheed-mosque-varanasi": {
+    src: "/images/masjid-archive/azgaib-shaheed-mosque-varanasi.jpg",
+    caption: "Overnight demolition at the Azgaib Shaheed shrine and mosque site near Kashi railway station",
+    sourceUrl: "https://sanmarg.in/up-news-hindi/bulldozers-demolished-200-year-old-shrine-and-mosque-in-kashi",
+    credit: "Published by Sanmarg",
+  },
+  "raya-buzurg-mosque": {
+    src: "/images/masjid-archive/raya-buzurg-mosque.jpg",
+    caption: "Demolition debris in NDTV’s coverage of the Raya Buzurg operation in Sambhal",
+    sourceUrl: "https://www.ndtv.com/india-news/in-uttar-pradesh-sambhal-crackdown-illegal-religious-structures-razed-power-theft-plugged-10327027",
+    credit: "Published by NDTV",
+  },
+  "akhoondji-masjid": {
+    src: "/images/masjid-archive/akhoondji-masjid.jpg",
+    caption: "Barricades and rubble at the Akhoondji Masjid demolition site in Mehrauli, Delhi",
+    sourceUrl: "https://indianexpress.com/article/cities/delhi/explain-600-year-old-mosque-razed-hc-dda-9139550/",
+    credit: "Published by The Indian Express",
+  },
+  "madni-masjid": {
+    src: "/images/masjid-archive/madni-masjid.jpg",
+    caption: "Demolition work at Madni Masjid in Kushinagar",
+    sourceUrl: "https://indianexpress.com/article/india/sc-contempt-notice-to-up-govt-demolition-9840648/",
+    credit: "ANI, published by The Indian Express",
+  },
+  "bogeenadi-muslim-camp-mosque": {
+    src: "/images/masjid-archive/bogeenadi-muslim-camp-mosque.jpg",
+    caption: "Demolition work during the Bogeenadi Muslim Camp eviction drive in Lakhimpur, Assam",
+    sourceUrl: "https://maktoobmedia.com/post?id=116969&slug=ghost-of-83-haunts-victims-of-latest-demolitions-in-assams-lakhimpur",
+    credit: "Published by Maktoob Media",
+  },
+  "pipariya-mosque": {
+    src: "/images/masjid-archive/pipariya-mosque.jpg",
+    caption: "A man holds up a document in Maktoob’s report on the Pipariya mosque demolition",
+    sourceUrl: "https://www.maktoobmedia.com/post?id=112798&slug=mosque-demolished-in-ups-bareilly-village-despite-pending-hc-hearing",
+    credit: "Published by Maktoob Media",
+  },
+  "mustafa-qadri-mosque": {
+    src: "/images/masjid-archive/mustafa-qadri-mosque.jpg",
+    caption: "Overnight demolition work at Mustafa Qadri Mosque in Kaserwa, Sambhal",
+    sourceUrl: "https://www.abplive.com/states/up-uk/sambhal-bulldozer-ran-again-at-mustafa-qadri-mosque-remaining-part-demolished-ann-3150335",
+    credit: "Published by ABP Live",
+  },
+  "mohamadi-masjid": {
+    src: "/images/masjid-archive/mohamadi-masjid.jpg",
+    caption: "Mohamadi Masjid demolition in Kutch, Gujarat",
+    sourceUrl: "https://indianexpress.com/article/cities/ahmedabad/notice-reply-masjid-demolition-in-3-4-days-high-court-seeks-kutch-collectors-response-10920657/",
+    credit: "Published by The Indian Express",
+  },
+  "al-khair-islamic-society-edinburg": {
+    src: "/images/masjid-archive/al-khair-islamic-society-edinburg.jpg",
+    caption: "Al Khair Islamic Society during the December 1, 2026 fire in Edinburg, Texas",
+    sourceUrl: "https://texasmuslim.org/research/rio-grande-valley-mosque-fires-edinburg-weslaco",
+    credit: "KVEO viewer footage, published by Texas Muslim",
+  },
   "noori-jama-masjid-lalauli": {
     src: "/images/masjid-archive/noori-jama-masjid-lalauli.jpg",
     caption: "Noori Jama Masjid in Lalauli, Fatehpur, during the partial demolition operation",

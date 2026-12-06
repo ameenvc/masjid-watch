@@ -1,3 +1,4 @@
+import { ConditionPanel } from "@/components/ConditionMeter";
 import { MasjidPhotoFigure, MasjidPhotoThumbnail } from "@/components/MasjidPhotoFigure";
 import { getRegistryPhoto } from "@/data/masjid-archive-media";
 import { indiaMasjidDisputes } from "@/data/india-masjid-disputes";
@@ -7,8 +8,9 @@ export const indiaDisputeCount = indiaMasjidDisputes.length;
 export function IndiaMasjidDisputes() {
   return (
     <section id="india-disputes" aria-labelledby="india-disputes-heading" className="mt-14 scroll-mt-4 border-t border-rule pt-8">
-      <h2 id="india-disputes-heading" className="font-display text-3xl">India mosque disputes</h2>
+      <h2 id="india-disputes-heading" className="font-display text-3xl">Threats to mosques in India</h2>
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">
+        Documenting actions that threaten mosques and the communities that worship in them.
         {indiaDisputeCount} named cases with documented petitions or court proceedings.
         The records describe dated developments and whose claims were reported. The destruction heatmap counts separately verified physical damage.
       </p>
@@ -44,8 +46,8 @@ export function IndiaMasjidDisputes() {
                 <dl className="grid max-w-3xl gap-3 text-sm text-ink-muted">
                   <div><dt className="font-semibold text-ink">Who raised the case</dt><dd>{record.raisedBy}</dd></div>
                   <div><dt className="font-semibold text-ink">Petitioners’ request or claim</dt><dd>{record.request}</dd></div>
-                  <div><dt className="font-semibold text-ink">Documented development</dt><dd>{record.milestone}</dd></div>
                 </dl>
+                <ConditionPanel present={record.milestone} outlook="Current outlook unverified" />
                 <MasjidPhotoFigure photo={photo} />
                 <ul aria-label="Case sources" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {record.sources.map(({ label, url }) => (

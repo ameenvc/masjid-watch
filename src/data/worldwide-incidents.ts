@@ -17,7 +17,7 @@ export type WorldwideIncident = {
   dateLabel?: string;
   place: string;
   title: string;
-  category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson";
+  category: "Demolition" | "Partial demolition" | "Destruction in conflict" | "Destruction by arson" | "Fire destruction" | "Severe fire damage";
   summary: string;
   attribution: ActionAttribution & {
     kind: DestructionActorKind;
@@ -34,7 +34,221 @@ const chinaSource = {
   url: "https://www.hrw.org/news/2023/11/22/china-mosques-shuttered-razed-altered-muslim-areas",
 };
 
+const texasFireInvestigation = {
+  label: "KRGV · local investigation reporting",
+  url: "https://www.krgv.com/news/fires-at-edinburg-mosque-and-weslaco-islamic-center-under-investigation/",
+};
+
+const texasFireSource = {
+  label: "Reuters",
+  url: "https://www.reuters.com/world/us/fires-damage-two-mosques-texas-sparking-calls-investigation-2026-12-02/",
+};
+
 export const worldwideIncidents: readonly WorldwideIncident[] = [
+  {
+    id: "bhojpur-mosque-saharanpur",
+    countryCode: "IND",
+    country: "India",
+    date: "2025-05-29",
+    place: "Bhojpur village, Nakur block, Saharanpur district, Uttar Pradesh",
+    title: "Under-construction Bhojpur mosque demolished",
+    category: "Demolition",
+    summary: "The Zila Panchayat demolished an under-construction mosque where locals had previously prayed under a temporary shelter.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Saharanpur Zila Panchayat",
+      administration: "uttar-pradesh",
+    },
+    officialClaim: "The sub-divisional magistrate said the mosque lacked construction permission and that officials had issued a stop-work notice.",
+    response: "Residents and the local MP said no demolition notice was served. A former village head said residents had sought approval from district officials.",
+    source: {
+      label: "Maktoob Media",
+      url: "https://maktoobmedia.com/post?id=103088&slug=no-notice-just-bulldozers-in-uttar-pradeshs-saharanpur-mosque-demolished-amid-community-outrage",
+    },
+  },
+  {
+    id: "shernagar-mosque-muzaffarnagar",
+    countryCode: "IND",
+    country: "India",
+    date: "2022-11-16",
+    place: "Shernagar, Muzaffarnagar district, Uttar Pradesh",
+    title: "Shernagar mosque demolished",
+    category: "Demolition",
+    summary: "The district administration demolished the historic village mosque during work on the Panipat–Khatima highway.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Muzaffarnagar district administration",
+      administration: "uttar-pradesh",
+      sources: [{ label: "Maktoob Media · retrospective", url: "https://maktoobmedia.com/post?id=83308&slug=with-mosque-they-demolished-my-mothers-grave-as-well-centuries-old-mosque-in-delhi-razed-without-notice" }],
+    },
+    officialClaim: "The administration cited widening National Highway 709AD.",
+    source: {
+      label: "UP Tak · contemporaneous reporting",
+      url: "https://www.uptak.in/neighbouring-news/muzaffarnagar/story/muzaffarnagar-news-district-administration-bulldozer-action-on-300-year-old-mosque-766987-2022-11-16",
+    },
+  },
+  {
+    id: "assam-october-2026-eviction-drive",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-10-18",
+    dateLabel: "October 17–18, 2026",
+    place: "Nagaon, Hojai and Golaghat districts, Assam",
+    title: "Mosques demolished during Assam eviction drive",
+    category: "Demolition",
+    summary: "Maktoob, citing Scroll, reported that more than 10 mosques were demolished during the two-day eviction drive. The reports document the drive as one incident and do not identify each mosque by name.",
+    attribution: { kind: "Civil government authorities", name: "Assam government" },
+    officialClaim: "Authorities said residents in the Lutumari Longjap Reserve Forest had encroached on forest land.",
+    response: "Residents disputed that claim, saying the government had settled families there as forest workers decades earlier.",
+    source: {
+      label: "Maktoob Media",
+      url: "https://maktoobmedia.com/post?id=116731&slug=over-1100-bengali-muslim-families-evicted-10-mosques-razed-in-two-days-in-assams-demolition-drive",
+    },
+  },
+  {
+    id: "garib-nagar-bandra-mosques",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-05-20",
+    place: "Garib Nagar, Bandra East, Mumbai, Maharashtra",
+    title: "Mosques demolished in Garib Nagar",
+    category: "Demolition",
+    summary: "Mosque demolition took place on the second day of Western Railway’s clearance operation. The Indian Express reported that two mosques were demolished in the same operation.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Western Railway",
+      sources: [{ label: "The Indian Express", url: "https://indianexpress.com/article/cities/mumbai/bandra-east-anti-encroachment-drive-clashes-mosques-demolished-10700171/" }],
+    },
+    officialClaim: "Western Railway said the structures encroached on railway land needed for safety and expansion.",
+    response: "Residents protested the demolition. Maktoob reported that police used batons to disperse protesters.",
+    source: {
+      label: "Maktoob Media",
+      url: "https://maktoobmedia.com/post?id=115519&slug=mosque-on-railway-land-demolished-in-bandra-police-launch-house-raids-arrests-after-protest-lathi-charge",
+    },
+  },
+  {
+    id: "jagirdar-masjid-chilkur",
+    countryCode: "IND",
+    country: "India",
+    date: "2024-07-22",
+    place: "Chilkur, Moinabad, Ranga Reddy district, Telangana",
+    title: "Jagirdar Masjid demolished",
+    category: "Demolition",
+    summary: "The mosque was demolished on July 22. The South First reported that the site was under the state Waqf Board.",
+    attribution: {
+      kind: "Specific actor unidentified",
+      name: "Demolition organizers unconfirmed",
+      note: "Police arrested a backhoe operator and booked his assistant. The reporting did not establish who directed the demolition.",
+      sources: [{ label: "The South First", url: "https://thesouthfirst.com/telangana/moinabad-peaceful-after-mosque-demolition-police-deploy-additional-force/" }],
+    },
+    response: "Police opened a criminal case. Local representatives sought an alternative prayer space, and MediaOne reported that Bajrang Dal protested reconstruction.",
+    source: {
+      label: "MediaOne · Malayalam",
+      url: "https://www.mediaoneonline.com/india/bajrang-dal-protests-against-reconstruction-of-moinabad-mosque-261586",
+    },
+  },
+  {
+    id: "nagina-masjid-dahod",
+    countryCode: "IND",
+    country: "India",
+    date: "2023-05-20",
+    place: "Dahod, Gujarat",
+    title: "Nagina Masjid demolished",
+    category: "Demolition",
+    summary: "Dahod authorities demolished Nagina Masjid during a clearance operation that also removed other places of worship.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Dahod Smart City administration",
+      administration: "gujarat",
+      sources: [{ label: "The Indian Express · Gujarat High Court follow-up", url: "https://indianexpress.com/article/cities/ahmedabad/dahod-demolitions-maintain-status-quo-nagina-masjid-plot-gujarat-hc-8624563/" }],
+    },
+    officialClaim: "Officials cited road widening for the Smart City project and disputed the land records submitted by the mosque trust.",
+    response: "The trust said the mosque was Waqf property and that it received no formal demolition notice. The Gujarat High Court subsequently directed authorities to maintain the status quo on the plot.",
+    source: {
+      label: "Maktoob Media",
+      url: "https://maktoobmedia.com/post?id=67769&slug=historic-mosque-temples-dargahs-razed-down-in-gujarats-dahod-for-smart-city-initiative",
+    },
+  },
+  {
+    id: "takiya-masjid-ujjain",
+    countryCode: "IND",
+    country: "India",
+    date: "2025-01-11",
+    place: "Ujjain, Madhya Pradesh",
+    title: "Takiya Masjid demolished",
+    category: "Demolition",
+    summary: "The mosque was demolished in January 2025 after the Madhya Pradesh High Court dismissed petitions concerning land acquisition for expansion of the Mahakal Lok complex.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Madhya Pradesh government",
+      note: "Petitioners attributed the demolition to state authorities. A subsequent High Court judgment records the January 11 demolition.",
+      sources: [
+        { label: "Madhya Pradesh High Court judgment", url: "https://www.verdictum.in/pdf_upload/mohammed-taiyab-v-state-of-mp-625383watermark-1749036.pdf#page=2" },
+        { label: "Bar & Bench · Supreme Court review decision", url: "https://www.barandbench.com/news/litigation/supreme-court-dismisses-review-petition-in-ujjain-takiya-masjid-demolition-case" },
+      ],
+    },
+    response: "Worshippers challenged the demolition. The Supreme Court dismissed their review petition on November 17, 2026.",
+    source: {
+      label: "Maktoob Media · original report on the challenge",
+      url: "https://maktoobmedia.com/public/index.php/post?id=108971&slug=plea-in-supreme-court-challenges-demolition-of-200-year-old-takiya-masjid-in-ujjain",
+    },
+  },
+  {
+    id: "juna-kandla-mosque",
+    countryCode: "IND",
+    country: "India",
+    date: "2026-06",
+    dateLabel: "Late June 2026",
+    place: "Juna Kandla, Gandhidham taluka, Kutch, Gujarat",
+    title: "Juna Kandla Mosque demolished",
+    category: "Demolition",
+    summary: "The mosque was demolished during a district-wide clearance drive. Maktoob reviewed documents showing it had been registered with the Gujarat State Waqf Board since 1965.",
+    attribution: {
+      kind: "Civil government authorities",
+      name: "Kutch district authorities",
+      administration: "gujarat",
+    },
+    officialClaim: "The wider operation was described as an anti-encroachment drive. The mosque-specific rationale was unclear in the reporting.",
+    response: "The mosque committee president said that the committee received no prior notice.",
+    source: {
+      label: "Maktoob Media",
+      url: "https://maktoobmedia.com/post?id=115837&slug=30-structures-including-mosques-houses-demolished-in-gujarats-kutch-residents-allege-no-notice",
+    },
+  },
+  {
+    id: "al-khair-islamic-society-edinburg",
+    countryCode: "USA",
+    country: "United States",
+    date: "2026-12-01",
+    place: "Edinburg, Texas",
+    title: "Al Khair Islamic Society destroyed by fire",
+    category: "Fire destruction",
+    summary: "A fire destroyed the Al Khair Islamic Society of the Rio Grande Valley, also known as Masjid Arridwan.",
+    attribution: {
+      kind: "Specific actor unidentified",
+      name: "Cause under investigation",
+      note: "Arson was suspected. As of December 2, authorities had not publicly confirmed the cause or motive.",
+      sources: [texasFireInvestigation],
+    },
+    source: texasFireSource,
+  },
+  {
+    id: "rio-grande-valley-islamic-center-weslaco",
+    countryCode: "USA",
+    country: "United States",
+    date: "2026-12-01",
+    place: "Weslaco, Texas",
+    title: "Rio Grande Valley Islamic Center severely damaged by fire",
+    category: "Severe fire damage",
+    summary: "A fire severely damaged the Rio Grande Valley Islamic Center, also known as Masjid Abu Bakr.",
+    attribution: {
+      kind: "Specific actor unidentified",
+      name: "Cause under investigation",
+      note: "Arson was suspected. As of December 2, authorities had not publicly confirmed the cause or motive, or whether the two fires were connected.",
+      sources: [texasFireInvestigation],
+    },
+    source: texasFireSource,
+  },
   {
     id: "masjid-qalandari-ujjain",
     countryCode: "IND",
@@ -78,7 +292,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     country: "India",
     date: "2026-10-01",
     place: "Ujjain, Madhya Pradesh",
-    title: "Shahi Masjid partially demolished",
+    title: "Shahi Masjid in Ujjain partially demolished",
     category: "Partial demolition",
     summary: "Part of the mosque’s dome and first floor were damaged during removal of its minaret. Earlier removal of part of a projecting slab is recorded under the same case.",
     attribution: {
@@ -136,13 +350,16 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     country: "India",
     date: "2026-11",
     place: "Alamganj–Rangamati, Dhubri, Assam",
-    title: "Alamganj–Rangamati mosque demolished",
+    title: "Rangamati Moti Masjid demolished",
     category: "Demolition",
     summary: "Worshippers prayed amid the rubble after the mosque was demolished during an eviction drive.",
     dateLabel: "Destruction reported November 10, 2026",
     attribution: {
       kind: "Civil government authorities",
       name: "Dhubri district authorities",
+      sources: [
+        { label: "FoEJ Media · site identification and photographs", url: "https://foej.in/photo-story-plight-of-hundreds-of-bengali-speaking-muslim-families-following-the-eviction-drives-in-assam/" },
+      ],
     },
     officialClaim: "Authorities described the drive as clearing alleged encroachments.",
     source: {
@@ -575,7 +792,7 @@ export const worldwideIncidents: readonly WorldwideIncident[] = [
     country: "India",
     date: "2023-01-09",
     place: "Saidabad, Prayagraj, Uttar Pradesh",
-    title: "Shahi Masjid partially demolished",
+    title: "Shahi Masjid in Saidabad partially demolished",
     category: "Partial demolition",
     summary: "Parts of Shahi Masjid were demolished in Saidabad.",
     officialClaim: "Local police told AFP the demolition was part of a Public Works Department road-widening project.",
