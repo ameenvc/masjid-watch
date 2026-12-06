@@ -124,11 +124,45 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
   );
 }
 
+function CaseTicker() {
+  const recent = incidentsByDate.slice(0, 6);
+
+  return (
+    <section data-case-ticker aria-label="Recent documented cases" className="border-b border-rule bg-paper-soft">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center px-4 sm:flex-nowrap">
+        <div className="flex shrink-0 items-center gap-3 py-2 pr-4">
+          <span className="text-xs font-semibold tracking-wide text-gold-ink">Case pulse</span>
+          <span className="text-sm font-semibold text-ink">{worldwideIncidents.length} cases</span>
+        </div>
+        <input id="pause-case-ticker" type="checkbox" className="mr-1.5 accent-tile" />
+        <label htmlFor="pause-case-ticker" className="mr-3 cursor-pointer text-xs text-ink">Pause</label>
+        <div className="case-ticker-window min-w-0 basis-full overflow-hidden border-t border-rule sm:basis-auto sm:flex-1 sm:border-t-0 sm:border-l">
+          <div className="case-ticker-track flex w-max">
+            {[false, true].map((repeat) => (
+              <ul key={String(repeat)} aria-hidden={repeat || undefined} className={`flex shrink-0 ${repeat ? "case-ticker-repeat" : ""}`}>
+                {recent.map((incident) => (
+                  <li key={incident.id} className="flex shrink-0 border-r border-rule">
+                    <a href={`#incident-${incident.id}`} tabIndex={repeat ? -1 : undefined} className="flex items-center gap-3 px-4 py-2 text-sm hover:underline">
+                      <span className="whitespace-nowrap font-semibold">{incident.title}</span>
+                      <span className="rounded-sm bg-paper px-2 py-1 text-xs whitespace-nowrap text-ink-muted">{incident.country} · {incident.category}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function WorldwidePage() {
   const indiaDestructionCount = incidentsByCountry.get("IND")?.length ?? 0;
 
   return (
     <>
+      <CaseTicker />
       <header className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
           <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl lg:text-7xl">Masjid Watch</h1>
