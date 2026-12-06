@@ -177,7 +177,7 @@ export default function WorldwidePage() {
       <CaseTicker />
       <header className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-          <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl lg:text-7xl">Masjid Watch</h1>
+          <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl lg:text-7xl">Masjid Watch Worldwide</h1>
           <p className="mt-4 max-w-3xl font-sans text-lg leading-relaxed text-paper-edge">
             Documenting mosque demolitions, damage, and historical conversions around the world. Explore the evidence and speak up for the protection of mosques in India.
           </p>
