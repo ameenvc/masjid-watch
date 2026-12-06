@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useLang } from "@/context/LanguageContext";
 import { fetchVoices, registerVoice } from "@/lib/api";
 import type { VoiceRoll } from "@/lib/types";
@@ -12,9 +12,38 @@ export function VoiceForm() {
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
-  useEffect(() => {
-    fetchVoices().then((next) => setRoll((current) => current ?? next)).catch(() => undefined);
+  const lastRoll = useRef<VoiceRoll | null>(null);
+  const [newVoices, setNewVoices] = useState<VoiceRoll["recent"]>([]);
+
+  const refreshRoll = useCallback(async () => {
+    const next = await fetchVoices().catch(() => null);
+    const previous = lastRoll.current;
+    if (!next || (previous && next.count < previous.count)) return;
+
+    lastRoll.current = next;
+    setRoll((current) => current && current.count > next.count ? current : next);
+
+    if (previous && next.count > previous.count) {
+      const additions = next.recent.filter((voice) => !previous.recent.some(
+        (entry) => entry.name === voice.name && entry.createdAt === voice.createdAt,
+      ));
+      if (additions.length) setNewVoices(additions);
+    }
   }, []);
+
+  useEffect(() => {
+    void refreshRoll();
+    const poll = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refreshRoll();
+    }, 10_000);
+    return () => window.clearInterval(poll);
+  }, [refreshRoll]);
+
+  useEffect(() => {
+    if (!newVoices.length) return;
+    const dismiss = window.setTimeout(() => setNewVoices([]), 7_000);
+    return () => window.clearTimeout(dismiss);
+  }, [newVoices]);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -35,10 +64,7 @@ export function VoiceForm() {
         count: Math.max(current?.count ?? 0, result.count),
         recent: current?.recent ?? [],
       }));
-      const next = await fetchVoices().catch(() => null);
-      if (next) {
-        setRoll((current) => current && current.count > next.count ? current : next);
-      }
+      void refreshRoll();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not register");
     }
@@ -48,6 +74,20 @@ export function VoiceForm() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div role="status" className="pointer-events-none fixed bottom-24 right-4 z-40 w-72 max-w-[calc(100vw-2rem)] sm:bottom-6">
+        {newVoices.length > 0 && (
+          <div className="rounded-sm border border-rule bg-paper p-4 text-ink shadow-lg">
+            <p className="text-sm font-semibold">
+              {lang === "en" ? "New on the voice roll" : "पंजी में नए नाम"}
+            </p>
+            <ul className="mt-1 break-words text-sm">
+              {newVoices.map((voice) => (
+                <li key={`${voice.name}-${voice.createdAt}`}>{voice.name}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
       {done ? (
         <div className="border border-rule bg-paper-soft p-8">
           <LuCircleCheck className="h-10 w-10 text-ok" aria-hidden />
