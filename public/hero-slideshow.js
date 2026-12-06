@@ -26,7 +26,7 @@
 
   function setPlaying(value) {
     playing = value;
-    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.textContent = playing ? "⏸" : "▶";
     toggle.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
     schedule();
   }

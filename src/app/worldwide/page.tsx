@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LuActivity, LuLanguages } from "react-icons/lu";
+import { LuActivity, LuChevronLeft, LuChevronRight, LuLanguages } from "react-icons/lu";
 import { NewsGrid } from "@/components/NewsGrid";
 import { HeritagePreview } from "@/components/HeritagePreview";
 import { ConditionPanel } from "@/components/ConditionMeter";
@@ -208,43 +208,51 @@ const heroSlides = [
   {
     id: "babri-masjid",
     title: "Babri Masjid, Ayodhya",
-    src: "/images/masjid-archive/babri-masjid-color.jpg",
-    caption: "Before demolition",
+    photo: {
+      src: "/images/masjid-archive/babri-masjid-color.jpg",
+      caption: "Babri Masjid before demolition",
+    },
   },
-  ...[
-    { id: "karim-mosque", title: "Karim Mosque, Sambhal" },
-    { id: "saharanpur-collectorate-mosque", title: "Collectorate mosque, Saharanpur" },
-  ].flatMap((entry) => {
-    const photo = getIncidentPhoto(entry.id);
-    return photo ? [{ ...entry, src: photo.src, caption: photo.caption }] : [];
-  }),
+  ...incidentsByDate.filter(({ id }) => id !== "babri-masjid").map((incident) => ({
+    id: incident.id,
+    title: incident.title,
+    photo: getIncidentPhoto(incident.id),
+  })),
 ];
+
+const heroButtonClass = "pointer-events-auto absolute grid h-11 w-11 place-items-center rounded-full bg-ink/90 text-paper hover:bg-ink";
 
 function HeroSlideshow() {
   return (
-    <div data-hero-slideshow aria-label="Photographs from documented cases" className="overflow-hidden rounded-sm border border-rule-on-ink bg-ink-soft">
+    <div data-hero-slideshow aria-label="Documented mosque cases" className="relative overflow-hidden rounded-sm border border-rule-on-ink bg-ink-soft">
       {heroSlides.map((slide, index) => (
         <figure key={slide.id} data-hero-slide hidden={index !== 0}>
-          <Image
-            src={slide.src}
-            alt={slide.caption}
-            width={1200}
-            height={800}
-            sizes="(min-width: 1024px) 42vw, 100vw"
-            preload={index === 0}
-            className="aspect-[3/2] w-full object-cover"
-          />
+          {slide.photo ? (
+            <Image
+              src={slide.photo.src}
+              alt={slide.photo.caption}
+              width={1200}
+              height={800}
+              sizes="(min-width: 1024px) 42vw, 100vw"
+              preload={index === 0}
+              className="aspect-[3/2] w-full object-cover"
+            />
+          ) : (
+            <div className="grid aspect-[3/2] place-items-center bg-ink px-12 text-center text-sm text-paper-edge">Image not available</div>
+          )}
           <figcaption className="px-3 py-2 text-sm text-paper-edge">
             <a href={`#incident-${slide.id}`} className="underline underline-offset-4">{slide.title}</a>
           </figcaption>
         </figure>
       ))}
-      <div data-hero-controls hidden>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule-on-ink px-3 py-2 text-xs text-paper">
-          <button type="button" data-hero-previous aria-label="Previous photograph" className="px-2 py-1 hover:underline">Previous</button>
-          <button type="button" data-hero-toggle className="px-2 py-1 hover:underline">Pause</button>
-          <button type="button" data-hero-next aria-label="Next photograph" className="px-2 py-1 hover:underline">Next</button>
-        </div>
+      <div data-hero-controls hidden className="pointer-events-none absolute inset-x-0 top-0 aspect-[3/2]">
+        <button type="button" data-hero-previous aria-label="Previous case" className={`${heroButtonClass} left-2 top-1/2 -translate-y-1/2`}>
+          <LuChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <button type="button" data-hero-next aria-label="Next case" className={`${heroButtonClass} right-2 top-1/2 -translate-y-1/2`}>
+          <LuChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <button type="button" data-hero-toggle aria-label="Pause slideshow" className={`${heroButtonClass} right-2 bottom-2 text-sm`}>⏸</button>
       </div>
       <Script src="/hero-slideshow.js" strategy="afterInteractive" />
     </div>
