@@ -1,13 +1,13 @@
-# Masjid India
+# Masjid watch
 
-A Next.js civic archive for masjids in India, backed by a Node.js API and PostgreSQL.
+A Next.js civic archive for masjids in watch, backed by a Node.js API and PostgreSQL.
 
 ## Run
 
 Needs Docker (for Postgres).
 
 ```bash
-cd masjid-india
+cd masjid-watch
 npm install
 npm --prefix server install
 npm run db:up
