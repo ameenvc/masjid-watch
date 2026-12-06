@@ -43,40 +43,41 @@ export function ConditionMeter({ record, lang, size = "card" }: ConditionMeterPr
   }
 
   return (
-    <div
-      className={`border border-rule bg-paper-soft ${compact ? "mt-4 px-3 py-2.5" : "px-4 py-4"}`}
-      aria-label={
-        lang === "en"
-          ? `Present: ${reading.present.en}. Outlook: ${reading.ahead.en}.`
-          : `वर्तमान: ${reading.present.hi}. आगे: ${reading.ahead.hi}.`
-      }
-    >
+    <ConditionPanel present={reading.present[lang]} outlook={outlookCaption(reading, lang)} level={reading.level} outlookDetail={reading.ahead[lang]} lang={lang} size={size} />
+  );
+}
+
+type ConditionPanelProps = {
+  present: string;
+  outlook: string;
+  level?: 0 | 1 | 2 | 3 | 4;
+  outlookDetail?: string;
+  lang?: Lang;
+  size?: "card" | "panel";
+};
+
+export function ConditionPanel({ present, outlook, level, outlookDetail, lang = "en", size = "card" }: ConditionPanelProps) {
+  const compact = size === "card";
+
+  return (
+    <div className={`border border-rule bg-paper-soft ${compact ? "mt-4 px-3 py-2.5" : "px-4 py-4"}`}>
       <div className={`grid gap-3 ${compact ? "" : "sm:grid-cols-2"}`}>
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
             {lang === "en" ? "Present" : "वर्तमान"}
           </p>
-          <p className={`mt-0.5 font-medium ${compact ? "text-sm" : "text-base"}`}>
-            {reading.present[lang]}
-          </p>
+          <p className={`mt-0.5 font-medium ${compact ? "text-sm" : "text-base"}`}>{present}</p>
         </div>
         <div>
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
               {lang === "en" ? "Outlook" : "आगे"}
             </p>
-            <p className="text-[11px] uppercase tracking-[0.14em] text-gold-ink">
-              {outlookCaption(reading, lang)}
-            </p>
+            <p className="text-right text-[11px] uppercase tracking-[0.14em] text-gold-ink">{outlook}{outlookDetail && <span className="sr-only">. {outlookDetail}</span>}</p>
           </div>
-          <div className="mt-1.5 flex gap-1" aria-hidden>
-            {[0, 1, 2, 3, 4].map((pip) => (
-              <span
-                key={pip}
-                className={`h-1.5 flex-1 ${
-                  pip <= reading.level ? pipFill[reading.level] : "bg-ink/10"
-                }`}
-              />
+          <div className="mt-1.5 flex gap-1" aria-hidden="true">
+            {pipFill.map((_, pip) => (
+              <span key={pip} className={`h-1.5 flex-1 ${level !== undefined && pip <= level ? pipFill[level] : "bg-ink/10"}`} />
             ))}
           </div>
         </div>

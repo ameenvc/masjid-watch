@@ -1,3 +1,4 @@
+import { ConditionPanel } from "@/components/ConditionMeter";
 import { Faq } from "@/components/Faq";
 import { WhatWeDocument } from "@/components/WhatWeDocument";
 import { IndiaMasjidDisputes, indiaDisputeCount } from "@/components/IndiaMasjidDisputes";
@@ -58,7 +59,17 @@ function incidentDateLabel(incident: WorldwideIncident) {
   );
 }
 
+const incidentCondition: Record<WorldwideIncident["category"], { present: string; loss?: true }> = {
+  Demolition: { present: "Demolition documented", loss: true },
+  "Partial demolition": { present: "Partial demolition documented" },
+  "Destruction in conflict": { present: "Damage or loss documented in conflict" },
+  "Destruction by arson": { present: "Arson damage or loss documented" },
+  "Fire destruction": { present: "Destruction by fire documented", loss: true },
+  "Severe fire damage": { present: "Severe fire damage documented" },
+};
+
 function IncidentCard({ incident }: { incident: WorldwideIncident }) {
+  const condition = incidentCondition[incident.category];
   return (
     <article id={`incident-${incident.id}`} tabIndex={-1} className="h-full scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
@@ -71,6 +82,11 @@ function IncidentCard({ incident }: { incident: WorldwideIncident }) {
       <h4 className="mt-3 font-serif text-xl font-semibold">{incident.title}</h4>
       <MasjidPhotoFigure photo={getIncidentPhoto(incident.id)} />
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">{incident.summary}</p>
+      <ConditionPanel
+        present={condition.present}
+        outlook={condition.loss ? "Loss documented" : "Current outlook unverified"}
+        level={condition.loss ? 4 : undefined}
+      />
       <MasjidActionAttribution attribution={incident.attribution} source={incident.source} />
       {(incident.officialClaim || incident.response) && (
         <dl className="mt-3 grid max-w-3xl gap-3 rounded-sm bg-paper-soft p-3 text-sm text-ink-muted">
