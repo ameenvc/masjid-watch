@@ -155,7 +155,7 @@ function CaseTicker() {
                         <span className="font-semibold">{incident.title}</span>
                         <span className="text-xs text-ink-muted">{incident.place} · {incident.country}</span>
                       </span>
-                      <span className={`rounded-sm px-2 py-1 text-[10px] font-semibold tracking-wide whitespace-nowrap uppercase ${incidentCondition[incident.category].loss ? "bg-danger text-white" : "bg-paper text-ink"}`}>
+                      <span className={`rounded-sm px-2 py-1 text-[10px] font-semibold tracking-wide whitespace-nowrap uppercase ${incidentCondition[incident.category].loss ? "bg-danger text-white" : "bg-gold text-ink"}`}>
                         {incident.category}
                       </span>
                     </a>
