@@ -1,8 +1,10 @@
+import { Faq } from "@/components/Faq";
+import { WhatWeDocument } from "@/components/WhatWeDocument";
 import { IndiaMasjidDisputes, indiaDisputeCount } from "@/components/IndiaMasjidDisputes";
 import { DestructionActorAnalysis } from "@/components/DestructionActorAnalysis";
 import { MasjidActionAttribution } from "@/components/MasjidActionAttribution";
 import Script from "next/script";
-import { MasjidConversions } from "@/components/MasjidConversions";
+import { MasjidConversions, conversionCountryAnchor } from "@/components/MasjidConversions";
 import { masjidConversions } from "@/data/masjid-conversions";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { getIncidentPhoto } from "@/data/masjid-archive-media";
@@ -12,14 +14,14 @@ import worldCountryPaths from "@/data/world-country-paths.json";
 import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
 
 export const metadata: Metadata = {
-  title: "Worldwide Masjid Archive",
+  title: { absolute: "Masjid Watch" },
   description: "Explore documented mosque destruction, historic conversions, and the India masjid directory.",
 };
 
 const heatScale = [
   { label: "No records in this archive", color: "#d2ded7" },
-  { label: "1–5 cases", color: "#e9be45" },
-  { label: "6 or more cases", color: "#703028" },
+  { label: "1–5 destruction cases or conversion records only", color: "#e9be45" },
+  { label: "6 or more destruction cases", color: "#703028" },
 ];
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
@@ -49,16 +51,18 @@ function countLabel(count: number) {
   return `${count} ${count === 1 ? "case" : "cases"}`;
 }
 
-function IncidentCard({ incident }: { incident: WorldwideIncident }) {
+function incidentDateLabel(incident: WorldwideIncident) {
   const formatter = incident.date.length === 7 ? monthFormatter : dateFormatter;
-  const dateLabel = incident.dateLabel ?? (
+  return incident.dateLabel ?? (
     incident.date.length === 4 ? incident.date : formatter.format(new Date(incident.date))
   );
+}
 
+function IncidentCard({ incident }: { incident: WorldwideIncident }) {
   return (
     <article id={`incident-${incident.id}`} tabIndex={-1} className="h-full scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
-        <time dateTime={incident.date}>{dateLabel}</time>
+        <time dateTime={incident.date}>{incidentDateLabel(incident)}</time>
         <span>{incident.place}</span>
         <span className="rounded-sm border border-rule bg-paper-soft px-2 py-0.5 text-xs font-semibold text-ink">
           {incident.category}
@@ -106,243 +110,281 @@ export default function WorldwidePage() {
   const indiaDestructionCount = incidentsByCountry.get("IND")?.length ?? 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-      <h1 className="font-display text-4xl leading-tight sm:text-6xl">Worldwide masjid archive</h1>
-      <p className="mt-4 max-w-3xl font-serif text-lg text-ink-muted">
-        Explore mosque destruction and partial demolition from historical periods through recent conflicts and civil demolitions, alongside conversion records and the India masjid directory.
-      </p>
-      <p className="mt-3 text-sm font-semibold text-gold-ink">
-        {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries
-      </p>
-
-      <nav aria-label="Browse the archive" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <a href="#raise-your-voice" className="rounded-sm border border-rule bg-paper-soft p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">Raise your voice</span>
-          <span className="mt-1 block text-sm text-ink-muted">Speak out against mosque destruction in India</span>
-        </a>
-        <a href="#world-heatmap" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">World heatmap</span>
-          <span className="mt-1 block text-sm text-ink-muted">Browse documented destruction cases by country</span>
-        </a>
-        <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">Mosque conversions</span>
-          <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
-        </a>
-        <a href="#india-disputes" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">India mosque disputes</span>
-          <span className="mt-1 block text-sm text-ink-muted">{indiaDisputeCount} named cases with documented proceedings</span>
-        </a>
-        <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-          <span className="block font-semibold text-tile">India masjid directory</span>
-          <span className="mt-1 block text-sm text-ink-muted">{indiaDirectoryCount} researched records by state</span>
-        </a>
-      </nav>
-
-      <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm border border-rule bg-paper p-5 sm:p-7">
-        <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice against mosque destruction in India</h2>
-        <dl className="mt-4 grid grid-cols-2 gap-3">
-          <div className="rounded-sm border border-rule bg-paper-soft p-4">
-            <dt className="font-semibold text-ink-muted">Petition signatures</dt>
-            <dd data-petition-count aria-live="polite" className="mt-1 font-display text-3xl text-tile">—</dd>
-          </div>
-          <div className="rounded-sm border border-rule bg-paper-soft p-4">
-            <dt className="font-semibold text-ink-muted"><a href="#country-ind" className="underline underline-offset-4">Documented cases in India</a></dt>
-            <dd className="mt-1 font-display text-3xl text-tile">{indiaDestructionCount}</dd>
-          </div>
-        </dl>
-        <p className="mt-4 max-w-3xl text-ink-muted">
-          Sign to call on Indian authorities to protect mosques, investigate their destruction, and ensure due process for affected communities.
-        </p>
-        <div className="mt-3">
-          <form data-petition-form hidden className="max-w-3xl rounded-sm border border-rule bg-paper-soft p-4">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block font-semibold text-ink">
-                Full name
-                <input name="name" autoComplete="name" required maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
-              </label>
-              <label className="block font-semibold text-ink">
-                Email (optional)
-                <input name="email" type="email" autoComplete="email" maxLength={254} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
-              </label>
-              <label className="block font-semibold text-ink">
-                Country (required)
-                <input name="country" autoComplete="country-name" required maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
-              </label>
-              <label className="block font-semibold text-ink">
-                City (optional)
-                <input name="city" autoComplete="address-level2" maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
-              </label>
-            </div>
-            <p className="mt-3 text-sm text-ink-muted">Only the signature total is displayed. Your name, email, country, and city stay private.</p>
-            <button type="submit" data-petition-sign className="mt-3 rounded-sm bg-tile px-4 py-2 font-semibold text-paper">Sign petition</button>
-          </form>
-          <a data-petition-fallback href="/voice" className="font-semibold text-tile underline underline-offset-4">Register your voice</a>
-          <p data-petition-status role="status" className="mt-2 text-sm text-ink-muted" />
-        </div>
-        <p className="mt-2 max-w-3xl text-ink-muted">
-          Edit this statement and share it with your community or send it to a representative.
-        </p>
-        <label htmlFor="voice-statement" className="mt-4 block font-semibold text-ink">Your statement</label>
-        <textarea
-          id="voice-statement"
-          rows={4}
-          maxLength={2000}
-          className="mt-2 block w-full max-w-3xl rounded-sm border border-rule bg-paper-soft p-3 text-ink"
-          defaultValue="I oppose the demolition and destruction of mosques in India. I urge Indian authorities to protect places of worship, investigate reported demolitions transparently, and ensure due process and meaningful consultation with affected communities."
-        />
-        <div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" data-voice-copy hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Copy statement</button>
-          <button type="button" data-voice-share hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share statement</button>
-          <a href="mailto:?subject=Protect%20mosques%20in%20India" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Open email draft</a>
-        </div>
-        <p className="mt-3 text-sm text-ink-muted">Your statement stays in this browser until you choose to share it.</p>
-        <p data-voice-status role="status" className="text-sm text-ink-muted" />
-      </section>
-      <Script src="/raise-voice.js" strategy="afterInteractive" />
-
-      <figure id="world-heatmap" className="mt-8 scroll-mt-4 overflow-hidden rounded-sm border border-rule bg-paper">
-        <div className="px-5 pt-5 sm:px-7">
-          <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
-          <p className="mt-2 max-w-3xl text-sm text-ink-muted">
-            The heatmap counts destruction case records in this archive. Hover for country counts and available conversion records. Coverage varies by country and period.
+    <>
+      <header className="bg-ink text-paper">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+          <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl lg:text-7xl">Masjid Watch</h1>
+          <p className="mt-4 max-w-3xl font-sans text-lg leading-relaxed text-paper-edge">
+            Documenting mosque demolitions, damage, and historical conversions around the world. Explore the evidence and speak up for the protection of mosques in India.
           </p>
-        </div>
-        <div data-country-map className="relative mt-4">
-          <svg
-            viewBox="0 0 360 142"
-            aria-labelledby="map-heading"
-            className="block h-auto w-full bg-paper-soft"
-          >
-            {worldCountryPaths.map(({ code, name, path }) => {
-              const incidents = incidentsByCountry.get(code);
-              const count = incidents?.length ?? 0;
-              const countryName = incidents?.[0].country ?? name;
-              const conversions = conversionsByCountry.get(countryName)?.length ?? 0;
-              const conversionLabel = conversions
-                ? ` · ${conversions} conversion ${conversions === 1 ? "record" : "records"}`
-                : "";
-              const label = `${countryName} · ${count} destruction ${count === 1 ? "case" : "cases"} in the archive${conversionLabel}`;
-              const shape = (
-                <path
-                  d={path}
-                  fill={heatScale[count >= 6 ? 2 : Math.min(count, 1)].color}
-                  fillRule="evenodd"
-                  stroke="var(--paper)"
-                  strokeWidth="0.32"
-                  className={incidents ? "group-hover:stroke-ink group-focus-visible:stroke-ink" : undefined}
-                  data-country-label={label}
-                  aria-hidden="true"
-                />
-              );
+          <p className="mt-3 font-sans text-sm font-semibold text-gold-soft">
+            {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries ·{" "}
+            <a href="#country-ind" className="underline underline-offset-4">{indiaDestructionCount} in India</a>
+          </p>
 
-              return incidents ? (
-                <a
-                  key={code}
-                  href={`#${countryAnchor(code)}`}
-                  aria-label={`${incidents[0].country}, ${countLabel(count)}`}
-                  className="group"
-                >
-                  {shape}
-                </a>
-              ) : (
-                <g key={code}>{shape}</g>
-              );
-            })}
-          </svg>
-          <div
-            data-country-tooltip
-            aria-hidden="true"
-            hidden
-            className="pointer-events-none absolute z-10 max-w-[calc(100%-1rem)] rounded-sm bg-ink px-3 py-2 text-sm font-semibold text-paper shadow-md"
-          />
-        </div>
-        <Script src="/country-map-tooltip.js" strategy="afterInteractive" />
-        <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-ink-muted sm:px-7">
-          <ul aria-label="Heatmap legend" className="flex flex-wrap gap-x-4 gap-y-2">
-            {heatScale.map(({ label, color }) => (
-              <li key={label} className="inline-flex items-center gap-2">
-                <span aria-hidden="true" className="h-3 w-3 rounded-sm border border-rule" style={{ backgroundColor: color }} />
-                {label}
-              </li>
-            ))}
-          </ul>
-          <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" className="underline underline-offset-2">
-            Map boundaries by Natural Earth
-          </a>
-        </figcaption>
-      </figure>
-
-      <section aria-labelledby="recent-destruction" className="mt-10">
-        <h2 id="recent-destruction" className="font-display text-3xl">Latest destruction cases by incident date</h2>
-        <ul className="mt-4 grid gap-2">
-          {incidentsByDate.slice(0, 6).map((incident) => (
-            <li key={incident.id}>
-              <a href={`#incident-${incident.id}`} className="font-semibold text-tile underline underline-offset-4">
-                {incident.title}
+          <nav aria-label="Explore Masjid Watch" className="mt-6">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft">
+                Explore the world map
               </a>
-              <span className="ml-2 text-sm text-ink-muted">· {incident.country}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+              <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">
+                Raise your voice
+              </a>
+              <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">
+                Report a mosque case
+              </a>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <a href="#country-ind" className="rounded-sm border border-tile bg-paper-soft p-4 hover:underline">
+                <span className="block font-semibold text-tile">Mosque destruction in India</span>
+                <span className="mt-1 block text-sm text-ink-muted">View all {indiaDestructionCount} documented cases</span>
+              </a>
+              <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+                <span className="block font-semibold text-tile">Mosque conversions</span>
+                <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
+              </a>
+              <a href="#india-disputes" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+                <span className="block font-semibold text-tile">Threats to mosques in India</span>
+                <span className="mt-1 block text-sm text-ink-muted">{indiaDisputeCount} named cases with documented proceedings</span>
+              </a>
+              <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
+                <span className="block font-semibold text-tile">India masjid directory</span>
+                <span className="mt-1 block text-sm text-ink-muted">{indiaDirectoryCount} researched records by state</span>
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
 
-      <section aria-labelledby="country-heading" className="mt-10">
-        <h2 id="country-heading" className="font-display text-3xl">Destruction cases by country</h2>
-        <nav aria-label="Jump to a country" className="mt-4">
-          <ul className="flex flex-wrap gap-2">
-            {countries.map(([code, incidents]) => (
-              <li key={code}>
-                <a
-                  href={`#${countryAnchor(code)}`}
-                  className="inline-flex items-center gap-2 rounded-sm border border-rule bg-paper px-3 py-2 text-sm hover:border-tile"
-                >
-                  {incidents[0].country}
-                  <span className="font-semibold text-tile">({incidents.length})</span>
+      <div className="mx-auto max-w-6xl px-4 pb-10 sm:pb-14">
+
+        <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm bg-ink-soft p-5 text-paper sm:p-7">
+          <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice against mosque destruction in India</h2>
+          <dl className="mt-4 grid grid-cols-2 gap-3">
+            <div className="rounded-sm border border-rule bg-paper-soft p-4">
+              <dt className="font-semibold text-ink-muted">Supporters</dt>
+              <dd data-petition-count aria-live="polite" className="mt-1 font-display text-3xl text-tile">—</dd>
+            </div>
+            <div className="rounded-sm border border-rule bg-paper-soft p-4">
+              <dt className="font-semibold text-ink-muted"><a href="#country-ind" className="underline underline-offset-4">Documented cases in India</a></dt>
+              <dd className="mt-1 font-display text-3xl text-tile">{indiaDestructionCount}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 max-w-3xl text-paper-edge">
+            Add your name to the statement of support calling on Indian authorities to protect mosques, investigate their destruction, and ensure due process for affected communities.
+          </p>
+          <div className="mt-3">
+            <form data-petition-form hidden className="max-w-3xl rounded-sm border border-rule bg-paper-soft p-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block font-semibold text-ink">
+                  Full name
+                  <input name="name" autoComplete="name" required maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
+                </label>
+                <label className="block font-semibold text-ink">
+                  Email (optional)
+                  <input name="email" type="email" autoComplete="email" maxLength={254} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
+                </label>
+                <label className="block font-semibold text-ink">
+                  Country (required)
+                  <input name="country" autoComplete="country-name" required maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
+                </label>
+                <label className="block font-semibold text-ink">
+                  City (optional)
+                  <input name="city" autoComplete="address-level2" maxLength={80} className="mt-1 block w-full rounded-sm border border-rule bg-paper p-3" />
+                </label>
+              </div>
+              <p className="mt-3 text-sm text-ink-muted">Only the supporter count is displayed. Your name, email, country, and city stay private.</p>
+              <button type="submit" data-petition-sign className="mt-3 rounded-sm bg-tile px-4 py-2 font-semibold text-paper">Add my name</button>
+            </form>
+            <a data-petition-fallback href="/voice" className="font-semibold text-tile underline underline-offset-4">Register your voice</a>
+            <p data-petition-status role="status" className="mt-2 text-sm text-paper-edge" />
+          </div>
+          <p className="mt-2 max-w-3xl text-paper-edge">
+            Edit this statement and share it with your community or send it to a representative.
+          </p>
+          <label htmlFor="voice-statement" className="mt-4 block font-semibold text-paper">Your statement</label>
+          <textarea
+            id="voice-statement"
+            rows={4}
+            maxLength={2000}
+            className="mt-2 block w-full max-w-3xl rounded-sm border border-rule bg-paper-soft p-3 text-ink"
+            defaultValue="I oppose the demolition and destruction of mosques in India. I urge Indian authorities to protect places of worship, investigate reported demolitions transparently, and ensure due process and meaningful consultation with affected communities."
+          />
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button type="button" data-voice-copy hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Copy statement</button>
+            <button type="button" data-voice-share hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share statement</button>
+            <a href="https://wa.me/" data-voice-social="whatsapp" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share on WhatsApp</a>
+            <a href="https://x.com/intent/tweet" data-voice-social="x" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share on X</a>
+            <a href="mailto:?subject=Protect%20mosques%20in%20India" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Open email draft</a>
+          </div>
+          <p className="mt-3 text-sm text-paper-edge">Sharing or copying includes a link back to this page.</p>
+          <textarea data-voice-copy-fallback aria-label="Statement and link to copy" readOnly hidden rows={4} className="mt-2 w-full max-w-3xl rounded-sm border border-rule bg-paper-soft p-3 text-ink" />
+          <p data-voice-status role="status" className="text-sm text-paper-edge" />
+        </section>
+        <Script src="/raise-voice.js" strategy="afterInteractive" />
+
+        <section id="report-a-case" aria-labelledby="report-heading" className="mt-8 scroll-mt-4 rounded-sm border border-paper-edge bg-paper-soft p-5 sm:p-7">
+          <h2 id="report-heading" className="font-display text-3xl">Report a mosque case</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-ink">
+            <li>Include the mosque’s name, locality, city, and state.</li>
+            <li>Describe what happened and when, including any notices or court orders.</li>
+            <li>Provide a link to a photo, news report, or court document if available.</li>
+          </ul>
+          <a data-report-form href="/submit" className="mt-5 inline-block rounded-sm bg-ink px-5 py-3 font-semibold text-paper hover:bg-ink-soft">Open the form</a>
+        </section>
+
+        <figure id="world-heatmap" className="mt-8 scroll-mt-4 overflow-hidden rounded-sm border border-rule bg-paper">
+          <div className="px-5 pt-5 sm:px-7">
+            <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
+            <p className="mt-2 max-w-3xl text-sm text-ink-muted">
+              Hover or focus to see the archive’s destruction and conversion counts. Select a highlighted country to browse its records. Coverage varies by country and period.
+            </p>
+          </div>
+          <div data-country-map className="relative mt-4">
+            <svg
+              viewBox="0 0 360 142"
+              aria-labelledby="map-heading"
+              className="block h-auto w-full bg-paper-soft"
+            >
+              {worldCountryPaths.map(({ code, name, path }) => {
+                const incidents = incidentsByCountry.get(code);
+                const count = incidents?.length ?? 0;
+                const countryName = incidents?.[0].country ?? name;
+                const conversions = conversionsByCountry.get(countryName)?.length ?? 0;
+                const conversionLabel = conversions
+                  ? ` · ${conversions} conversion ${conversions === 1 ? "record" : "records"}`
+                  : "";
+                const label = `${countryName} · ${count} destruction ${count === 1 ? "case" : "cases"} in the archive${conversionLabel}`;
+                const destination = incidents
+                  ? countryAnchor(code)
+                  : conversions ? conversionCountryAnchor(countryName) : undefined;
+                const fill = heatScale[count >= 6 ? 2 : Math.min(count + conversions, 1)].color;
+                const shape = (
+                  <path
+                    d={path}
+                    fill={fill}
+                    fillRule="evenodd"
+                    stroke="var(--paper)"
+                    strokeWidth="0.32"
+                    className={destination ? "group-hover:stroke-ink group-focus-visible:stroke-ink" : undefined}
+                    data-country-label={label}
+                    aria-hidden="true"
+                  />
+                );
+
+                return destination ? (
+                  <a
+                    key={code}
+                    href={`#${destination}`}
+                    aria-label={label}
+                    className="group"
+                  >
+                    {shape}
+                  </a>
+                ) : (
+                  <g key={code}>{shape}</g>
+                );
+              })}
+            </svg>
+            <div
+              data-country-tooltip
+              aria-hidden="true"
+              hidden
+              className="pointer-events-none absolute z-10 max-w-[calc(100%-1rem)] rounded-sm bg-ink px-3 py-2 text-sm font-semibold text-paper shadow-md"
+            />
+          </div>
+          <Script src="/country-map-tooltip.js" strategy="afterInteractive" />
+          <figcaption className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-ink-muted sm:px-7">
+            <ul aria-label="Heatmap legend" className="flex flex-wrap gap-x-4 gap-y-2">
+              {heatScale.map(({ label, color }) => (
+                <li key={label} className="inline-flex items-center gap-2">
+                  <span aria-hidden="true" className="h-3 w-3 rounded-sm border border-rule" style={{ backgroundColor: color }} />
+                  {label}
+                </li>
+              ))}
+            </ul>
+            <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" className="underline underline-offset-2">
+              Map boundaries by Natural Earth
+            </a>
+          </figcaption>
+        </figure>
+
+        <section aria-labelledby="recent-destruction" className="mt-10">
+          <h2 id="recent-destruction" className="font-display text-3xl">Latest destruction cases by incident date</h2>
+          <ul className="mt-4 grid gap-2">
+            {incidentsByDate.slice(0, 6).map((incident) => (
+              <li key={incident.id}>
+                <a href={`#incident-${incident.id}`} className="font-semibold text-tile underline underline-offset-4">
+                  {incident.title}
                 </a>
+                <span className="ml-2 text-sm text-ink-muted">
+                  · {incident.country} · <time dateTime={incident.date}>{incidentDateLabel(incident)}</time>
+                </span>
               </li>
             ))}
           </ul>
-        </nav>
-        <div className="mt-7 grid gap-7">
-          {countries.map(([code, incidents]) => (
-            <section key={code} id={countryAnchor(code)} tabIndex={-1} aria-labelledby={`heading-${code}`} className="scroll-mt-4">
-              <h3 id={`heading-${code}`} className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-rule pb-2 font-display text-2xl">
-                {incidents[0].country}
-                <span className="font-sans text-xs font-semibold tracking-normal text-ink-muted">{countLabel(incidents.length)}</span>
-              </h3>
-              <DestructionActorAnalysis incidents={incidents} />
-              {code === "IND" && (
-                <a href="#india-directory" className="mb-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
-                  Browse the India masjid directory
-                </a>
-              )}
-              {code === "PSX" && (
-                <aside aria-labelledby="gaza-mosque-damage" className="mb-3 rounded-sm border border-rule bg-paper-soft p-5">
-                  <h4 id="gaza-mosque-damage" className="font-serif text-xl font-semibold">Reported mosque destruction in Gaza</h4>
-                  <p className="mt-2 max-w-3xl font-serif text-ink-muted">
-                    Gaza’s Ministry of Awqaf reported that Israeli military operations had completely destroyed
-                    <strong className="text-ink"> 1,076 mosques</strong> and partially damaged
-                    <strong className="text-ink"> 166</strong>, out of 1,275 mosques in the Gaza Strip.
-                    Reporting date: November 25, 2026. These figures cover the Gaza Strip. The heatmap total counts the individual cases listed below.
-                  </p>
-                  <a href="https://alquds.com/en/posts/278358-despite-the-destruction-of-mosques-and-the-targeting-of-scholars-how-has-gaza" className="mt-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
-                    Al-Quds reporting on the ministry figures
-                  </a>
-                </aside>
-              )}
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {incidents.map((incident) => (
-                  <li key={incident.id}><IncidentCard incident={incident} /></li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </section>
+        </section>
 
-      <MasjidConversions />
-      <IndiaMasjidDisputes />
-      <IndiaMasjidDirectory />
-    </div>
+        <section aria-labelledby="country-heading" className="mt-10">
+          <h2 id="country-heading" className="font-display text-3xl">Destruction cases by country</h2>
+          <nav aria-label="Jump to a country" className="mt-4">
+            <ul className="flex flex-wrap gap-2">
+              {countries.map(([code, incidents]) => (
+                <li key={code}>
+                  <a
+                    href={`#${countryAnchor(code)}`}
+                    className="inline-flex items-center gap-2 rounded-sm border border-rule bg-paper px-3 py-2 text-sm hover:border-tile"
+                  >
+                    {incidents[0].country}
+                    <span className="font-semibold text-tile">({incidents.length})</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-7 grid gap-7">
+            {countries.map(([code, incidents]) => (
+              <section key={code} id={countryAnchor(code)} tabIndex={-1} aria-labelledby={`heading-${code}`} className="scroll-mt-4">
+                <h3 id={`heading-${code}`} className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-rule pb-2 font-display text-2xl">
+                  {incidents[0].country}
+                  <span className="font-sans text-xs font-semibold tracking-normal text-ink-muted">{countLabel(incidents.length)}</span>
+                </h3>
+                <DestructionActorAnalysis incidents={incidents} />
+                {code === "IND" && (
+                  <a href="#india-directory" className="mb-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
+                    Browse the India masjid directory
+                  </a>
+                )}
+                {code === "PSX" && (
+                  <aside aria-labelledby="gaza-mosque-damage" className="mb-3 rounded-sm border border-rule bg-paper-soft p-5">
+                    <h4 id="gaza-mosque-damage" className="font-serif text-xl font-semibold">Reported mosque destruction in Gaza</h4>
+                    <p className="mt-2 max-w-3xl font-serif text-ink-muted">
+                      Gaza’s Ministry of Awqaf reported that Israeli military operations had completely destroyed
+                      <strong className="text-ink"> 1,076 mosques</strong> and partially damaged
+                      <strong className="text-ink"> 166</strong>, out of 1,275 mosques in the Gaza Strip.
+                      Reporting date: November 25, 2026. These figures cover the Gaza Strip. The heatmap total counts the individual cases listed below.
+                    </p>
+                    <a href="https://alquds.com/en/posts/278358-despite-the-destruction-of-mosques-and-the-targeting-of-scholars-how-has-gaza" className="mt-3 inline-block text-sm font-semibold text-tile underline underline-offset-4">
+                      Al-Quds reporting on the ministry figures
+                    </a>
+                  </aside>
+                )}
+                <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {incidents.map((incident) => (
+                    <li key={incident.id}><IncidentCard incident={incident} /></li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <MasjidConversions />
+        <IndiaMasjidDisputes />
+        <IndiaMasjidDirectory />
+      </div>
+      <WhatWeDocument />
+      <Faq />
+    </>
   );
 }

@@ -35,8 +35,8 @@ const deva = Noto_Serif_Devanagari({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://masjidindia.com"),
   title: {
-    default: "Masjid India — A public record",
-    template: "%s · Masjid India",
+    default: "Masjid Watch",
+    template: "%s · Masjid Watch",
   },
   description:
     "A civic archive of India's masjids — demolished, under notice, at risk, and still standing. Submit a record. Read the heritage essays.",

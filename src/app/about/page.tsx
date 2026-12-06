@@ -3,20 +3,19 @@ import { principles } from "@/data/faq";
 
 export const metadata = {
   title: "About",
-  description: "What Masjid India is, how records are kept, and how to write to the archive.",
+  description: "What Masjid Watch is, how records are kept, and how to write to the archive.",
 };
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-ink">The archive</p>
-      <h1 className="mt-2 font-display text-5xl leading-none">About Masjid India.</h1>
+      <h1 className="mt-2 font-display text-5xl leading-none">About Masjid Watch</h1>
       <div className="mt-8 space-y-6 font-serif text-lg leading-8 text-ink-soft">
         <p>
-          Masjid India is an independent civic archive. It keeps a public record of masjids in India
-          that have been demolished, are under notice, are at risk, sit under a court stay, or still
-          stand as heritage. It also publishes stories of ancient mosques — how they were built, who
-          prayed in them, and why the architecture matters.
+          Masjid Watch is an independent civic archive documenting mosque demolitions, damage, and historical
+          conversions around the world. The India registry also covers mosques facing demolition notices,
+          threats, or court proceedings, alongside mosques that still stand as heritage.
         </p>
         <p>
           The site is modelled on a newspaper desk, not a ministry. It is not a government portal, not

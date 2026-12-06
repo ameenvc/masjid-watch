@@ -7,8 +7,9 @@ export const indiaDisputeCount = indiaMasjidDisputes.length;
 export function IndiaMasjidDisputes() {
   return (
     <section id="india-disputes" aria-labelledby="india-disputes-heading" className="mt-14 scroll-mt-4 border-t border-rule pt-8">
-      <h2 id="india-disputes-heading" className="font-display text-3xl">India mosque disputes</h2>
+      <h2 id="india-disputes-heading" className="font-display text-3xl">Threats to mosques in India</h2>
       <p className="mt-2 max-w-3xl font-serif text-ink-muted">
+        Documenting actions that threaten mosques and the communities that worship in them.
         {indiaDisputeCount} named cases with documented petitions or court proceedings.
         The records describe dated developments and whose claims were reported. The destruction heatmap counts separately verified physical damage.
       </p>

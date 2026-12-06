@@ -178,11 +178,13 @@ body {
   transform: scale(1.14);
 }
 
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
+@layer base {
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
 }
 
 input:focus,
