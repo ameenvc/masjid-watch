@@ -1,3 +1,4 @@
+import { LuActivity } from "react-icons/lu";
 import { NewsGrid } from "@/components/NewsGrid";
 import { HeritagePreview } from "@/components/HeritagePreview";
 import { ConditionPanel } from "@/components/ConditionMeter";
@@ -131,8 +132,14 @@ function CaseTicker() {
     <section data-case-ticker aria-label="Recent documented cases" className="border-b border-rule bg-paper-soft">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center px-4 sm:flex-nowrap">
         <div className="flex shrink-0 items-center gap-3 py-2 pr-4">
-          <span className="text-xs font-semibold tracking-wide text-gold-ink">Case pulse</span>
-          <span className="text-sm font-semibold text-ink">{worldwideIncidents.length} cases</span>
+          <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest text-gold-ink uppercase">
+            <LuActivity className="h-4 w-4" aria-hidden="true" />
+            Pulse
+          </span>
+          <span className="border-l border-rule pl-3">
+            <span className="block text-[10px] tracking-wide text-ink-muted uppercase">Cases</span>
+            <span className="block font-serif text-xl leading-none">{worldwideIncidents.length}</span>
+          </span>
         </div>
         <input id="pause-case-ticker" type="checkbox" className="mr-1.5 accent-tile" />
         <label htmlFor="pause-case-ticker" className="mr-3 cursor-pointer text-xs text-ink">Pause</label>
@@ -143,8 +150,13 @@ function CaseTicker() {
                 {recent.map((incident) => (
                   <li key={incident.id} className="flex shrink-0 border-r border-rule">
                     <a href={`#incident-${incident.id}`} tabIndex={repeat ? -1 : undefined} className="flex items-center gap-3 px-4 py-2 text-sm hover:underline">
-                      <span className="whitespace-nowrap font-semibold">{incident.title}</span>
-                      <span className="rounded-sm bg-paper px-2 py-1 text-xs whitespace-nowrap text-ink-muted">{incident.country} · {incident.category}</span>
+                      <span className="flex flex-col whitespace-nowrap">
+                        <span className="font-semibold">{incident.title}</span>
+                        <span className="text-xs text-ink-muted">{incident.place} · {incident.country}</span>
+                      </span>
+                      <span className={`rounded-sm px-2 py-1 text-[10px] font-semibold tracking-wide whitespace-nowrap uppercase ${incidentCondition[incident.category].loss ? "bg-danger text-white" : "bg-paper text-ink"}`}>
+                        {incident.category}
+                      </span>
                     </a>
                   </li>
                 ))}
