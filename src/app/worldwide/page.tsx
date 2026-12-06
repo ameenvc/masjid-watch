@@ -14,7 +14,7 @@ import { masjidConversions } from "@/data/masjid-conversions";
 import { MasjidPhotoFigure } from "@/components/MasjidPhotoFigure";
 import { getIncidentPhoto } from "@/data/masjid-archive-media";
 import type { Metadata } from "next";
-import { IndiaMasjidDirectory, indiaDirectoryCount } from "@/components/IndiaMasjidDirectory";
+import { IndiaMasjidDirectory } from "@/components/IndiaMasjidDirectory";
 import worldCountryPaths from "@/data/world-country-paths.json";
 import { worldwideIncidents, type WorldwideIncident } from "@/data/worldwide-incidents";
 
@@ -192,7 +192,6 @@ export default function WorldwidePage() {
                 <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">Raise your voice</a>
                 <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">Report a mosque case</a>
               </nav>
-              <a href="#method" className="mt-4 inline-block text-sm text-paper-edge underline underline-offset-4">How we record cases</a>
             </div>
             <figure className="arch-frame overflow-hidden">
               <Image
@@ -224,25 +223,9 @@ export default function WorldwidePage() {
             ))}
           </dl>
 
-          <nav aria-label="Explore Masjid Watch">
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <a href="#country-ind" className="rounded-sm border border-tile bg-paper-soft p-4 hover:underline">
-                <span className="block font-semibold text-tile">Mosque destruction in India</span>
-                <span className="mt-1 block text-sm text-ink-muted">View all {indiaDestructionCount} documented cases</span>
-              </a>
-              <a href="#mosque-conversions" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-                <span className="block font-semibold text-tile">Mosque conversions</span>
-                <span className="mt-1 block text-sm text-ink-muted">Explore former mosques and their later uses</span>
-              </a>
-              <a href="#india-disputes" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-                <span className="block font-semibold text-tile">Threats to mosques in India</span>
-                <span className="mt-1 block text-sm text-ink-muted">{indiaDisputeCount} named cases with documented proceedings</span>
-              </a>
-              <a href="#india-directory" className="rounded-sm border border-rule bg-paper p-4 hover:border-tile">
-                <span className="block font-semibold text-tile">India masjid directory</span>
-                <span className="mt-1 block text-sm text-ink-muted">{indiaDirectoryCount} researched records by state</span>
-              </a>
-            </div>
+          <nav aria-label="More archive sections" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-paper">
+            <a href="#mosque-conversions" className="py-1 underline underline-offset-4">Mosque conversions</a>
+            <a href="#india-directory" className="py-1 underline underline-offset-4">India masjid directory</a>
           </nav>
         </div>
       </header>
