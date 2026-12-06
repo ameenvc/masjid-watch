@@ -33,7 +33,7 @@ const deva = Noto_Serif_Devanagari({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://masjidindia.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://masjidwatch.com"),
   title: {
     default: "Masjid Watch",
     template: "%s · Masjid Watch",
