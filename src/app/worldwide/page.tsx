@@ -75,7 +75,7 @@ const incidentCondition: Record<WorldwideIncident["category"], { present: string
 function IncidentCard({ incident }: { incident: WorldwideIncident }) {
   const condition = incidentCondition[incident.category];
   return (
-    <article id={`incident-${incident.id}`} tabIndex={-1} className="h-full scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
+    <article id={`incident-${incident.id}`} lang="en" dir="ltr" tabIndex={-1} className="h-full scroll-mt-4 rounded-sm border border-rule bg-paper p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-muted">
         <time dateTime={incident.date}>{incidentDateLabel(incident)}</time>
         <span>{incident.place}</span>
@@ -135,17 +135,17 @@ function CaseTicker() {
         <div className="flex shrink-0 items-center gap-3 py-2 pr-4">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest text-gold-ink uppercase">
             <LuActivity className="h-4 w-4" aria-hidden="true" />
-            Pulse
+            <span data-watch-copy>Pulse</span>
           </span>
           <span className="border-l border-rule pl-3">
-            <span className="block text-[10px] tracking-wide text-ink-muted uppercase">Cases</span>
+            <span className="block text-[10px] tracking-wide text-ink-muted uppercase" data-watch-copy>Cases</span>
             <span className="block font-serif text-xl leading-none">{worldwideIncidents.length}</span>
           </span>
         </div>
         <input id="pause-case-ticker" type="checkbox" className="mr-1.5 accent-tile" />
-        <label htmlFor="pause-case-ticker" className="mr-3 cursor-pointer text-xs text-ink">Pause</label>
+        <label htmlFor="pause-case-ticker" className="mr-3 cursor-pointer text-xs text-ink" data-watch-copy>Pause</label>
         <div className="case-ticker-window min-w-0 basis-full overflow-hidden border-t border-rule sm:basis-auto sm:flex-1 sm:border-t-0 sm:border-l">
-          <div className="case-ticker-track flex w-max">
+          <div dir="ltr" className="case-ticker-track flex w-max">
             {[false, true].map((repeat) => (
               <ul key={String(repeat)} aria-hidden={repeat || undefined} className={`flex shrink-0 ${repeat ? "case-ticker-repeat" : ""}`}>
                 {recent.map((incident) => (
@@ -175,22 +175,33 @@ export default function WorldwidePage() {
 
   return (
     <>
+      <div className="mx-auto flex max-w-6xl justify-end px-4 py-2">
+        <label className="inline-flex items-center gap-2 text-sm font-semibold">
+          <span className="sr-only">Page language / भाषा / اللغة</span>
+          <select data-watch-language className="rounded-sm border border-rule bg-paper-soft px-3 py-1.5">
+            <option value="en" lang="en">English</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+            <option value="ar" lang="ar">العربية</option>
+          </select>
+        </label>
+      </div>
+      <Script src="/watch-language.js" strategy="afterInteractive" />
       <CaseTicker />
       <header data-worldwide-hero className="bg-ink text-paper">
         <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-14">
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
             <div>
-              <p className="ornament text-xs font-semibold tracking-widest text-gold-soft uppercase">Civic archive</p>
+              <p className="ornament text-xs font-semibold tracking-widest text-gold-soft uppercase" data-watch-copy>Civic archive</p>
               <h1 className="mt-4 font-display text-4xl leading-tight sm:text-6xl lg:text-7xl">
-                Masjid Watch <span className="block text-gold">Worldwide</span>
+                <span data-watch-copy>Masjid Watch</span>{" "}<span className="block text-gold" data-watch-copy>Worldwide</span>
               </h1>
-              <p className="mt-5 max-w-xl font-serif text-lg leading-relaxed text-paper-edge">
+              <p className="mt-5 max-w-xl font-serif text-lg leading-relaxed text-paper-edge" data-watch-copy>
                 A record of mosque demolitions, damage, and historical conversions worldwide, alongside documented threats and stories of mosques that still stand in India.
               </p>
               <nav aria-label="Masjid Watch actions" className="mt-6 flex flex-wrap gap-3">
-                <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft">Explore the world map</a>
-                <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">Raise your voice</a>
-                <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">Report a mosque case</a>
+                <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft" data-watch-copy>Explore the world map</a>
+                <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Raise your voice</a>
+                <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Report a mosque case</a>
               </nav>
             </div>
             <figure className="arch-frame overflow-hidden">
@@ -206,7 +217,7 @@ export default function WorldwidePage() {
               <figcaption className="px-3 py-2 text-sm text-paper-edge">
                 <a href="#incident-babri-masjid" className="underline underline-offset-4">Babri Masjid, Ayodhya</a>
                 <span className="block text-xs">
-                  Before demolition · <a href="https://commons.wikimedia.org/wiki/File:Babri_Masjid_(cropped).jpg" className="underline underline-offset-4">Photo by Samuel Bourne</a>
+                  <span data-watch-copy>Before demolition</span> · <a href="https://commons.wikimedia.org/wiki/File:Babri_Masjid_(cropped).jpg" className="underline underline-offset-4">Photo by Samuel Bourne</a>
                 </span>
               </figcaption>
             </figure>
@@ -219,15 +230,15 @@ export default function WorldwidePage() {
               { label: "India threats and disputes", value: indiaDisputeCount, href: "#india-disputes" },
             ].map(({ label, value, href }) => (
               <div key={label} className="border-b border-rule-on-ink px-3 py-4 sm:border-r sm:last:border-r-0">
-                <dt className="text-xs font-semibold tracking-wider text-paper-edge uppercase"><a href={href} className="hover:underline">{label}</a></dt>
+                <dt className="text-xs font-semibold tracking-wider text-paper-edge uppercase"><a href={href} className="hover:underline" data-watch-copy>{label}</a></dt>
                 <dd className="mt-1 font-display text-3xl text-gold sm:text-4xl">{value}</dd>
               </div>
             ))}
           </dl>
 
           <nav aria-label="More archive sections" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-paper">
-            <a href="#mosque-conversions" className="py-1 underline underline-offset-4">Mosque conversions</a>
-            <a href="#india-directory" className="py-1 underline underline-offset-4">India masjid directory</a>
+            <a href="#mosque-conversions" className="py-1 underline underline-offset-4" data-watch-copy>Mosque conversions</a>
+            <a href="#india-directory" className="py-1 underline underline-offset-4" data-watch-copy>India masjid directory</a>
           </nav>
         </div>
       </header>
@@ -235,7 +246,7 @@ export default function WorldwidePage() {
       <div className="mx-auto max-w-6xl px-4 pb-10 sm:pb-14">
         <figure id="world-heatmap" className="mt-8 scroll-mt-4 overflow-hidden rounded-sm border border-rule bg-paper">
           <div className="px-5 pt-5 sm:px-7">
-            <h2 id="map-heading" className="font-display text-2xl">World heatmap</h2>
+            <h2 id="map-heading" className="font-display text-2xl" data-watch-copy>World heatmap</h2>
             <p className="mt-2 max-w-3xl text-sm text-ink-muted">
               Hover or focus to see the archive’s destruction and conversion counts. Select a highlighted country to browse its records. Coverage varies by country and period.
             </p>
@@ -310,7 +321,7 @@ export default function WorldwidePage() {
         </figure>
 
         <section aria-labelledby="recent-destruction" className="mt-10">
-          <h2 id="recent-destruction" className="font-display text-3xl">Latest destruction cases by incident date</h2>
+          <h2 id="recent-destruction" className="font-display text-3xl" data-watch-copy>Latest destruction cases by incident date</h2>
           <ul className="mt-4 grid gap-2">
             {incidentsByDate.slice(0, 6).map((incident) => (
               <li key={incident.id}>
@@ -326,7 +337,7 @@ export default function WorldwidePage() {
         </section>
 
         <section aria-labelledby="country-heading" className="mt-10">
-          <h2 id="country-heading" className="font-display text-3xl">Destruction cases by country</h2>
+          <h2 id="country-heading" className="font-display text-3xl" data-watch-copy>Destruction cases by country</h2>
           <nav aria-label="Jump to a country" className="mt-4">
             <ul className="flex flex-wrap gap-2">
               {countries.map(([code, incidents]) => (
@@ -380,14 +391,14 @@ export default function WorldwidePage() {
         </section>
 
         <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm bg-ink-soft p-5 text-paper sm:p-7">
-          <h2 id="raise-voice-heading" className="font-display text-3xl">Raise your voice against mosque destruction in India</h2>
+          <h2 id="raise-voice-heading" className="font-display text-3xl" data-watch-copy>Raise your voice against mosque destruction in India</h2>
           <dl className="mt-4 grid grid-cols-2 gap-3">
             <div className="rounded-sm border border-rule bg-paper-soft p-4">
-              <dt className="font-semibold text-ink-muted">Supporters</dt>
+              <dt className="font-semibold text-ink-muted" data-watch-copy>Supporters</dt>
               <dd data-petition-count aria-live="polite" className="mt-1 font-display text-3xl text-tile">—</dd>
             </div>
             <div className="rounded-sm border border-rule bg-paper-soft p-4">
-              <dt className="font-semibold text-ink-muted"><a href="#country-ind" className="underline underline-offset-4">Documented cases in India</a></dt>
+              <dt className="font-semibold text-ink-muted"><a href="#country-ind" className="underline underline-offset-4" data-watch-copy>Documented cases in India</a></dt>
               <dd className="mt-1 font-display text-3xl text-tile">{indiaDestructionCount}</dd>
             </div>
           </dl>
@@ -423,7 +434,7 @@ export default function WorldwidePage() {
           <p className="mt-2 max-w-3xl text-paper-edge">
             Edit this statement and share it with your community or send it to a representative.
           </p>
-          <label htmlFor="voice-statement" className="mt-4 block font-semibold text-paper">Your statement</label>
+          <label htmlFor="voice-statement" className="mt-4 block font-semibold text-paper" data-watch-copy>Your statement</label>
           <textarea
             id="voice-statement"
             rows={4}
@@ -432,11 +443,11 @@ export default function WorldwidePage() {
             defaultValue="I oppose the demolition and destruction of mosques in India. I urge Indian authorities to protect places of worship, investigate reported demolitions transparently, and ensure due process and meaningful consultation with affected communities."
           />
           <div className="mt-3 flex flex-wrap gap-3">
-            <button type="button" data-voice-copy hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Copy statement</button>
-            <button type="button" data-voice-share hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share statement</button>
-            <a href="https://wa.me/" data-voice-social="whatsapp" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share on WhatsApp</a>
-            <a href="https://x.com/intent/tweet" data-voice-social="x" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Share on X</a>
-            <a href="mailto:?subject=Protect%20mosques%20in%20India" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile">Open email draft</a>
+            <button type="button" data-voice-copy hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile" data-watch-copy>Copy statement</button>
+            <button type="button" data-voice-share hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile" data-watch-copy>Share statement</button>
+            <a href="https://wa.me/" data-voice-social="whatsapp" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile" data-watch-copy>Share on WhatsApp</a>
+            <a href="https://x.com/intent/tweet" data-voice-social="x" target="_blank" rel="noopener noreferrer" hidden className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile" data-watch-copy>Share on X</a>
+            <a href="mailto:?subject=Protect%20mosques%20in%20India" data-voice-email className="rounded-sm border border-rule bg-paper px-4 py-2 font-semibold text-tile" data-watch-copy>Open email draft</a>
           </div>
           <p className="mt-3 text-sm text-paper-edge">Sharing or copying includes a link back to this page.</p>
           <textarea data-voice-copy-fallback aria-label="Statement and link to copy" readOnly hidden rows={4} className="mt-2 w-full max-w-3xl rounded-sm border border-rule bg-paper-soft p-3 text-ink" />
@@ -447,13 +458,13 @@ export default function WorldwidePage() {
         <MasjidConversions />
         <IndiaMasjidDisputes />
         <section id="report-a-case" aria-labelledby="report-heading" className="mt-8 scroll-mt-4 rounded-sm border border-paper-edge bg-paper-soft p-5 sm:p-7">
-          <h2 id="report-heading" className="font-display text-3xl">Report a mosque case</h2>
+          <h2 id="report-heading" className="font-display text-3xl" data-watch-copy>Report a mosque case</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-ink">
-            <li>Include the mosque’s name, locality, city, and state.</li>
-            <li>Describe what happened and when, including any notices or court orders.</li>
-            <li>Provide a link to a photo, news report, or court document if available.</li>
+            <li data-watch-copy>Include the mosque’s name, locality, city, and state.</li>
+            <li data-watch-copy>Describe what happened and when, including any notices or court orders.</li>
+            <li data-watch-copy>Provide a link to a photo, news report, or court document if available.</li>
           </ul>
-          <a data-report-form href="/submit" className="mt-5 inline-block rounded-sm bg-ink px-5 py-3 font-semibold text-paper hover:bg-ink-soft">Open the form</a>
+          <a data-report-form href="/submit" className="mt-5 inline-block rounded-sm bg-ink px-5 py-3 font-semibold text-paper hover:bg-ink-soft" data-watch-copy>Open the form</a>
         </section>
         <IndiaMasjidDirectory />
       </div>
