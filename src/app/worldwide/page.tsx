@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { LuActivity } from "react-icons/lu";
 import { NewsGrid } from "@/components/NewsGrid";
 import { HeritagePreview } from "@/components/HeritagePreview";
@@ -175,29 +176,54 @@ export default function WorldwidePage() {
   return (
     <>
       <CaseTicker />
-      <header className="bg-ink text-paper">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-          <h1 className="text-balance font-serif text-4xl leading-tight font-semibold tracking-tight sm:text-6xl lg:text-7xl">Masjid Watch Worldwide</h1>
-          <p className="mt-4 max-w-3xl font-sans text-lg leading-relaxed text-paper-edge">
-            Documenting mosque demolitions, damage, and historical conversions around the world. Explore the evidence and speak up for the protection of mosques in India.
-          </p>
-          <p className="mt-3 font-sans text-sm font-semibold text-gold-soft">
-            {countLabel(worldwideIncidents.length)} of destruction across {countries.length} countries ·{" "}
-            <a href="#country-ind" className="underline underline-offset-4">{indiaDestructionCount} in India</a>
-          </p>
-
-          <nav aria-label="Explore Masjid Watch" className="mt-6">
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft">
-                Explore the world map
-              </a>
-              <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">
-                Raise your voice
-              </a>
-              <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">
-                Report a mosque case
-              </a>
+      <header data-worldwide-hero className="ink-grain jali-veil bg-ink text-paper">
+        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-14">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+            <div>
+              <p className="ornament text-xs font-semibold tracking-widest text-gold-soft uppercase">Civic archive</p>
+              <h1 className="mt-4 font-display text-4xl leading-tight sm:text-6xl lg:text-7xl">
+                Masjid Watch <span className="block text-gold">Worldwide</span>
+              </h1>
+              <p className="mt-5 max-w-xl font-serif text-lg leading-relaxed text-paper-edge">
+                A record of mosque demolitions, damage, and historical conversions worldwide, alongside documented threats and stories of mosques that still stand in India.
+              </p>
+              <nav aria-label="Masjid Watch actions" className="mt-6 flex flex-wrap gap-3">
+                <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft">Explore the world map</a>
+                <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">Raise your voice</a>
+                <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline">Report a mosque case</a>
+              </nav>
+              <a href="#method" className="mt-4 inline-block text-sm text-paper-edge underline underline-offset-4">How we record cases</a>
             </div>
+            <figure className="arch-frame overflow-hidden">
+              <Image
+                src="/images/masjids/jama-masjid-delhi.jpg"
+                alt="Jama Masjid in Delhi"
+                width={900}
+                height={650}
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                preload
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption className="px-3 py-2 text-sm text-paper-edge">
+                <a href="/heritage/jama-masjid-delhi" className="underline underline-offset-4">Jama Masjid, Delhi</a>
+              </figcaption>
+            </figure>
+          </div>
+          <dl className="mt-8 grid grid-cols-2 border-t border-rule-on-ink sm:mt-12 sm:grid-cols-4">
+            {[
+              { label: "Destruction cases", value: worldwideIncidents.length, href: "#world-heatmap" },
+              { label: "Countries with cases", value: countries.length, href: "#world-heatmap" },
+              { label: "Cases in India", value: indiaDestructionCount, href: "#country-ind" },
+              { label: "India threats and disputes", value: indiaDisputeCount, href: "#india-disputes" },
+            ].map(({ label, value, href }) => (
+              <div key={label} className="border-b border-rule-on-ink px-3 py-4 sm:border-r sm:last:border-r-0">
+                <dt className="text-xs font-semibold tracking-wider text-paper-edge uppercase"><a href={href} className="hover:underline">{label}</a></dt>
+                <dd className="mt-1 font-display text-3xl text-gold sm:text-4xl">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <nav aria-label="Explore Masjid Watch">
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <a href="#country-ind" className="rounded-sm border border-tile bg-paper-soft p-4 hover:underline">
                 <span className="block font-semibold text-tile">Mosque destruction in India</span>
