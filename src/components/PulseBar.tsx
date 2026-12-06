@@ -20,6 +20,10 @@ export function PulseBar() {
     fetchPulse().then(setPulse).catch(() => undefined);
   }, []);
 
+  if (stats.total === 0 && pulse.length === 0) {
+    return null;
+  }
+
   const items = pulse.map((report) => (
     <div
       key={report.id}

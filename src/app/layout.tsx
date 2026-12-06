@@ -4,7 +4,6 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Disclaimer } from "@/components/Disclaimer";
 import { MobileNav } from "@/components/MobileNav";
 import { Providers } from "@/components/Providers";
-import { PulseBar } from "@/components/PulseBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TopTicker } from "@/components/NewsTicker";
@@ -57,7 +56,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TopTicker />
           <SiteHeader />
           <Disclaimer />
-          <PulseBar />
           <main id="main-content">{children}</main>
           <SiteFooter />
           <MobileNav />

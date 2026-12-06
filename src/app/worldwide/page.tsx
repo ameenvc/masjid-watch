@@ -130,7 +130,7 @@ function CaseTicker() {
   const recent = incidentsByDate.slice(0, 6);
 
   return (
-    <section data-case-ticker aria-label="Recent documented cases" className="border-b border-rule bg-paper-soft">
+    <section data-case-ticker aria-label="Recent documented cases" className="border-y border-rule bg-paper-soft">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center px-4 sm:flex-nowrap">
         <div className="flex shrink-0 items-center gap-3 py-2 pr-4">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest text-gold-ink uppercase">
