@@ -5,7 +5,6 @@
   const slides = [...gallery.querySelectorAll("[data-hero-slide]")];
   const controls = gallery.querySelector("[data-hero-controls]");
   const toggle = gallery.querySelector("[data-hero-toggle]");
-  const position = gallery.querySelector("[data-hero-position]");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let index = 0;
   let playing = !reducedMotion.matches;
@@ -22,7 +21,6 @@
     slides[index].hidden = true;
     index = (next + slides.length) % slides.length;
     slides[index].hidden = false;
-    position.textContent = `${index + 1} / ${slides.length}`;
     schedule();
   }
 

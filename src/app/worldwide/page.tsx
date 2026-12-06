@@ -176,7 +176,7 @@ const archiveShortcuts = [
   { href: "#mosque-conversions", label: "Mosque conversions" },
   { href: "#india-disputes", label: "India threats and disputes" },
   { href: "#ancient-masjids", label: "Heritage" },
-  { href: "#report-a-case", label: "Report a mosque case" },
+  { href: "/submit", label: "Report a mosque case" },
 ];
 
 function ArchiveTicker() {
@@ -210,21 +210,19 @@ const heroSlides = [
     title: "Babri Masjid, Ayodhya",
     src: "/images/masjid-archive/babri-masjid-color.jpg",
     caption: "Before demolition",
-    sourceUrl: "https://www.thestatesman.com/india/lucknow-gears-babri-demolition-verdict-1502926928.html",
-    credit: "IANS file photo via The Statesman",
   },
   ...[
     { id: "karim-mosque", title: "Karim Mosque, Sambhal" },
     { id: "saharanpur-collectorate-mosque", title: "Collectorate mosque, Saharanpur" },
   ].flatMap((entry) => {
     const photo = getIncidentPhoto(entry.id);
-    return photo ? [{ ...entry, ...photo }] : [];
+    return photo ? [{ ...entry, src: photo.src, caption: photo.caption }] : [];
   }),
 ];
 
 function HeroSlideshow() {
   return (
-    <div data-hero-slideshow aria-label="Photographs from documented cases" className="arch-frame overflow-hidden">
+    <div data-hero-slideshow aria-label="Photographs from documented cases" className="overflow-hidden rounded-sm border border-rule-on-ink bg-ink-soft">
       {heroSlides.map((slide, index) => (
         <figure key={slide.id} data-hero-slide hidden={index !== 0}>
           <Image
@@ -234,20 +232,16 @@ function HeroSlideshow() {
             height={800}
             sizes="(min-width: 1024px) 42vw, 100vw"
             preload={index === 0}
-            className="aspect-[3/2] w-full bg-ink-soft object-contain"
+            className="aspect-[3/2] w-full object-cover"
           />
-          <figcaption className="min-h-20 px-3 py-2 text-sm text-paper-edge">
+          <figcaption className="px-3 py-2 text-sm text-paper-edge">
             <a href={`#incident-${slide.id}`} className="underline underline-offset-4">{slide.title}</a>
-            <span className="block text-xs">
-              <span data-watch-copy={index === 0 || undefined}>{slide.caption}</span> · <a href={slide.sourceUrl} className="underline underline-offset-4">{slide.credit ?? "Photo source"}</a>
-            </span>
           </figcaption>
         </figure>
       ))}
       <div data-hero-controls hidden>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule-on-ink px-3 py-2 text-xs text-paper">
           <button type="button" data-hero-previous aria-label="Previous photograph" className="px-2 py-1 hover:underline">Previous</button>
-          <span data-hero-position>1 / {heroSlides.length}</span>
           <button type="button" data-hero-toggle className="px-2 py-1 hover:underline">Pause</button>
           <button type="button" data-hero-next aria-label="Next photograph" className="px-2 py-1 hover:underline">Next</button>
         </div>
@@ -289,7 +283,7 @@ export default function WorldwidePage() {
               <nav aria-label="Masjid Watch actions" className="mt-6 flex flex-wrap gap-3">
                 <a href="#world-heatmap" className="rounded-sm bg-gold px-5 py-3 text-center font-semibold text-ink hover:bg-gold-soft" data-watch-copy>Explore the world map</a>
                 <a href="#raise-your-voice" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Raise your voice</a>
-                <a href="#report-a-case" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Report a mosque case</a>
+                <a href="/submit" className="rounded-sm border border-rule-on-ink px-5 py-3 text-center font-semibold text-paper hover:underline" data-watch-copy>Report a mosque case</a>
               </nav>
             </div>
             <HeroSlideshow />
