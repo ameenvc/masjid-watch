@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { nav } from "@/data/copy";
 import { useLang } from "@/context/LanguageContext";
@@ -21,6 +23,15 @@ export function SiteHeader() {
   const { lang, toggle } = useLang();
   const pathname = usePathname();
   const labels = nav[lang];
+  const isWorldwide = pathname === "/" || pathname === "/worldwide";
+
+  useEffect(() => {
+    if (!isWorldwide) {
+      const main = document.getElementById("main-content");
+      main?.removeAttribute("lang");
+      main?.removeAttribute("dir");
+    }
+  }, [isWorldwide]);
 
   return (
     <header className="border-b border-rule bg-paper">
@@ -67,15 +78,33 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={toggle}
-          className="inline-flex items-center gap-2 rounded-sm border border-rule-strong bg-paper-soft px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink"
-          aria-label={lang === "en" ? "Switch to Hindi" : "अंग्रेज़ी पर जाएँ"}
-        >
-          <LuLanguages className="h-4 w-4 text-gold-ink" aria-hidden />
-          {lang === "en" ? "English" : "हिन्दी"}
-        </button>
+        {isWorldwide ? (
+          <label className="inline-flex items-center gap-2 rounded-sm border border-rule-strong bg-paper-soft px-3 py-2 text-sm font-semibold">
+            <LuLanguages className="h-4 w-4 text-gold-ink" aria-hidden />
+            <span className="sr-only">Page language / भाषा / اللغة</span>
+            <select data-watch-language className="bg-transparent">
+              <option value="en" lang="en">English</option>
+              <option value="hi" lang="hi">हिन्दी</option>
+              <option value="ar" lang="ar">العربية</option>
+            </select>
+            <Script
+              key={pathname}
+              src="/watch-language.js"
+              strategy="afterInteractive"
+              onReady={() => { window.dispatchEvent(new Event("masjid-watch:language-ready")); }}
+            />
+          </label>
+        ) : (
+          <button
+            type="button"
+            onClick={toggle}
+            className="inline-flex items-center gap-2 rounded-sm border border-rule-strong bg-paper-soft px-3 py-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink"
+            aria-label={lang === "en" ? "Switch to Hindi" : "अंग्रेज़ी पर जाएँ"}
+          >
+            <LuLanguages className="h-4 w-4 text-gold-ink" aria-hidden />
+            {lang === "en" ? "English" : "हिन्दी"}
+          </button>
+        )}
       </div>
     </header>
   );
