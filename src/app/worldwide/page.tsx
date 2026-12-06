@@ -195,17 +195,19 @@ export default function WorldwidePage() {
             </div>
             <figure className="arch-frame overflow-hidden">
               <Image
-                src="/images/masjid-archive/babri-masjid.jpg"
+                src="/images/masjids/babri-masjid-ayodhya.jpg"
                 alt="Babri Masjid before its demolition"
-                width={900}
-                height={675}
+                width={2965}
+                height={2127}
                 sizes="(min-width: 1024px) 42vw, 100vw"
                 preload
-                className="aspect-[4/3] w-full bg-ink-soft object-contain"
+                className="aspect-[2965/2127] w-full bg-ink-soft object-contain"
               />
               <figcaption className="px-3 py-2 text-sm text-paper-edge">
                 <a href="#incident-babri-masjid" className="underline underline-offset-4">Babri Masjid, Ayodhya</a>
-                <span className="block text-xs">Before demolition</span>
+                <span className="block text-xs">
+                  Before demolition · <a href="https://commons.wikimedia.org/wiki/File:Babri_Masjid_(cropped).jpg" className="underline underline-offset-4">Photo by Samuel Bourne</a>
+                </span>
               </figcaption>
             </figure>
           </div>
