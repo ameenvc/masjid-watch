@@ -210,21 +210,19 @@ const heroSlides = [
     title: "Babri Masjid, Ayodhya",
     src: "/images/masjid-archive/babri-masjid-color.jpg",
     caption: "Before demolition",
-    sourceUrl: "https://www.thestatesman.com/india/lucknow-gears-babri-demolition-verdict-1502926928.html",
-    credit: "IANS file photo via The Statesman",
   },
   ...[
     { id: "karim-mosque", title: "Karim Mosque, Sambhal" },
     { id: "saharanpur-collectorate-mosque", title: "Collectorate mosque, Saharanpur" },
   ].flatMap((entry) => {
     const photo = getIncidentPhoto(entry.id);
-    return photo ? [{ ...entry, ...photo }] : [];
+    return photo ? [{ ...entry, src: photo.src, caption: photo.caption }] : [];
   }),
 ];
 
 function HeroSlideshow() {
   return (
-    <div data-hero-slideshow aria-label="Photographs from documented cases" className="arch-frame overflow-hidden">
+    <div data-hero-slideshow aria-label="Photographs from documented cases" className="overflow-hidden rounded-sm border border-rule-on-ink bg-ink-soft">
       {heroSlides.map((slide, index) => (
         <figure key={slide.id} data-hero-slide hidden={index !== 0}>
           <Image
@@ -234,13 +232,10 @@ function HeroSlideshow() {
             height={800}
             sizes="(min-width: 1024px) 42vw, 100vw"
             preload={index === 0}
-            className="aspect-[3/2] w-full bg-ink-soft object-contain"
+            className="aspect-[3/2] w-full object-cover"
           />
-          <figcaption className="min-h-20 px-3 py-2 text-sm text-paper-edge">
+          <figcaption className="px-3 py-2 text-sm text-paper-edge">
             <a href={`#incident-${slide.id}`} className="underline underline-offset-4">{slide.title}</a>
-            <span className="block text-xs">
-              <span data-watch-copy={index === 0 || undefined}>{slide.caption}</span> · <a href={slide.sourceUrl} className="underline underline-offset-4">{slide.credit ?? "Photo source"}</a>
-            </span>
           </figcaption>
         </figure>
       ))}
