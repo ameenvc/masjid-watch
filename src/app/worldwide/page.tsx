@@ -247,7 +247,6 @@ function HeroSlideshow() {
       <div data-hero-controls hidden>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule-on-ink px-3 py-2 text-xs text-paper">
           <button type="button" data-hero-previous aria-label="Previous photograph" className="px-2 py-1 hover:underline">Previous</button>
-          <span data-hero-position>1 / {heroSlides.length}</span>
           <button type="button" data-hero-toggle className="px-2 py-1 hover:underline">Pause</button>
           <button type="button" data-hero-next aria-label="Next photograph" className="px-2 py-1 hover:underline">Next</button>
         </div>
