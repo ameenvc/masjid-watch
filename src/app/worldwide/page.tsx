@@ -142,7 +142,7 @@ function CaseTicker() {
             <span className="block font-serif text-xl leading-none">{worldwideIncidents.length}</span>
           </span>
         </div>
-        <input id="pause-case-ticker" type="checkbox" className="mr-1.5 accent-tile" />
+        <input id="pause-case-ticker" className="case-ticker-pause mr-1.5 accent-tile" type="checkbox" />
         <label htmlFor="pause-case-ticker" className="mr-3 cursor-pointer text-xs text-ink" data-watch-copy>Pause</label>
         <div className="case-ticker-window min-w-0 basis-full overflow-hidden border-t border-rule sm:basis-auto sm:flex-1 sm:border-t-0 sm:border-l">
           <div dir="ltr" className="case-ticker-track flex w-max">
@@ -159,6 +159,40 @@ function CaseTicker() {
                         {incident.category}
                       </span>
                     </a>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const archiveShortcuts = [
+  { href: "#world-heatmap", label: "World map" },
+  { href: "#country-ind", label: "India cases" },
+  { href: "#mosque-conversions", label: "Mosque conversions" },
+  { href: "#india-disputes", label: "India threats and disputes" },
+  { href: "#ancient-masjids", label: "Heritage" },
+  { href: "#report-a-case", label: "Report a mosque case" },
+];
+
+function ArchiveTicker() {
+  return (
+    <section data-archive-ticker aria-label="Archive shortcuts" className="border-b border-rule bg-paper">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center px-4 sm:flex-nowrap">
+        <span data-watch-copy className="shrink-0 py-2 pr-4 text-xs font-semibold tracking-wide text-gold-ink uppercase">Browse the archive</span>
+        <input id="pause-archive-ticker" type="checkbox" className="case-ticker-pause mr-1.5 accent-tile" />
+        <label htmlFor="pause-archive-ticker" data-watch-copy className="mr-3 cursor-pointer text-xs text-ink">Pause</label>
+        <div className="case-ticker-window min-w-0 basis-full overflow-hidden border-t border-rule sm:basis-auto sm:flex-1 sm:border-t-0 sm:border-l">
+          <div dir="ltr" className="case-ticker-track flex w-max">
+            {[false, true].map((repeat) => (
+              <ul key={String(repeat)} aria-hidden={repeat || undefined} className={`flex shrink-0 lg:min-w-[72rem] ${repeat ? "case-ticker-repeat" : ""}`}>
+                {archiveShortcuts.map(({ href, label }) => (
+                  <li key={href} className="flex shrink-0 grow border-r border-rule">
+                    <a href={href} dir="auto" tabIndex={repeat ? -1 : undefined} data-watch-copy className="px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-tile hover:underline">{label}</a>
                   </li>
                 ))}
               </ul>
@@ -242,6 +276,7 @@ export default function WorldwidePage() {
           </nav>
         </div>
       </header>
+      <ArchiveTicker />
 
       <div className="mx-auto max-w-6xl px-4 pb-10 sm:pb-14">
         <figure id="world-heatmap" className="mt-8 scroll-mt-4 overflow-hidden rounded-sm border border-rule bg-paper">

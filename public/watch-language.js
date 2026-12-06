@@ -5,6 +5,7 @@
 
   const translations = {
     hi: {
+      "Browse the archive": "अभिलेख देखें",
       "Home": "होम", "World map": "विश्व मानचित्र", "India cases": "भारत के मामले",
       "Heritage": "विरासत", "Report": "रिपोर्ट करें", "About": "परिचय",
       "Pulse": "झलक", "Cases": "मामले", "Pause": "रोकें",
@@ -30,6 +31,7 @@
       "The submission form is unavailable on this preview.": "इस पूर्वावलोकन में रिपोर्ट फ़ॉर्म उपलब्ध नहीं है।"
     },
     ar: {
+      "Browse the archive": "تصفّح الأرشيف",
       "Home": "الرئيسية", "World map": "خريطة العالم", "India cases": "الحالات في الهند",
       "Heritage": "التراث", "Report": "أبلغ عن حالة", "About": "عن الموقع",
       "Pulse": "نبض الأرشيف", "Cases": "الحالات", "Pause": "إيقاف مؤقت",

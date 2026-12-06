@@ -219,17 +219,17 @@ a:focus-visible {
   animation-play-state: paused;
 }
 
-#pause-case-ticker:checked ~ .case-ticker-window,
+.case-ticker-pause:checked ~ .case-ticker-window,
 .case-ticker-window:focus-within {
   overflow-x: auto;
 }
 
-#pause-case-ticker:checked ~ .case-ticker-window .case-ticker-track,
+.case-ticker-pause:checked ~ .case-ticker-window .case-ticker-track,
 .case-ticker-window:focus-within .case-ticker-track {
   animation: none;
 }
 
-#pause-case-ticker:checked ~ .case-ticker-window .case-ticker-repeat,
+.case-ticker-pause:checked ~ .case-ticker-window .case-ticker-repeat,
 .case-ticker-window:focus-within .case-ticker-repeat {
   display: none;
 }
