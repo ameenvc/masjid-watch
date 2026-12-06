@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeritageStoryBody } from "@/components/HeritageStoryBody";
+import { getHeritage } from "@/data/heritage";
 import { heritageCatalog } from "@/data/heritage-catalog";
 import { fetchHeritageStory } from "@/lib/api";
 
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const story = await fetchHeritageStory(slug).catch(() => heritageCatalog.find((item) => item.slug === slug));
+  const story = await fetchHeritageStory(slug).catch(() => heritageCatalog.find((item) => item.slug === slug) ?? getHeritage(slug));
   if (story) {
     return {
       title: story.title.en,
@@ -25,7 +26,7 @@ export default async function HeritageStoryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const story = await fetchHeritageStory(slug).catch(() => heritageCatalog.find((item) => item.slug === slug));
+  const story = await fetchHeritageStory(slug).catch(() => heritageCatalog.find((item) => item.slug === slug) ?? getHeritage(slug));
   if (!story) notFound();
 
   return (
