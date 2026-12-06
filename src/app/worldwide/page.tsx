@@ -194,35 +194,21 @@ export default function WorldwidePage() {
               </nav>
               <a href="#method" className="mt-4 inline-block text-sm text-paper-edge underline underline-offset-4">How we record cases</a>
             </div>
-            <div className="arch-frame grid grid-cols-2 gap-2 overflow-hidden">
-              <figure className="min-w-0">
-                <Image
-                  src="/images/masjids/jama-masjid-delhi.jpg"
-                  alt="Jama Masjid in Delhi"
-                  width={450}
-                  height={550}
-                  sizes="(min-width: 1024px) 21vw, 50vw"
-                  className="aspect-[4/5] w-full object-cover"
-                />
-                <figcaption className="px-2 py-2 text-sm text-paper-edge">
-                  <a href="/heritage/jama-masjid-delhi" className="underline underline-offset-4">Jama Masjid, Delhi</a>
-                </figcaption>
-              </figure>
-              <figure className="min-w-0">
-                <Image
-                  src="/images/masjid-archive/babri-masjid.jpg"
-                  alt="Babri Masjid before its demolition"
-                  width={450}
-                  height={550}
-                  sizes="(min-width: 1024px) 21vw, 50vw"
-                  className="aspect-[4/5] w-full object-cover"
-                />
-                <figcaption className="px-2 py-2 text-sm text-paper-edge">
-                  <a href="#incident-babri-masjid" className="underline underline-offset-4">Babri Masjid, Ayodhya</a>
-                  <span className="block text-xs">Before demolition</span>
-                </figcaption>
-              </figure>
-            </div>
+            <figure className="arch-frame overflow-hidden">
+              <Image
+                src="/images/masjid-archive/babri-masjid.jpg"
+                alt="Babri Masjid before its demolition"
+                width={900}
+                height={675}
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                preload
+                className="aspect-[4/3] w-full bg-ink-soft object-contain"
+              />
+              <figcaption className="px-3 py-2 text-sm text-paper-edge">
+                <a href="#incident-babri-masjid" className="underline underline-offset-4">Babri Masjid, Ayodhya</a>
+                <span className="block text-xs">Before demolition</span>
+              </figcaption>
+            </figure>
           </div>
           <dl className="mt-8 grid grid-cols-2 border-t border-rule-on-ink sm:mt-12 sm:grid-cols-4">
             {[
