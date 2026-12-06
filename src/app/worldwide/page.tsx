@@ -426,7 +426,7 @@ export default function WorldwidePage() {
         </section>
 
         <section id="raise-your-voice" aria-labelledby="raise-voice-heading" data-raise-voice className="mt-8 scroll-mt-4 rounded-sm bg-ink-soft p-5 text-paper sm:p-7">
-          <h2 id="raise-voice-heading" className="font-display text-3xl" data-watch-copy>Raise your voice against mosque destruction in India</h2>
+          <h2 id="raise-voice-heading" className="font-display text-4xl leading-tight sm:text-5xl" data-watch-copy>Raise your voice against mosque destruction in India</h2>
           <dl className="mt-4 grid grid-cols-2 gap-3">
             <div className="rounded-sm border border-rule bg-paper-soft p-4">
               <dt className="font-semibold text-ink-muted" data-watch-copy>Supporters</dt>
@@ -493,7 +493,7 @@ export default function WorldwidePage() {
         <MasjidConversions />
         <IndiaMasjidDisputes />
         <section id="report-a-case" aria-labelledby="report-heading" className="mt-8 scroll-mt-4 rounded-sm border border-paper-edge bg-paper-soft p-5 sm:p-7">
-          <h2 id="report-heading" className="font-display text-3xl" data-watch-copy>Report a mosque case</h2>
+          <h2 id="report-heading" className="font-display text-4xl leading-tight sm:text-5xl" data-watch-copy>Report a mosque case</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-ink">
             <li data-watch-copy>Include the mosque’s name, locality, city, and state.</li>
             <li data-watch-copy>Describe what happened and when, including any notices or court orders.</li>
