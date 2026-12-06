@@ -8,12 +8,12 @@ import { LuCircleCheck } from "react-icons/lu";
 
 export function VoiceForm() {
   const { lang } = useLang();
-  const [roll, setRoll] = useState<VoiceRoll>({ count: 0, recent: [] });
+  const [roll, setRoll] = useState<VoiceRoll | null>(null);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    fetchVoices().then(setRoll).catch(() => undefined);
+    fetchVoices().then((next) => setRoll((current) => current ?? next)).catch(() => undefined);
   }, []);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -31,8 +31,14 @@ export function VoiceForm() {
     try {
       const result = await registerVoice({ name, email, phone, note });
       setDone(true);
-      const next = await fetchVoices().catch(() => ({ count: result.count, recent: [] }));
-      setRoll(next);
+      setRoll((current) => ({
+        count: Math.max(current?.count ?? 0, result.count),
+        recent: current?.recent ?? [],
+      }));
+      const next = await fetchVoices().catch(() => null);
+      if (next) {
+        setRoll((current) => current && current.count > next.count ? current : next);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not register");
     }
@@ -94,12 +100,12 @@ export function VoiceForm() {
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-ink">
           {lang === "en" ? "The roll" : "पंजी"}
         </p>
-        <p className="mt-2 font-display text-5xl text-tile">{roll.count}</p>
+        <p aria-live="polite" className="mt-2 font-display text-5xl text-tile">{roll?.count ?? "—"}</p>
         <p className="mt-1 text-sm text-ink-muted">
           {lang === "en" ? "voices registered" : "आवाज़ें दर्ज"}
         </p>
         <ul className="mt-6 divide-y divide-rule border-t border-rule">
-          {roll.recent.map((item) => (
+          {roll?.recent.map((item) => (
             <li key={`${item.name}-${item.createdAt}`} className="py-3">
               <p className="font-medium">{item.name}</p>
               <p className="text-[11px] uppercase tracking-[0.14em] text-ink-muted">
