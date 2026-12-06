@@ -176,7 +176,7 @@ export default function WorldwidePage() {
   return (
     <>
       <CaseTicker />
-      <header data-worldwide-hero className="ink-grain jali-veil bg-ink text-paper">
+      <header data-worldwide-hero className="bg-ink text-paper">
         <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-14">
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
             <div>
