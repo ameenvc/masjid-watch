@@ -1,3 +1,5 @@
+import { NewsGrid } from "@/components/NewsGrid";
+import { HeritagePreview } from "@/components/HeritagePreview";
 import { ConditionPanel } from "@/components/ConditionMeter";
 import { Faq } from "@/components/Faq";
 import { WhatWeDocument } from "@/components/WhatWeDocument";
@@ -399,6 +401,8 @@ export default function WorldwidePage() {
         <IndiaMasjidDisputes />
         <IndiaMasjidDirectory />
       </div>
+      <HeritagePreview />
+      <NewsGrid />
       <WhatWeDocument />
       <Faq />
     </>

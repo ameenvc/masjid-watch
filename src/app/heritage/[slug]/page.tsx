@@ -2,22 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeritageStoryBody } from "@/components/HeritageStoryBody";
+import { getHeritage } from "@/data/heritage";
+import { heritageCatalog } from "@/data/heritage-catalog";
 import { getHeritageBySlug } from "@/lib/db-queries";
 
 export const dynamic = "force-dynamic";
 
+async function loadHeritage(slug: string) {
+  const story = await getHeritageBySlug(slug).catch(() => undefined);
+  return story ?? heritageCatalog.find((item) => item.slug === slug) ?? getHeritage(slug);
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  try {
-    const story = await getHeritageBySlug(slug);
-    if (!story) return { title: "Heritage" };
+  const story = await loadHeritage(slug);
+  if (story) {
     return {
       title: story.title.en,
       description: story.excerpt.en,
     };
-  } catch {
-    return { title: "Heritage" };
   }
+  return { title: "Heritage" };
 }
 
 export default async function HeritageStoryPage({
@@ -26,12 +31,7 @@ export default async function HeritageStoryPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  let story;
-  try {
-    story = await getHeritageBySlug(slug);
-  } catch {
-    notFound();
-  }
+  const story = await loadHeritage(slug);
   if (!story) notFound();
 
   return (

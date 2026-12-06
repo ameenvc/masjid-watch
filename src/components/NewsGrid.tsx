@@ -10,7 +10,7 @@ export function NewsGrid() {
   const essays = newsItems.filter((item) => item.kind === "essay");
 
   return (
-    <section className="bg-paper-soft py-16">
+    <section id="dispatches-and-essays" aria-label="Latest dispatches and essays" className="scroll-mt-4 border-t border-rule bg-paper-soft py-16">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-2">
         <div>
           <div className="flex items-baseline justify-between">
