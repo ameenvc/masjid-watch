@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLang } from "@/context/LanguageContext";
+import { heritageCatalog } from "@/data/heritage-catalog";
 import { fetchHeritage } from "@/lib/api";
 import type { HeritageStory } from "@/lib/types";
 
 export default function HeritagePage() {
   const { lang } = useLang();
-  const [heritageStories, setStories] = useState<HeritageStory[]>([]);
+  const [heritageStories, setStories] = useState<HeritageStory[]>(heritageCatalog);
 
   useEffect(() => {
     fetchHeritage().then(setStories).catch(() => undefined);
