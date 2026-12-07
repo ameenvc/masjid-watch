@@ -16,7 +16,7 @@ async function getSupporters(requestedPage: number) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const page = Math.min(requestedPage, pages);
   const { rows } = await query<{ name: string; country: string | null }>(
-    `SELECT name, to_jsonb(voices)->>'country' AS country
+    `SELECT name, COALESCE(to_jsonb(voices)->>'country', 'IN') AS country
      FROM voices
      ORDER BY created_at DESC, id DESC
      LIMIT $1 OFFSET $2`,
