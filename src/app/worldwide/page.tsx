@@ -284,7 +284,7 @@ export default function WorldwidePage() {
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
             <div>
               <p className="ornament text-xs font-semibold tracking-widest text-gold-soft uppercase" data-watch-copy>Civic archive</p>
-              <h1 className="mt-4 font-serif text-[clamp(2.5rem,8vw,4rem)] font-semibold leading-[0.97] tracking-tight lg:text-[clamp(3.5rem,5.7vw,5.25rem)]">
+              <h1 className="mt-4 font-serif text-[clamp(2.5rem,9.5vw,4.5rem)] font-semibold leading-[0.97] tracking-tight lg:text-[clamp(3.75rem,6.3vw,6rem)]">
                 <span data-watch-copy>Masjid Watch</span>{" "}
                 <span className="mt-1 block text-[0.82em] font-medium text-gold sm:mt-2" data-watch-copy>Worldwide</span>
               </h1>
